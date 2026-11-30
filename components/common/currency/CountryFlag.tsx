@@ -26,10 +26,10 @@ export function CountryFlag({
         className={cn(
           "fi",
           `fi-${countryCode.toLowerCase()}`,
-          "!absolute !inset-0 !m-0",
-          "!block !h-full !w-full",
-          "!rounded-none",
-          "!bg-cover !bg-center"
+          "absolute! inset-0! m-0!",
+          "block! h-full! w-full!",
+          "rounded-none!",
+          "bg-cover! bg-center!"
         )}
       />
     </span>

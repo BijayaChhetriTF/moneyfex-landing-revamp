@@ -27,7 +27,6 @@ import {
 import { CurrencyAmountInput } from "@/components/common/currency/currency-amount-input";
 
 import {
-  CURRENCIES,
   type Currency,
 } from "@/components/common/currency/currency-data";
 
@@ -97,7 +96,7 @@ export default function CurrencyTransferPage() {
 
   return (
     <main className="min-h-screen bg-background px-4 py-8 sm:px-6 sm:py-14">
-      <div className="mx-auto w-full max-w-[600px]">
+      <div className="mx-auto w-full max-w-150">
 
         
         {/* Main transfer card */}
