@@ -2,7 +2,7 @@
 
 import * as React from "react";
 
-import { Check, ChevronDown, Search } from "lucide-react";
+import { Check, ChevronDown } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 
@@ -21,40 +21,14 @@ import {
   CommandList,
   CommandSeparator,
 } from "@/components/ui/command";
+import { ScrollArea } from "@/components/ui/scroll-area";
 
 import {
   CURRENCIES,
   POPULAR_CURRENCIES,
   type Currency,
 } from "./currency-data";
-
-function CountryFlag({
-  countryCode,
-  className,
-}: {
-  countryCode: string;
-  className?: string;
-}) {
-  const code = countryCode.toUpperCase();
-  const flag = /^[A-Z]{2}$/.test(code)
-    ? String.fromCodePoint(
-        ...Array.from(code, (letter) => letter.charCodeAt(0) + 127397)
-      )
-    : "🏳️";
-
-  return (
-    <span
-      role="img"
-      aria-label={`${countryCode} flag`}
-      className={cn(
-        "inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full text-xl leading-none",
-        className
-      )}
-    >
-      {flag}
-    </span>
-  );
-}
+import { CountryFlag } from "./CountryFlag";
 
 interface CurrencySelectorProps {
   value: string;
@@ -106,25 +80,22 @@ export function CurrencySelector({
           disabled={disabled}
           aria-label={`Select currency, currently ${selectedCurrency.code}`}
           className={cn(
-            "inline-flex h-12 shrink-0 items-center gap-2.5",
-            "rounded-full bg-accent px-3.5",
+            "inline-flex max-h-10 shrink-0 items-center gap-2",
+            "rounded-full bg-accent",
             "font-semibold text-accent-foreground",
             "transition-colors hover:bg-accent/80",
             "focus-visible:outline-none focus-visible:ring-2",
             "focus-visible:ring-primary disabled:opacity-50",
-            "sm:h-16 sm:gap-3 sm:px-4"
+            "p-2"
           )}
         >
-          <CountryFlag
-            countryCode={selectedCurrency.flagCode}
-            className="size-4 sm:size-6"
-          />
+          <CountryFlag countryCode={selectedCurrency.flagCode} />
 
-          <span className="text-base sm:text-lg">
+          <span className="text-base sm:text-base">
             {selectedCurrency.code}
           </span>
 
-          <ChevronDown className="size-4 sm:size-6 text-accent-foreground " />
+          <ChevronDown className="size-4 text-accent-foreground " />
         </button>
       </PopoverTrigger>
 
@@ -145,39 +116,47 @@ export function CurrencySelector({
             
           </div>
 
-          <CommandList className="max-h-95 overflow-y-auto px-2 pb-2">
-            <CommandEmpty>No currency found.</CommandEmpty>
+          <ScrollArea className="h-95">
+            <CommandList className="max-h-none overflow-visible px-2 pb-2">
+              <CommandEmpty>No currency found.</CommandEmpty>
 
-            {popular.length > 0 && (
-              <CommandGroup heading="Popular currencies">
-                {popular.map((currency) => (
-                  <CurrencyItem
-                    key={currency.code}
-                    currency={currency}
-                    selected={value === currency.code}
-                    onSelect={() => selectCurrency(currency)}
-                  />
-                ))}
-              </CommandGroup>
-            )}
+              {popular.length > 0 && (
+                <CommandGroup
+                  heading="Popular currencies"
+                  className="overflow-visible **:[[cmdk-group-heading]]:sticky **:[[cmdk-group-heading]]:top-0 **:[[cmdk-group-heading]]:z-10 **:[[cmdk-group-heading]]:bg-popover"
+                >
+                  {popular.map((currency) => (
+                    <CurrencyItem
+                      key={currency.code}
+                      currency={currency}
+                      selected={value === currency.code}
+                      onSelect={() => selectCurrency(currency)}
+                    />
+                  ))}
+                </CommandGroup>
+              )}
 
-            {popular.length > 0 && others.length > 0 && (
-              <CommandSeparator className="my-2" />
-            )}
+              {popular.length > 0 && others.length > 0 && (
+                <CommandSeparator className="my-2" />
+              )}
 
-            {others.length > 0 && (
-              <CommandGroup heading="All currencies">
-                {others.map((currency) => (
-                  <CurrencyItem
-                    key={currency.code}
-                    currency={currency}
-                    selected={value === currency.code}
-                    onSelect={() => selectCurrency(currency)}
-                  />
-                ))}
-              </CommandGroup>
-            )}
-          </CommandList>
+              {others.length > 0 && (
+                <CommandGroup
+                  heading="All currencies"
+                  className="overflow-visible **:[[cmdk-group-heading]]:sticky **:[[cmdk-group-heading]]:top-0 **:[[cmdk-group-heading]]:z-10 **:[[cmdk-group-heading]]:bg-popover"
+                >
+                  {others.map((currency) => (
+                    <CurrencyItem
+                      key={currency.code}
+                      currency={currency}
+                      selected={value === currency.code}
+                      onSelect={() => selectCurrency(currency)}
+                    />
+                  ))}
+                </CommandGroup>
+              )}
+            </CommandList>
+          </ScrollArea>
         </Command>
       </PopoverContent>
     </Popover>
@@ -202,9 +181,8 @@ function CurrencyItem({
         "border border-transparent px-3",
         selected && "border-primary bg-white"
       )}
-    ><CountryFlag  countryCode={currency.flagCode} className="size-11" />
-
-       
+    >
+      <CountryFlag countryCode={currency.flagCode} />
 
       <span className="font-medium text-foreground">
         {currency.code}
@@ -215,7 +193,7 @@ function CurrencyItem({
       </span>
 
       {selected && (
-        <Check className="size-5 shrink-0 text-primary" />
+        <Check className="size-6 shrink-0 text-primary" />
       )}
     </CommandItem>
   );

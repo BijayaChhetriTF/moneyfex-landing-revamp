@@ -5,15 +5,11 @@ import * as React from "react";
 
 import {
   ArrowDown,
-  ArrowRight,
   ArrowUpDown,
-  CheckCircle2,
   Clock3,
   Landmark,
   Wallet,
   Building2,
-  ShieldCheck,
-  Zap,
   Info,
 } from "lucide-react";
 
@@ -106,9 +102,9 @@ export default function CurrencyTransferPage() {
         
         {/* Main transfer card */}
         
-        <div className="overflow-visible rounded-[28px] border bg-card shadow-xs">
+        <div className="overflow-visible rounded-3xl border bg-card shadow-xs">
 
-          <div className="space-y-8 p-5 sm:space-y-10 sm:p-9">
+          <div className="space-y-6 p-5 sm:space-y-6 sm:p-9">
 
             {/* Sender amount */}
             <CurrencyAmountInput
@@ -286,7 +282,7 @@ export default function CurrencyTransferPage() {
 
             {/* Continue */}
             <Button
-              className="h-14 w-full rounded-full bg-[#173900] text-base font-semibold text-white hover:bg-[#244d08]"
+              className="h-14 w-full text-md font-medium sm:h-16 sm:text-lg"
               disabled={!sendAmount || Number(sendAmount) <= 0}
               onClick={() => {
                 console.log({
@@ -325,7 +321,7 @@ export default function CurrencyTransferPage() {
           </div>
         </div>
 
-     
+ 
       </div>
     </main>
   );

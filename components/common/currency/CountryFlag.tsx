@@ -15,12 +15,9 @@ export function CountryFlag({
       role="img"
       aria-label={`${countryCode.toUpperCase()} flag`}
       className={cn(
-        "relative inline-flex aspect-square shrink-0",
-        "size-9 overflow-hidden rounded-full",
+        "relative inline-flex h-6 w-6 shrink-0",
+        "overflow-hidden rounded-full",
         "border border-black/10",
-        "[&_.fi]:!absolute [&_.fi]:!inset-0",
-        "[&_.fi]:!h-full [&_.fi]:!w-full",
-        "[&_.fi]:!rounded-full",
         className
       )}
     >
@@ -29,11 +26,14 @@ export function CountryFlag({
         className={cn(
           "fi",
           `fi-${countryCode.toLowerCase()}`,
-          "!absolute !inset-0 !block",
-          "!h-full !w-full",
+          "!absolute !inset-0 !m-0",
+          "!block !h-full !w-full",
+          "!rounded-none",
           "!bg-cover !bg-center"
         )}
       />
     </span>
   );
 }
+
+

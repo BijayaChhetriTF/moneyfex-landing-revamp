@@ -117,8 +117,8 @@ export function CurrencyAmountInput({
   };
 
   return (
-    <div className={cn("w-full space-y-4", className)}>
-      <label className="block text-base font-medium text-[#171717] sm:text-xl">
+    <div className={cn("w-full space-y-2", className)}>
+      <label className="block font-medium text-foreground/80" htmlFor="amount-input">
         {label}
       </label>
 
