@@ -1,0 +1,164 @@
+"use client";
+
+import * as React from "react";
+
+import { Input } from "@/components/ui/input";
+
+import { cn } from "@/lib/utils";
+
+import { CurrencySelector } from "./currency-selector";
+
+import type { Currency } from "./currency-data";
+
+interface CurrencyAmountInputProps {
+  label: string;
+  amount: string;
+  currency: string;
+  onAmountChange?: (value: string) => void;
+  onCurrencyChange: (currency: Currency) => void;
+  disabled?: boolean;
+  readOnly?: boolean;
+  className?: string;
+}
+
+export function getAmountFontSize(value: string): number {
+  const integerPart = value.split(".")[0] || "";
+
+  const digits = integerPart.replace(/^0+(?=\d)/, "").length;
+
+  if (digits <= 3) return 50;
+  if (digits === 4) return 44;
+  if (digits === 5) return 36;
+  if (digits === 6) return 30;
+  if (digits === 7) return 24;
+
+  return 20;
+}
+
+export function formatAmount(value: string): string {
+  if (!value) return "";
+
+  const [integerPart, decimalPart] = value.split(".");
+
+  const formattedInteger = integerPart.replace(
+    /\B(?=(\d{3})+(?!\d))/g,
+    ","
+  );
+
+  return decimalPart !== undefined
+    ? `${formattedInteger}.${decimalPart}`
+    : formattedInteger;
+}
+
+export function CurrencyAmountInput({
+  label,
+  amount,
+  currency,
+  onAmountChange,
+  onCurrencyChange,
+  disabled = false,
+  readOnly = false,
+  className,
+}: CurrencyAmountInputProps) {
+  const inputRef = React.useRef<HTMLInputElement>(null);
+  const cursorRef = React.useRef<number | null>(null);
+
+  const fontSize = getAmountFontSize(amount);
+
+  React.useLayoutEffect(() => {
+    if (cursorRef.current === null || !inputRef.current) return;
+
+    inputRef.current.setSelectionRange(
+      cursorRef.current,
+      cursorRef.current
+    );
+
+    cursorRef.current = null;
+  }, [amount]);
+
+  const handleAmountChange = (
+    event: React.ChangeEvent<HTMLInputElement>
+  ) => {
+    if (!onAmountChange) return;
+
+    const inputValue = event.target.value;
+    const cursorPosition =
+      event.target.selectionStart ?? inputValue.length;
+
+    // Allow only numbers and one decimal point.
+    const cleaned = inputValue
+      .replace(/,/g, "")
+      .replace(/[^\d.]/g, "")
+      .replace(/(\..*)\./g, "$1");
+
+    const formatted = formatAmount(cleaned);
+
+    const digitsBeforeCursor = inputValue
+      .slice(0, cursorPosition)
+      .replace(/[^\d.]/g, "").length;
+
+    let newCursor = 0;
+    let count = 0;
+
+    while (
+      newCursor < formatted.length &&
+      count < digitsBeforeCursor
+    ) {
+      if (/[\d.]/.test(formatted[newCursor])) {
+        count++;
+      }
+
+      newCursor++;
+    }
+
+    cursorRef.current = newCursor;
+
+    onAmountChange(cleaned);
+  };
+
+  return (
+    <div className={cn("w-full space-y-4", className)}>
+      <label className="block text-base font-medium text-[#171717] sm:text-xl">
+        {label}
+      </label>
+
+      <div className="flex min-w-0 items-center justify-between gap-2 sm:gap-4">
+        <CurrencySelector
+          value={currency}
+          onChange={onCurrencyChange}
+          disabled={disabled}
+        />
+
+        <div className="flex min-w-0 flex-1 items-center justify-end overflow-hidden">
+          <Input
+            ref={inputRef}
+            type="text"
+            inputMode="decimal"
+            autoComplete="off"
+            spellCheck={false}
+            value={formatAmount(amount)}
+            onChange={handleAmountChange}
+            disabled={disabled}
+            readOnly={readOnly}
+            placeholder="0.00"
+            aria-label={`${label} amount`}
+            className={cn(
+              "h-auto min-w-0 w-full border-0 bg-transparent p-0",
+              "text-right font-extrabold tracking-[-0.055em]",
+              "text-foreground shadow-none",
+              "placeholder:text-foreground/30",
+              "focus-visible:ring-0 focus-visible:ring-offset-0",
+              "disabled:opacity-100"
+            )}
+            style={{
+              fontSize: `clamp(20px, ${fontSize}px, ${fontSize}px)`,
+              lineHeight: 1.15,
+              fontVariantNumeric: "tabular-nums",
+              transition: "font-size 220ms ease-in-out",
+            }}
+          />
+        </div>
+      </div>
+    </div>
+  );
+}
