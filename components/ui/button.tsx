@@ -8,7 +8,8 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: "bg-primary text-primary-foreground hover:bg-primary/80",
+        default:
+          "bg-primary text-primary-foreground hover:bg-primary/80 focus-visible:border-primary/40 focus-visible:ring-primary/20 dark:bg-primary/20 dark:hover:bg-primary/30 dark:focus-visible:ring-primary/40",
         outline:
           "border-border bg-background hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:bg-transparent dark:hover:bg-input/30",
         secondary:
@@ -25,14 +26,37 @@ const buttonVariants = cva(
       },
       size: {
         default:
-          "h-9 gap-1.5 px-3 has-data-[icon=inline-end]:pe-2.5 has-data-[icon=inline-start]:ps-2.5",
-        xs: "h-6 gap-1 px-2.5 text-xs has-data-[icon=inline-end]:pe-2 has-data-[icon=inline-start]:ps-2 [&_svg:not([class*='size-'])]:size-3",
-        sm: "h-8 gap-1 px-3 has-data-[icon=inline-end]:pe-2 has-data-[icon=inline-start]:ps-2",
-        lg: "h-10 gap-1.5 px-4 has-data-[icon=inline-end]:pe-3 has-data-[icon=inline-start]:ps-3",
-        icon: "size-9",
-        "icon-xs": "size-6 [&_svg:not([class*='size-'])]:size-3",
-        "icon-sm": "size-8",
-        "icon-lg": "size-10",
+          "h-12 gap-2 px-5 text-sm leading-5 " +
+          "has-data-[icon=inline-start]:ps-4 " +
+          "has-data-[icon=inline-end]:pe-4 " +
+          "[&_svg:not([class*='size-'])]:size-5",
+
+        xs:
+          "h-8 gap-1.5 px-3 text-xs leading-4 " +
+          "has-data-[icon=inline-start]:ps-2 " +
+          "has-data-[icon=inline-end]:pe-2 " +
+          "[&_svg:not([class*='size-'])]:size-4",
+
+        sm:
+          "h-10 gap-2 px-4 text-sm leading-5 " +
+          "has-data-[icon=inline-start]:ps-3 " +
+          "has-data-[icon=inline-end]:pe-3 " +
+          "[&_svg:not([class*='size-'])]:size-4.5",
+
+        lg:
+          "h-14 gap-3 px-6 text-base leading-6 " +
+          "has-data-[icon=inline-start]:ps-5 " +
+          "has-data-[icon=inline-end]:pe-5 " +
+          "[&_svg:not([class*='size-'])]:size-6",
+
+        icon: "size-12 " + "[&_svg:not([class*='size-'])]:size-5",
+
+        "icon-xs": "size-8 " + "[&_svg:not([class*='size-'])]:size-4",
+
+        "icon-sm": "size-10 " + "[&_svg:not([class*='size-'])]:size-4.5",
+
+        "icon-lg":
+          "size-14 " + "rounded-full [&_svg:not([class*='size-'])]:size-6",
       },
     },
     defaultVariants: {
