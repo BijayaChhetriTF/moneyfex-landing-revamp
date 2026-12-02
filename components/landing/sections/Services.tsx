@@ -131,22 +131,22 @@ export default function ServicesSection() {
                 variants={cardVariants}
                 className=""
               >
-                 <Card className="group relative border-0 shadow-none">
+                <Card className="group relative border-0 shadow-none">
                   <CardContent className="flex flex-col gap-3 p-5 sm:gap-4 sm:p-6">
-                <div className="flex items-center justify-between">
-                  <div className="flex size-12 items-center justify-center rounded-2xl bg-primary/10 text-primary transition-all duration-300 group-hover:bg-primary group-hover:text-primary-foreground sm:size-14">
-                    <Icon size={26} strokeWidth={1.8} />
-                  </div>
-                </div>
+                    <div className="flex items-center justify-between">
+                      <div className="flex size-12 items-center justify-center rounded-2xl bg-primary/10 text-primary transition-all duration-300 group-hover:bg-primary group-hover:text-primary-foreground sm:size-14">
+                        <Icon size={26} strokeWidth={1.8} />
+                      </div>
+                    </div>
 
-                <h3 className="text-base font-bold text-foreground sm:text-lg lg:text-xl">
-                  {service.title}
-                </h3>
+                    <h3 className="text-base font-bold text-foreground sm:text-lg lg:text-xl">
+                      {service.title}
+                    </h3>
 
-                <p className="mt-3 flex-1 text-sm leading-6 text-muted-foreground  sm:leading-7">
-                  {service.description}
-                </p>
-                </CardContent>
+                    <p className="mt-3 flex-1 text-sm leading-6 text-muted-foreground  sm:leading-7">
+                      {service.description}
+                    </p>
+                  </CardContent>
                 </Card>
               </motion.div>
             );

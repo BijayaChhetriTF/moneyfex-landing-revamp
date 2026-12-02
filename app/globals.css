@@ -63,14 +63,14 @@
   --card-foreground: oklch(0.148 0.004 228.8);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.148 0.004 228.8);
-  --primary: oklch(73.461% 0.15895 236.383);
+  --primary: oklch(74.116% 0.15417 234.383);
   --primary-foreground: oklch(0.984 0.019 200.873);
   --tertiary: oklch(0.3742 0.0824 237.96);
   --tertiary-foreground: oklch(0.984 0.019 200.873);
   --secondary: oklch(91.174% 0.04612 244.38);
   --secondary-foreground: oklch(36.929% 0.08568 240.74);
   --muted: oklch(0.963 0.002 197.1);
-  --muted-foreground: hsl(191, 9%, 45%);
+  --muted-foreground: oklch(56.361% 0.02108 213.651);
   --accent: oklch(0.963 0.002 197.1);
   --accent-foreground: oklch(0.218 0.008 223.9);
   --destructive: oklch(0.577 0.245 27.325);
@@ -159,5 +159,26 @@
   }
   html {
     @apply font-sans;
+  }
+}
+
+@keyframes moneyfex-card-shrink {
+  to {
+    transform: scale(0.94) translateY(-8px);
+    opacity: 0.72;
+  }
+}
+
+@supports (animation-timeline: view()) {
+  #how-it-works article {
+    animation: moneyfex-card-shrink linear both;
+    animation-timeline: view();
+    animation-range: exit 0% exit 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #how-it-works article {
+    animation: none !important;
   }
 }
