@@ -9,6 +9,7 @@ import {
   Wallet,
   Headset,
   UsersRound,
+  Star,
 } from "lucide-react";
 
 const services = [
@@ -44,16 +45,11 @@ const services = [
 
 const trustHighlights = [
   {
-    title: "Excellent on Trustpilot",
+    title: "Top rated by our customers",
     icon: "trustpilot",
   },
   {
-    title: (
-      <>
-        24/7/365 human support
-        <sup className="ml-0.5 text-xs text-primary">2</sup>
-      </>
-    ),
+    title: <>24/7/365 human support</>,
     icon: "support",
   },
   {
@@ -98,7 +94,7 @@ function TrustpilotIcon() {
 
 function TrustIcon({ icon }: { icon: string }) {
   if (icon === "trustpilot") {
-    return <TrustpilotIcon />;
+    return <Star size={40} strokeWidth={2} />;
   }
 
   if (icon === "support") {
@@ -131,7 +127,11 @@ export default function ServicesSection() {
                 variants={cardVariants}
                 className=""
               >
+<<<<<<< HEAD
                 <Card className="group relative border-0 shadow-none">
+=======
+                <Card className="group relative border-0 shadow-none h-full">
+>>>>>>> 74993fe8335de18274f3ee8b5c9cce04fbd6484a
                   <CardContent className="flex flex-col gap-3 p-5 sm:gap-4 sm:p-6">
                     <div className="flex items-center justify-between">
                       <div className="flex size-12 items-center justify-center rounded-2xl bg-primary/10 text-primary transition-all duration-300 group-hover:bg-primary group-hover:text-primary-foreground sm:size-14">

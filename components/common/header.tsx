@@ -127,7 +127,7 @@ export default function Header() {
             variant="outline"
             size="sm"
             asChild
-            className="group border-border bg-background text-tertiary transition-all duration-200 hover:border-tertiary hover:bg-secondary hover:text-tertiary"
+            className="group border-tertiary bg-transparent text-tertiary transition-all duration-200 hover:border-tertiary hover:bg-tertiary hover:text-tertiary-foreground"
           >
             <Link href="#download">
               Download App
