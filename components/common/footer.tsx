@@ -77,7 +77,6 @@ const footerGroups = [
   },
 ];
 
-<<<<<<< HEAD
 export default function Footer() {
   return (
     <footer className="bg-accent py-10">
@@ -98,35 +97,6 @@ export default function Footer() {
             <div className="mt-6 flex items-center gap-2">
               <Facebook className="size-5" />
               {socialLinks.map((link) => (
-=======
-// const socials = [
-//   { label: "Facebook", icon: Facebook, href: "#" },
-//   { label: "LinkedIn", icon: Linkedin, href: "#" },
-//   { label: "Instagram", icon: Instagram, href: "#" },
-//   { label: "YouTube", icon: Youtube, href: "#" },
-// ];
-
-export default function Footer() {
-  return (
-    <footer className="bg-accent text-primary">
-      <div className="mx-auto max-w-[1440px] px-5 pb-8 pt-10 sm:px-8 sm:pt-14 lg:px-12 lg:pt-16">
-        {/* Top divider */}
-
-        {/* Brand and social links */}
-        <div className="flex flex-col justify-between gap-8 py-10 sm:flex-row sm:items-center sm:py-14">
-          <Link href="/" aria-label="MoneyFex home">
-            <Image
-              src="/images/moneyfex_logo.svg"
-              alt="MoneyFex"
-              width={190}
-              height={48}
-              className="h-auto w-36 sm:w-44"
-            />
-          </Link>
-
-          {/* <div className="flex items-center gap-3 sm:gap-5">
-                {socials.map(({ label, icon: Icon, href }) => (
->>>>>>> 344fc10 (refactor: replace HowItWorksSection with HowItWorks component and enhance animations)
                 <Link
                   key={link.name}
                   href={link.url}
@@ -213,7 +183,6 @@ export default function Footer() {
               </Link>
             </div>
 
-<<<<<<< HEAD
             <div className="mt-4 flex w-fit items-center gap-3 rounded-lg border border-primary/10 bg-card px-5 py-4">
               <Image
                 src="/images/pci-security.png"
@@ -222,17 +191,6 @@ export default function Footer() {
                 height={100}
                 className="h-auto"
               />
-=======
-            <div className="mt-8 flex w-fit items-center gap-3 rounded-lg border border-primary/10 bg-card px-5 py-4">
-              <Image
-                src="/images/pci-security.png"
-                alt="PCI"
-                width={100}
-                height={100}
-                className="h-auto"
-              />
-              {/* <span className="self-start text-[9px]">®</span> */}
->>>>>>> 344fc10 (refactor: replace HowItWorksSection with HowItWorks component and enhance animations)
             </div>
           </div>
         </div>
