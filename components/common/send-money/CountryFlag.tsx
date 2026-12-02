@@ -1,4 +1,3 @@
-
 import { cn } from "@/lib/utils";
 
 interface CountryFlagProps {
@@ -6,10 +5,7 @@ interface CountryFlagProps {
   className?: string;
 }
 
-export function CountryFlag({
-  countryCode,
-  className,
-}: CountryFlagProps) {
+export function CountryFlag({ countryCode, className }: CountryFlagProps) {
   return (
     <span
       role="img"
@@ -18,7 +14,7 @@ export function CountryFlag({
         "relative inline-flex h-6 w-6 shrink-0",
         "overflow-hidden rounded-full",
         "border border-black/10",
-        className
+        className,
       )}
     >
       <span
@@ -29,11 +25,9 @@ export function CountryFlag({
           "absolute! inset-0! m-0!",
           "block! h-full! w-full!",
           "rounded-none!",
-          "bg-cover! bg-center!"
+          "bg-cover! bg-center!",
         )}
       />
     </span>
   );
 }
-
-

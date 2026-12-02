@@ -40,10 +40,7 @@ export function formatAmount(value: string): string {
 
   const [integerPart, decimalPart] = value.split(".");
 
-  const formattedInteger = integerPart.replace(
-    /\B(?=(\d{3})+(?!\d))/g,
-    ","
-  );
+  const formattedInteger = integerPart.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
 
   return decimalPart !== undefined
     ? `${formattedInteger}.${decimalPart}`
@@ -68,22 +65,16 @@ export function CurrencyAmountInput({
   React.useLayoutEffect(() => {
     if (cursorRef.current === null || !inputRef.current) return;
 
-    inputRef.current.setSelectionRange(
-      cursorRef.current,
-      cursorRef.current
-    );
+    inputRef.current.setSelectionRange(cursorRef.current, cursorRef.current);
 
     cursorRef.current = null;
   }, [amount]);
 
-  const handleAmountChange = (
-    event: React.ChangeEvent<HTMLInputElement>
-  ) => {
+  const handleAmountChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     if (!onAmountChange) return;
 
     const inputValue = event.target.value;
-    const cursorPosition =
-      event.target.selectionStart ?? inputValue.length;
+    const cursorPosition = event.target.selectionStart ?? inputValue.length;
 
     // Allow only numbers and one decimal point.
     const cleaned = inputValue
@@ -100,10 +91,7 @@ export function CurrencyAmountInput({
     let newCursor = 0;
     let count = 0;
 
-    while (
-      newCursor < formatted.length &&
-      count < digitsBeforeCursor
-    ) {
+    while (newCursor < formatted.length && count < digitsBeforeCursor) {
       if (/[\d.]/.test(formatted[newCursor])) {
         count++;
       }
@@ -118,7 +106,10 @@ export function CurrencyAmountInput({
 
   return (
     <div className={cn("w-full space-y-2", className)}>
-      <label className="block font-medium text-foreground/80" htmlFor="amount-input">
+      <label
+        className="block font-medium text-foreground/80"
+        htmlFor="amount-input"
+      >
         {label}
       </label>
 
@@ -143,12 +134,12 @@ export function CurrencyAmountInput({
             placeholder="0.00"
             aria-label={`${label} amount`}
             className={cn(
-              "h-auto min-w-0 w-full border-0 bg-transparent p-0",
+              "h-auto min-w-0 w-full rounded-none border-0 bg-transparent p-0",
               "text-right font-extrabold tracking-[-0.055em]",
               "text-foreground shadow-none",
               "placeholder:text-foreground/30",
               "focus-visible:ring-0 focus-visible:ring-offset-0",
-              "disabled:opacity-100"
+              "disabled:opacity-100",
             )}
             style={{
               fontSize: `clamp(20px, ${fontSize}px, ${fontSize}px)`,

@@ -31,8 +31,10 @@
   --color-muted: var(--muted);
   --color-secondary-foreground: var(--secondary-foreground);
   --color-secondary: var(--secondary);
-  --color-primary-foreground: var(--primary-foreground);
   --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-tertiary: var(--tertiary);
+  --color-tertiary-foreground: var(--tertiary-foreground);
   --color-popover-foreground: var(--popover-foreground);
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
@@ -63,6 +65,8 @@
   --popover-foreground: oklch(0.148 0.004 228.8);
   --primary: oklch(73.461% 0.15895 236.383);
   --primary-foreground: oklch(0.984 0.019 200.873);
+  --tertiary: oklch(0.3742 0.0824 237.96);
+  --tertiary-foreground: oklch(0.984 0.019 200.873);
   --secondary: oklch(91.174% 0.04612 244.38);
   --secondary-foreground: oklch(36.929% 0.08568 240.74);
   --muted: oklch(0.963 0.002 197.1);
@@ -104,6 +108,8 @@
   --popover-foreground: oklch(0.987 0.002 197.1);
   --primary: oklch(0.45 0.085 224.283);
   --primary-foreground: oklch(0.984 0.019 200.873);
+  --tertiary: oklch(0.3742 0.0824 237.96);
+  --tertiary-foreground: oklch(0.984 0.019 200.873);
   --secondary: oklch(0.274 0.006 286.033);
   --secondary-foreground: oklch(0.985 0 0);
   --muted: oklch(0.275 0.011 216.9);
@@ -143,6 +149,9 @@
   }
   body {
     @apply bg-background text-foreground;
+  }
+  .container {
+    @apply mx-auto max-w-7xl px-5;
   }
   button:not(:disabled),
   [role="button"]:not(:disabled) {

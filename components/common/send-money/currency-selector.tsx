@@ -23,11 +23,7 @@ import {
 } from "@/components/ui/command";
 import { ScrollArea } from "@/components/ui/scroll-area";
 
-import {
-  CURRENCIES,
-  POPULAR_CURRENCIES,
-  type Currency,
-} from "./currency-data";
+import { CURRENCIES, POPULAR_CURRENCIES, type Currency } from "./currency-data";
 import { CountryFlag } from "./CountryFlag";
 
 interface CurrencySelectorProps {
@@ -59,11 +55,11 @@ export function CurrencySelector({
   });
 
   const popular = filtered.filter((currency) =>
-    POPULAR_CURRENCIES.includes(currency.code)
+    POPULAR_CURRENCIES.includes(currency.code),
   );
 
   const others = filtered.filter(
-    (currency) => !POPULAR_CURRENCIES.includes(currency.code)
+    (currency) => !POPULAR_CURRENCIES.includes(currency.code),
   );
 
   const selectCurrency = (currency: Currency) => {
@@ -86,7 +82,7 @@ export function CurrencySelector({
             "transition-colors hover:bg-accent/80",
             "focus-visible:outline-none focus-visible:ring-2",
             "focus-visible:ring-primary disabled:opacity-50",
-            "p-2"
+            "p-2",
           )}
         >
           <CountryFlag countryCode={selectedCurrency.flagCode} />
@@ -106,14 +102,12 @@ export function CurrencySelector({
       >
         <Command shouldFilter={false}>
           <div className="p-3">
-             
-              <CommandInput
-                placeholder="Type a currency / country"
-                value={search}
-                onValueChange={setSearch}
-                className="h-full text-base  "
-              />
-            
+            <CommandInput
+              placeholder="Type a currency / country"
+              value={search}
+              onValueChange={setSearch}
+              className="h-full text-base  "
+            />
           </div>
 
           <ScrollArea className="h-95">
@@ -179,22 +173,18 @@ function CurrencyItem({
       className={cn(
         "my-1.5 flex h-12 cursor-pointer items-center gap-3",
         "border border-transparent px-3",
-        selected && "border-primary bg-white"
+        selected && "border-primary bg-white",
       )}
     >
       <CountryFlag countryCode={currency.flagCode} />
 
-      <span className="font-medium text-foreground">
-        {currency.code}
-      </span>
+      <span className="font-medium text-foreground">{currency.code}</span>
 
       <span className="min-w-0 flex-1 truncate text-muted-foreground">
         {currency.name}
       </span>
 
-      {selected && (
-        <Check className="size-6 shrink-0 text-primary" />
-      )}
+      {selected && <Check className="size-6 shrink-0 text-primary" />}
     </CommandItem>
   );
 }

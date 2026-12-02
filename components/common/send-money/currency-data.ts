@@ -26,10 +26,4 @@ export const CURRENCIES: Currency[] = [
   { code: "PHP", name: "Philippine Peso", symbol: "₱", flagCode: "ph" },
 ];
 
-export const POPULAR_CURRENCIES = [
-  "EUR",
-  "GBP",
-  "USD",
-  "NPR",
-  "INR",
-];
+export const POPULAR_CURRENCIES = ["EUR", "GBP", "USD", "NPR", "INR"];

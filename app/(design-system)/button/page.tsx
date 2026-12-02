@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 import {
   ArrowDown,
   ArrowRight,
@@ -76,6 +77,18 @@ const iconSizes = [
   { name: "Default", size: "icon", dimensions: "48 px" },
   { name: "Large", size: "icon-lg", dimensions: "56 px" },
 ] as const
+=======
+import { Button } from "@/components/ui/button";
+import {
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectLabel,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+>>>>>>> 0fc17e6 (fix: standardize code formatting and import statements across components)
 
 export default function Page() {
   return (
@@ -297,6 +310,32 @@ export default function Page() {
           </section>
         </div>
       </div>
+<<<<<<< HEAD
     </main>
   )
+=======
+      <div className="mt-4 flex gap-2">
+        <Button className="" variant="secondary">
+          Secondary
+        </Button>
+        <Select>
+          <SelectTrigger className="w-full max-w-48">
+            <SelectValue placeholder="Select a fruit" />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectGroup>
+              <SelectLabel>Fruits</SelectLabel>
+              <SelectItem value="apple">Apple</SelectItem>
+              <SelectItem value="banana">Banana</SelectItem>
+              <SelectItem value="blueberry">Blueberry</SelectItem>
+              <SelectItem value="grapes">Grapes</SelectItem>
+              <SelectItem value="pineapple">Pineapple</SelectItem>
+            </SelectGroup>
+          </SelectContent>
+        </Select>
+      </div>
+      <div className="mt-4 flex gap-2"></div>
+    </div>
+  );
+>>>>>>> 0fc17e6 (fix: standardize code formatting and import statements across components)
 }
