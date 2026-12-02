@@ -243,12 +243,12 @@ export default function HowItWorks() {
 
               {/* Eyebrow */}
 
-              <motion.p
+              {/* <motion.p
                 variants={itemVariants}
                 className="mt-4 text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground"
               >
                 How would you like to send?
-              </motion.p>
+              </motion.p> */}
 
               {/* Transfer Method Tabs */}
 
@@ -285,7 +285,7 @@ export default function HowItWorks() {
                   Your transfer, simplified.
                 </h3>
 
-                <p className="mt-4 max-w-sm text-base font-medium leading-8 text-muted-foreground sm:text-lg">
+                <p className="mt-4 max-w-md text-base font-medium leading-8 text-muted-foreground sm:text-lg">
                   No complicated processes. Just a few easy steps to get your
                   money where it needs to be.
                 </p>

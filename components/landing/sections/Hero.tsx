@@ -1,7 +1,10 @@
 "use client";
 
 import MoneyTransferCard from "@/components/common/send-money/money-transfer-card";
+import { Button } from "@/components/ui/button";
+import { ArrowUpRight } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
+import Link from "next/link";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 24 },
@@ -34,7 +37,7 @@ export default function Hero() {
               animate="visible"
               className="space-y-8 lg:sticky lg:top-32 lg:self-start"
             >
-              <motion.div variants={fadeUp} className="space-y-9">
+              <motion.div variants={fadeUp} className="space-y-6">
                 <h1 className="text-4xl font-extrabold leading-[1.12] tracking-tighter text-foreground sm:text-5xl lg:text-6xl xl:text-7xl">
                   Fast, Secure & <br /> Hassle-Free Money
                   <span className="relative block text-primary">
@@ -60,6 +63,17 @@ export default function Hero() {
                   reliable, and secure transfers. Enjoy a seamless way to send
                   money anytime, anywhere, with complete peace of mind.
                 </p>
+               <Button
+          variant="outline"
+            size="sm"
+            asChild
+            className="group border-tertiary bg-transparent text-tertiary transition-all duration-200 hover:border-tertiary hover:bg-tertiary hover:text-tertiary-foreground"
+          >
+                    <Link href="#download">
+                      Download App
+                      <ArrowUpRight className="size-4" />
+                    </Link>
+                  </Button>
               </motion.div>
             </motion.div>
           </div>

@@ -108,7 +108,7 @@ export default function Services() {
   const shouldReduceMotion = useReducedMotion();
 
   return (
-    <section className="relative overflow-hidden -mt-16 pb-20 lg:-mt-32 lg:pb-28">
+    <section className="relative overflow-hidden -mt-16 pb-20 lg:-mt-24 lg:pb-28">
       <div className="container relative">
         {/* Services Grid */}
         <motion.div

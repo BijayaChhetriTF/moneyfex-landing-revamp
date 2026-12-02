@@ -70,7 +70,7 @@ export default function Testimonials() {
   );
 
   return (
-    <section className="relative overflow-x-clip rounded-t-[50px] rounded-b-[50px] bg-accent py-20 sm:py-24 ">
+    <section className="relative overflow-x-clip rounded-t-[50px] bg-accent py-20 sm:py-24 ">
       {/* Main Container */}
       <div className="container">
         <div className="grid items-center gap-12 lg:grid-cols-[0.85fr_1.35fr] lg:gap-16">
@@ -87,16 +87,7 @@ export default function Testimonials() {
             viewport={{ once: true, amount: 0.2 }}
             className="relative z-10 max-w-xl"
           >
-            {/* Verified Label */}
-            <motion.div variants={fadeUp}>
-              <div className="mb-8 inline-flex items-center gap-3 text-foreground">
-                <ShieldCheck className="size-7" strokeWidth={1.8} />
-
-                <span className="text-lg font-bold underline underline-offset-4 sm:text-xl">
-                  Verified reviews
-                </span>
-              </div>
-            </motion.div>
+             
 
             {/* Heading */}
             <motion.h2
