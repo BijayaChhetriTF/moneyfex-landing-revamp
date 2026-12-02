@@ -80,11 +80,11 @@ export default function FAQSection() {
           }}
           className="mx-auto mb-12 max-w-2xl text-center sm:mb-16"
         >
-          <h2 className="text-4xl font-extrabold leading-[1.08] tracking-tight text-foreground sm:text-5xl lg:text-5xl">
+          <h2 className="text-4xl font-extrabold leading-[1.08] tracking-tight text-secondary-foreground sm:text-5xl lg:text-5xl">
             Sending made simple.
           </h2>
 
-          <p className="mx-auto mt-5 max-w-xl text-base font-medium leading-8 text-muted-foreground sm:text-lg">
+          <p className="mx-auto mt-5 max-w-xl text-base font-medium leading-8 text-secondary-foreground/70 sm:text-lg">
             From making your first transfer to tracking your money, find
             straightforward answers to the questions that matter.
           </p>

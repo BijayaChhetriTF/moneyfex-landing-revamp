@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion } from "motion/react";
 import { ArrowLeft, ArrowRight, ShieldCheck } from "lucide-react";
 import type { CarouselApi } from "@/components/ui/carousel";
 

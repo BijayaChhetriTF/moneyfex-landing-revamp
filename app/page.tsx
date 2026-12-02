@@ -1,9 +1,10 @@
 import Header from "@/components/common/header";
 
-import Testimonials from "@/components/landing/sections/testimonials";
-import HowItWorks from "@/components/landing/sections/how-it-works";
-import FAQ from "@/components/landing/sections/faq";
 import Footer from "@/components/common/footer";
+import FAQ from "@/components/landing/sections/faq";
+import HowItWorks from "@/components/landing/sections/how-it-works";
+import Testimonials from "@/components/landing/sections/testimonials";
+// import SecuritySection from "@/components/landing/sections/SecuritySection";
 import Services from "@/components/landing/sections/Services";
 import Hero from "@/components/landing/sections/Hero";
 
