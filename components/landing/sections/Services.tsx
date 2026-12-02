@@ -127,11 +127,7 @@ export default function ServicesSection() {
                 variants={cardVariants}
                 className=""
               >
-<<<<<<< HEAD
-                <Card className="group relative border-0 shadow-none">
-=======
-                <Card className="group relative border-0 shadow-none h-full">
->>>>>>> 74993fe8335de18274f3ee8b5c9cce04fbd6484a
+                <Card className="group relative h-full border-0 shadow-none">
                   <CardContent className="flex flex-col gap-3 p-5 sm:gap-4 sm:p-6">
                     <div className="flex items-center justify-between">
                       <div className="flex size-12 items-center justify-center rounded-2xl bg-primary/10 text-primary transition-all duration-300 group-hover:bg-primary group-hover:text-primary-foreground sm:size-14">

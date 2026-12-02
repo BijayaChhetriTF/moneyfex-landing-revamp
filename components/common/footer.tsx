@@ -118,15 +118,15 @@ export default function Footer() {
             </h3>
 
             <div className="flex flex-wrap gap-2">
-              <AppStoreLink type="google" />
-              <AppStoreLink type="apple" />
+              {/* <AppStoreLink type="google" />
+              <AppStoreLink type="apple" /> */}
             </div>
 
             <div className="mt-8 flex w-fit items-center gap-3 rounded-lg border border-primary/10 bg-card px-5 py-4">
               <Image src="/images/pci-security.png" alt="PCI" width={100} height={100} className="h-auto" />
               {/* <span className="self-start text-[9px]">®</span> */}
             </div>
-            
+
           </div>
         </div>
 
