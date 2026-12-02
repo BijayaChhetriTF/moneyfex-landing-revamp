@@ -1,7 +1,7 @@
 "use client";
 
 import MoneyTransferCard from "@/components/common/send-money/money-transfer-card";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion } from "motion/react";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 24 },
