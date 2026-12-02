@@ -1,10 +1,10 @@
-"use client"
+"use client";
 
-import { useEffect, useRef, useState } from "react"
-import { ArrowLeft, ArrowRight, Star } from "lucide-react"
-import { motion, useReducedMotion } from "motion/react"
+import { useEffect, useRef, useState } from "react";
+import { ArrowLeft, ArrowRight, Star } from "lucide-react";
+import { motion, useReducedMotion } from "motion/react";
 
-import { Button } from "./ui/button"
+import { Button } from "./ui/button";
 
 const testimonials = [
   {
@@ -42,58 +42,58 @@ const testimonials = [
     quote:
       "The fees are clear before I send, and the money gets there when promised. Moneyfex has become part of how I look after home.",
   },
-]
+];
 
-export default function TestimonialsSection() {
-  const [activeIndex, setActiveIndex] = useState(0)
-  const [positions, setPositions] = useState<number[]>([])
+export default function TestimonialsSectionBold() {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [positions, setPositions] = useState<number[]>([]);
 
-  const trackRef = useRef<HTMLDivElement>(null)
-  const cardRefs = useRef<(HTMLArticleElement | null)[]>([])
+  const trackRef = useRef<HTMLDivElement>(null);
+  const cardRefs = useRef<(HTMLArticleElement | null)[]>([]);
 
-  const shouldReduceMotion = useReducedMotion()
+  const shouldReduceMotion = useReducedMotion();
 
-  const isFirst = activeIndex === 0
-  const isLast = activeIndex === testimonials.length - 1
+  const isFirst = activeIndex === 0;
+  const isLast = activeIndex === testimonials.length - 1;
 
   // Measure actual card positions, including gaps.
   useEffect(() => {
-    const track = trackRef.current
+    const track = trackRef.current;
 
-    if (!track) return
+    if (!track) return;
 
     const updatePositions = () => {
-      const firstCard = cardRefs.current[0]
+      const firstCard = cardRefs.current[0];
 
-      if (!firstCard) return
+      if (!firstCard) return;
 
-      const firstOffset = firstCard.offsetLeft
+      const firstOffset = firstCard.offsetLeft;
 
       const nextPositions = cardRefs.current.map(
-        (card) => (card?.offsetLeft ?? firstOffset) - firstOffset
-      )
+        (card) => (card?.offsetLeft ?? firstOffset) - firstOffset,
+      );
 
-      setPositions(nextPositions)
-    }
+      setPositions(nextPositions);
+    };
 
-    updatePositions()
+    updatePositions();
 
-    const observer = new ResizeObserver(updatePositions)
+    const observer = new ResizeObserver(updatePositions);
 
-    observer.observe(track)
+    observer.observe(track);
 
     cardRefs.current.forEach((card) => {
-      if (card) observer.observe(card)
-    })
+      if (card) observer.observe(card);
+    });
 
-    return () => observer.disconnect()
-  }, [])
+    return () => observer.disconnect();
+  }, []);
 
   const goTo = (index: number) => {
-    const nextIndex = Math.max(0, Math.min(index, testimonials.length - 1))
+    const nextIndex = Math.max(0, Math.min(index, testimonials.length - 1));
 
-    setActiveIndex(nextIndex)
-  }
+    setActiveIndex(nextIndex);
+  };
 
   const slideTransition = shouldReduceMotion
     ? { duration: 0 }
@@ -102,14 +102,14 @@ export default function TestimonialsSection() {
         stiffness: 110,
         damping: 24,
         mass: 0.9,
-      }
+      };
 
   const fadeTransition = shouldReduceMotion
     ? { duration: 0 }
     : {
         duration: 0.35,
         ease: "easeInOut" as const,
-      }
+      };
 
   return (
     <main className="min-h-svh overflow-hidden bg-background">
@@ -119,20 +119,24 @@ export default function TestimonialsSection() {
       >
         {/* Left Content */}
         <div className="px-5 sm:px-8 md:pl-10 lg:pl-16">
-          <div className="mb-5 flex items-center gap-2 text-sm">
+          {/* <div className="mb-5 flex items-center gap-2 text-sm">
             <span className="font-semibold">4.8</span>
             <span className="flex size-5 items-center justify-center rounded-full bg-amber-500 text-background">
               <Star className="size-3 fill-current" aria-hidden="true" />
             </span>
             <span className="text-muted-foreground">400+ reviews</span>
-          </div>
+          </div> */}
 
           <h1
             id="testimonials-heading"
             className="max-w-[620px] text-[clamp(3rem,4vw,5rem)] leading-[0.86] font-black tracking-tighter uppercase"
           >
-            SENDING MONEY. STAYING CONNECTED.
+            From our customers
           </h1>
+          <p className="mt-6 text-muted-foreground text-base lg:text-lg">
+            Hear how MoneyFex helps people send money, support loved ones, and
+            stay connected across borders.
+          </p>
 
           {/* Slider Navigation */}
           <div className="mt-8 flex gap-3">
@@ -178,16 +182,16 @@ export default function TestimonialsSection() {
             className="flex w-max gap-5"
           >
             {testimonials.map((testimonial, index) => {
-              const isDarkCard = index % 2 === 0
+              const isDarkCard = index % 2 === 0;
 
               // Cards before the active card fade out.
-              const isVisible = index >= activeIndex
+              const isVisible = index >= activeIndex;
 
               return (
                 <motion.article
                   key={testimonial.name}
                   ref={(element) => {
-                    cardRefs.current[index] = element
+                    cardRefs.current[index] = element;
                   }}
                   initial={false}
                   animate={{
@@ -198,18 +202,18 @@ export default function TestimonialsSection() {
                   aria-hidden={!isVisible}
                   className={`flex h-[410px] w-[min(82vw,330px)] shrink-0 flex-col overflow-hidden rounded-[28px] p-7 sm:h-[440px] sm:p-8 ${
                     isDarkCard
-                      ? "bg-[#014667] text-white"
+                      ? "bg-tertiary text-tertiary-foreground"
                       : "bg-secondary text-secondary-foreground"
                   }`}
                 >
                   {/* Country Flag */}
                   <span
-                    className="mb-6 flex size-[92px] shrink-0 items-center justify-center overflow-hidden rounded-full bg-background/15"
+                    className="relative mb-6 flex size-16 shrink-0 items-center justify-center overflow-hidden rounded-full bg-background/15"
                     aria-label={testimonial.country}
                     role="img"
                   >
                     <span
-                      className={`fi fi-${testimonial.countryCode} block size-full`}
+                      className={`fi fis fi-${testimonial.countryCode} absolute inset-0 m-0 block h-full! w-full! rounded-full bg-cover! bg-center`}
                       aria-hidden="true"
                     />
                   </span>
@@ -230,11 +234,11 @@ export default function TestimonialsSection() {
                     </p>
                   </div>
                 </motion.article>
-              )
+              );
             })}
           </motion.div>
         </div>
       </section>
     </main>
-  )
+  );
 }
