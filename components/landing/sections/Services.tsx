@@ -116,7 +116,7 @@ export default function Services() {
           initial={shouldReduceMotion ? false : "hidden"}
           whileInView="visible"
           viewport={{ once: true, amount: 0.15 }}
-          className="grid grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-5"
+          className="grid sm:grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-5"
         >
           {services.map((service) => {
             const Icon = service.icon;

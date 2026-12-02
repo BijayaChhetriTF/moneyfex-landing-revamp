@@ -150,9 +150,6 @@
   body {
     @apply bg-background text-foreground;
   }
-  .container {
-    @apply mx-auto max-w-7xl px-5;
-  }
   button:not(:disabled),
   [role="button"]:not(:disabled) {
     cursor: pointer;
@@ -160,4 +157,7 @@
   html {
     @apply font-sans;
   }
+}
+.container {
+  @apply mx-auto max-w-7xl px-4;
 }

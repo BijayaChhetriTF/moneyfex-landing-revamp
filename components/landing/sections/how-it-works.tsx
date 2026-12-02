@@ -215,7 +215,7 @@ export default function HowItWorks() {
       id="how-it-works"
       className="relative scroll-mt-20 bg-background py-16 sm:py-20 md:py-24 lg:py-32"
     >
-      <div className="container mx-auto">
+      <div className="container">
         <div className="grid grid-cols-1 items-start gap-10 md:gap-12 lg:grid-cols-[0.72fr_1.28fr] lg:gap-16 xl:gap-20">
           {/* ---------------------------------- */}
           {/* LEFT: Sticky Sidebar */}
@@ -252,16 +252,19 @@ export default function HowItWorks() {
 
               {/* Transfer Method Tabs */}
 
-              <motion.div variants={itemVariants} className="mt-5 w-full">
+              <motion.div
+                variants={itemVariants}
+                className="mt-6 md:my-8 w-full"
+              >
                 <Tabs
                   value={activeMethod}
                   onValueChange={handleTabChange}
                   className="w-full"
                 >
-                  <TabsList className="grid min-h-14 w-full grid-cols-2 gap-1 rounded-full border border-border bg-card p-1.5">
+                  <TabsList className="grid min-h-14 grid-cols-2 gap-1 rounded-full border border-border bg-card p-1.5 md:max-w-max">
                     <TabsTrigger
                       value="bank"
-                      className="flex h-10 gap-2 rounded-full border-0 px-2 text-xs font-semibold text-muted-foreground shadow-none outline-none ring-0 transition-all focus-visible:border-0 focus-visible:outline-none focus-visible:ring-0 focus-visible:ring-offset-0 data-[state=active]:border-0 data-[state=active]:bg-primary data-[state=active]:text-primary-foreground data-[state=active]:shadow-none sm:text-sm"
+                      className="flex h-10 gap-2 rounded-full border-0 px-6 text-xs font-semibold text-muted-foreground shadow-none outline-none ring-0 transition-all focus-visible:border-0 focus-visible:outline-none focus-visible:ring-0 focus-visible:ring-offset-0 data-[state=active]:border-0 data-[state=active]:bg-primary data-[state=active]:text-primary-foreground data-[state=active]:shadow-none sm:text-sm"
                     >
                       <Landmark className="size-4 shrink-0" />
                       Bank Deposit
@@ -280,7 +283,7 @@ export default function HowItWorks() {
 
               {/* Intro Content */}
 
-              <motion.div variants={itemVariants} className="mt-8 sm:mt-10">
+              <motion.div variants={itemVariants} className="hidden md:block">
                 <h3 className="text-xl font-semibold leading-tight tracking-tight text-foreground/80 sm:text-2xl">
                   Your transfer, simplified.
                 </h3>
@@ -366,7 +369,7 @@ export default function HowItWorks() {
 
                         {/* Animated Icon */}
 
-                        <motion.div
+                        {/* <motion.div
                           initial={
                             shouldReduceMotion
                               ? false
@@ -392,7 +395,7 @@ export default function HowItWorks() {
                           className={`flex size-10 shrink-0 items-center justify-center rounded-xl border-0 transition-transform duration-500 group-hover:scale-110 sm:size-12 ${style.icon}`}
                         >
                           <Icon className="size-5" strokeWidth={1.7} />
-                        </motion.div>
+                        </motion.div> */}
                       </div>
 
                       {/* Card Content */}

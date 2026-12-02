@@ -276,7 +276,7 @@ export default function MoneyTransferCard({
               <Separator className="my-4" />
 
               {/* Total Payable */}
-              <div className="flex items-center justify-between gap-3 pt-1">
+              <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-1">
                 <div className="min-w-0 shrink-0">
                   <p className="text-base font-bold text-foreground">
                     Total to pay

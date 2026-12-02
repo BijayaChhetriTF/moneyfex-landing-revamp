@@ -63,17 +63,17 @@ export default function Hero() {
                   reliable, and secure transfers. Enjoy a seamless way to send
                   money anytime, anywhere, with complete peace of mind.
                 </p>
-               <Button
-          variant="outline"
-            size="sm"
-            asChild
-            className="group border-tertiary bg-transparent text-tertiary transition-all duration-200 hover:border-tertiary hover:bg-tertiary hover:text-tertiary-foreground"
-          >
-                    <Link href="#download">
-                      Download App
-                      <ArrowUpRight className="size-4" />
-                    </Link>
-                  </Button>
+                <Button
+                  variant="outline"
+                  size="sm"
+                  asChild
+                  className="group border-tertiary bg-transparent text-tertiary transition-all duration-200 hover:border-tertiary hover:bg-tertiary hover:text-tertiary-foreground"
+                >
+                  <Link href="#download">
+                    Download App
+                    <ArrowUpRight className="size-4" />
+                  </Link>
+                </Button>
               </motion.div>
             </motion.div>
           </div>
