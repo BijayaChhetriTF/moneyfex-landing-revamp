@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 import {
   ArrowDown,
   ArrowRight,
@@ -9,9 +8,9 @@ import {
   Plus,
   Search,
   X,
-} from "lucide-react"
+} from "lucide-react";
 
-import { Button } from "@/components/ui/button"
+import { Button } from "@/components/ui/button";
 
 const buttonVariants = [
   {
@@ -62,23 +61,21 @@ const buttonVariants = [
     variant: "caution",
     children: "Review changes",
   },
-] as const
+] as const;
 
 const buttonSizes = [
   { name: "Extra small", size: "xs", dimensions: "32 px" },
   { name: "Small", size: "sm", dimensions: "40 px" },
   { name: "Default", size: "default", dimensions: "48 px" },
   { name: "Large", size: "lg", dimensions: "56 px" },
-] as const
+] as const;
 
 const iconSizes = [
   { name: "Extra small", size: "icon-xs", dimensions: "32 px" },
   { name: "Small", size: "icon-sm", dimensions: "40 px" },
   { name: "Default", size: "icon", dimensions: "48 px" },
   { name: "Large", size: "icon-lg", dimensions: "56 px" },
-] as const
-=======
-import { Button } from "@/components/ui/button";
+] as const;
 import {
   Select,
   SelectContent,
@@ -88,7 +85,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
->>>>>>> 0fc17e6 (fix: standardize code formatting and import statements across components)
 
 export default function Page() {
   return (
@@ -144,7 +140,7 @@ export default function Page() {
                     </div>
                     <Button variant={variant}>{children}</Button>
                   </div>
-                )
+                ),
               )}
             </div>
           </section>
@@ -310,10 +306,6 @@ export default function Page() {
           </section>
         </div>
       </div>
-<<<<<<< HEAD
-    </main>
-  )
-=======
       <div className="mt-4 flex gap-2">
         <Button className="" variant="secondary">
           Secondary
@@ -335,7 +327,6 @@ export default function Page() {
         </Select>
       </div>
       <div className="mt-4 flex gap-2"></div>
-    </div>
+    </main>
   );
->>>>>>> 0fc17e6 (fix: standardize code formatting and import statements across components)
 }

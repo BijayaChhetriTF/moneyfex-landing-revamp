@@ -52,7 +52,7 @@ const fadeUp = {
   },
 };
 
-export default function TestimonialsSection() {
+export default function Testimonials() {
   const [api, setApi] = React.useState<CarouselApi>();
   const shouldReduceMotion = useReducedMotion();
 
@@ -168,7 +168,7 @@ export default function TestimonialsSection() {
                     key={testimonial.id}
                     className="basis-full pl-6 sm:basis-[85%] lg:basis-152.5"
                   >
-                    <Card className="flex h-full min-h-125  border-0 shadow-none sm:min-h-135">
+                    <Card className="flex h-full   border-0 shadow-none">
                       <CardContent className="flex min-h-125 w-full flex-col p-8 sm:min-h-135 sm:p-12">
                         {/* Country Flag */}
                         <div className="relative mb-10 flex size-16 items-center justify-center overflow-hidden rounded-full bg-secondary shadow-sm">
@@ -180,17 +180,17 @@ export default function TestimonialsSection() {
                         </div>
 
                         {/* Quote */}
-                        <blockquote className="max-w-120 text-2xl font-bold leading-[1.55] tracking-tight text-foreground ">
+                        <blockquote className="text-xl font-bold leading-[1.55] tracking-tight text-foreground/80">
                           “{testimonial.quote}”
                         </blockquote>
 
                         {/* Customer Details */}
                         <div className="mt-auto pt-12">
-                          <h3 className="text-xl font-bold text-foreground sm:text-2xl">
+                          <h3 className="text-lg font-bold text-foreground sm:text-xl">
                             {testimonial.name}
                           </h3>
 
-                          <p className="mt-2 text-lg font-medium text-muted-foreground sm:text-xl">
+                          <p className="mt-2 text-sm font-medium text-muted-foreground sm:text-lg">
                             {testimonial.country}
                           </p>
                         </div>

@@ -80,7 +80,7 @@ const getAmountFontSize = (amount: string) => {
   return "text-base sm:text-lg";
 };
 
-export default function CurrencyTransferCard({
+export default function MoneyTransferCard({
   onContinue,
 }: CurrencyTransferCardProps) {
   const [sendCurrency, setSendCurrency] = React.useState("GBP");
@@ -188,7 +188,7 @@ export default function CurrencyTransferCard({
             value={receiveMethod}
             onValueChange={(value) => setReceiveMethod(value as ReceiveMethod)}
           >
-            <SelectTrigger className="min-h-20 w-full rounded-xl border-border bg-background px-3 text-left shadow-xs transition-all hover:border-primary/50 hover:bg-accent focus:ring-ring/20">
+            <SelectTrigger className="min-h-16 w-full rounded-xl border-border bg-background px-3 text-left shadow-xs transition-all hover:border-primary/50 hover:bg-accent focus:ring-ring/20">
               <SelectValue placeholder="Select receive method" />
             </SelectTrigger>
 
@@ -208,6 +208,7 @@ export default function CurrencyTransferCard({
                       data-highlighted:text-foreground!
                       data-[state=checked]:bg-accent
                       data-[state=checked]:text-foreground!
+                      mb-1.5
                     "
                   >
                     <div className="flex items-center gap-3">

@@ -1,6 +1,6 @@
 "use client";
 
-import CurrencyTransferCard from "@/components/common/send-money/currency-transfer-card";
+import MoneyTransferCard from "@/components/common/send-money/money-transfer-card";
 import { motion, useReducedMotion } from "framer-motion";
 
 const fadeUp = {
@@ -17,7 +17,7 @@ const staggerContainer = {
   },
 };
 
-export default function HeroSection() {
+export default function Hero() {
   const shouldReduceMotion = useReducedMotion();
   const initial = shouldReduceMotion ? false : "hidden";
 
@@ -55,7 +55,7 @@ export default function HeroSection() {
                   </span>
                 </h1>
 
-                <p className="max-w-xl text-base font-medium leading-8 text-foreground sm:text-lg">
+                <p className="max-w-xl text-base font-medium leading-8 text-muted-foreground sm:text-lg">
                   Send money across borders in just a few clicks with fast,
                   reliable, and secure transfers. Enjoy a seamless way to send
                   money anytime, anywhere, with complete peace of mind.
@@ -75,7 +75,7 @@ export default function HeroSection() {
             }}
             className="relative   w-full  "
           >
-            <CurrencyTransferCard />
+            <MoneyTransferCard />
           </motion.div>
         </div>
       </div>

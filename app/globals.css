@@ -161,24 +161,3 @@
     @apply font-sans;
   }
 }
-
-@keyframes moneyfex-card-shrink {
-  to {
-    transform: scale(0.94) translateY(-8px);
-    opacity: 0.72;
-  }
-}
-
-@supports (animation-timeline: view()) {
-  #how-it-works article {
-    animation: moneyfex-card-shrink linear both;
-    animation-timeline: view();
-    animation-range: exit 0% exit 100%;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  #how-it-works article {
-    animation: none !important;
-  }
-}

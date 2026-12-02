@@ -104,7 +104,7 @@ function TrustIcon({ icon }: { icon: string }) {
   return <UsersRound size={40} strokeWidth={2} />;
 }
 
-export default function ServicesSection() {
+export default function Services() {
   const shouldReduceMotion = useReducedMotion();
 
   return (
