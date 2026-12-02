@@ -1,14 +1,12 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
 import {
   Accordion,
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { ArrowUpRight, MessageCircle, Minus, Plus } from "lucide-react";
-import Link from "next/link";
+import { motion, useReducedMotion } from "framer-motion";
 
 const faqs = [
   {
@@ -69,11 +67,8 @@ export default function FAQSection() {
   const shouldReduceMotion = useReducedMotion();
 
   return (
-    <section
-      id="faq"
-      className="relative overflow-hidden bg-accent rounded-t-[50px] rounded-b-[50px]  py-20 sm:py-24"
-    >
-      <div className="container mx-auto px-4 sm:px-6">
+    <section id="faq" className="relative overflow-hidden py-20 sm:py-24">
+      <div className="container mx-auto p-6 md:p-8 lg:p-12 bg-accent rounded-4xl">
         {/* Section heading */}
         <motion.div
           initial={shouldReduceMotion ? false : { opacity: 0, y: 24 }}

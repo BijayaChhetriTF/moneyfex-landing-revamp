@@ -2,11 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, Star } from "lucide-react";
-<<<<<<< HEAD
 import { motion, useReducedMotion } from "motion/react";
-=======
-import { motion, useReducedMotion } from "framer-motion";
->>>>>>> 344fc10 (refactor: replace HowItWorksSection with HowItWorks component and enhance animations)
 
 import { Button } from "./ui/button";
 
@@ -48,20 +44,12 @@ const testimonials = [
   },
 ];
 
-<<<<<<< HEAD
 export default function TestimonialsSectionBold() {
-=======
-export default function TestimonialsSection() {
->>>>>>> 344fc10 (refactor: replace HowItWorksSection with HowItWorks component and enhance animations)
   const [activeIndex, setActiveIndex] = useState(0);
   const [positions, setPositions] = useState<number[]>([]);
 
   const trackRef = useRef<HTMLDivElement>(null);
-<<<<<<< HEAD
   const cardRefs = useRef<(HTMLArticleElement | null)[]>([]);
-=======
-  const cardRefs = useRef<(HTMLElement | null)[]>([]);
->>>>>>> 344fc10 (refactor: replace HowItWorksSection with HowItWorks component and enhance animations)
 
   const shouldReduceMotion = useReducedMotion();
 
@@ -220,11 +208,7 @@ export default function TestimonialsSection() {
                 >
                   {/* Country Flag */}
                   <span
-<<<<<<< HEAD
                     className="relative mb-6 flex size-16 shrink-0 items-center justify-center overflow-hidden rounded-full bg-background/15"
-=======
-                    className="mb-6 flex size-23 shrink-0 items-center justify-center overflow-hidden rounded-full bg-background/15"
->>>>>>> 344fc10 (refactor: replace HowItWorksSection with HowItWorks component and enhance animations)
                     aria-label={testimonial.country}
                     role="img"
                   >
