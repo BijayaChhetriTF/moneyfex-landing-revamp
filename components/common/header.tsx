@@ -105,19 +105,19 @@ export default function Header() {
         <div className="hidden items-center gap-2 lg:flex xl:gap-3">
           {/* Login */}
           <Button
+            size={"sm"}
             variant="ghost"
-            size="lg"
             asChild
-            className="h-11 rounded-full px-5 text-base font-semibold text-tertiary hover:bg-secondary hover:text-tertiary"
+            className="text-tertiary hover:bg-secondary hover:text-tertiary"
           >
             <Link href="/login">Login</Link>
           </Button>
 
           {/* Sign Up */}
           <Button
-            size="lg"
+            size={"sm"}
             asChild
-            className="h-11 rounded-full bg-tertiary px-6 text-base font-semibold text-tertiary-foreground shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-tertiary/90 hover:shadow-md"
+            className="bg-tertiary text-tertiary-foreground shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-tertiary/90 "
           >
             <Link href="/signup">Sign Up</Link>
           </Button>
@@ -125,9 +125,9 @@ export default function Header() {
           {/* Download App */}
           <Button
             variant="outline"
-            size="lg"
+            size="sm"
             asChild
-            className="group h-11 gap-2 rounded-full border-border bg-background  px-5 text-base font-semibold text-tertiary transition-all duration-200 hover:border-tertiary hover:bg-secondary hover:text-tertiary"
+            className="group border-border bg-background text-tertiary transition-all duration-200 hover:border-tertiary hover:bg-secondary hover:text-tertiary"
           >
             <Link href="#download">
               Download App

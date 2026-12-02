@@ -1,10 +1,7 @@
 "use client";
 
 import CurrencyTransferCard from "@/components/common/send-money/currency-transfer-card";
-import { Button } from "@/components/ui/button";
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowUpRight } from "lucide-react";
-import Link from "next/link";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 24 },
