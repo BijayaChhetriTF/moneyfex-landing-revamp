@@ -1,5 +1,7 @@
+import Footer from "@/components/common/footer";
 import Header from "@/components/common/header";
 import Hero from "@/components/landing/sections/Hero";
+import HowItWorksSection from "@/components/landing/sections/how-it-works-section";
 // import SecuritySection from "@/components/landing/sections/SecuritySection";
 import Services from "@/components/landing/sections/Services";
 import TestimonialsSection from "@/components/landing/sections/TestimonialsSection";
@@ -11,9 +13,11 @@ export default function Page() {
       <Header />
       <Hero />
       <Services />
-      {/* <SecuritySection/> */}
       <TestimonialsSection />
-      <TestimonialsSectionBold />
+      <HowItWorksSection />
+
+      {/* <SecuritySection/> */}
+      <Footer />
     </main>
   );
 }

@@ -1,4 +1,3 @@
-
 "use client";
 
 import * as React from "react";
@@ -67,15 +66,14 @@ export default function TestimonialsSection() {
         api.scrollPrev();
       }
     },
-    [api]
+    [api],
   );
 
   return (
-    <section className="relative overflow-x-clip rounded-t-[50px] bg-accent py-20 sm:py-24 ">
+    <section className="relative overflow-x-clip rounded-t-[50px] rounded-b-[50px] bg-accent py-20 sm:py-24 ">
       {/* Main Container */}
       <div className="container">
         <div className="grid items-center gap-12 lg:grid-cols-[0.85fr_1.35fr] lg:gap-16">
-
           {/* Left Content */}
           <motion.div
             variants={{
@@ -172,7 +170,6 @@ export default function TestimonialsSection() {
                   >
                     <Card className="flex h-full min-h-125  border-0 shadow-none sm:min-h-135">
                       <CardContent className="flex min-h-125 w-full flex-col p-8 sm:min-h-135 sm:p-12">
-
                         {/* Country Flag */}
                         <div className="relative mb-10 flex size-16 items-center justify-center overflow-hidden rounded-full bg-secondary shadow-sm">
                           <span
@@ -204,7 +201,6 @@ export default function TestimonialsSection() {
               </CarouselContent>
             </Carousel>
           </motion.div>
-
         </div>
       </div>
     </section>

@@ -39,7 +39,7 @@ export default function HeroSection() {
                   Fast, Secure & <br /> Hassle-Free Money
                   <span className="relative block text-primary">
                     Transfers
-                    <svg
+                    {/* <svg
                       className="absolute -bottom-2 left-0 h-3 w-36 sm:w-48"
                       viewBox="0 0 190 12"
                       fill="none"
@@ -51,7 +51,7 @@ export default function HeroSection() {
                         strokeWidth="4"
                         strokeLinecap="round"
                       />
-                    </svg>
+                    </svg> */}
                   </span>
                 </h1>
 
