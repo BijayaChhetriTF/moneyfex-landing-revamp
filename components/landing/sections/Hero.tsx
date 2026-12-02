@@ -35,8 +35,8 @@ export default function HeroSection() {
               className="space-y-8 lg:sticky lg:top-32 lg:self-start"
             >
               <motion.div variants={fadeUp} className="space-y-9">
-                <h1 className="text-4xl font-extrabold leading-[1.12] tracking-tight text-foreground sm:text-5xl lg:text-6xl xl:text-[68px]">
-                  Fast, Secure & Hassle-Free Money
+                <h1 className="text-4xl font-extrabold leading-[1.12] tracking-tighter text-foreground sm:text-5xl lg:text-6xl xl:text-7xl">
+                  Fast, Secure & <br /> Hassle-Free Money
                   <span className="relative block text-primary">
                     Transfers
                     <svg

@@ -10,6 +10,7 @@ import {
   Wallet,
   Building2,
   Info,
+  ArrowLeftRight,
 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
@@ -160,7 +161,7 @@ export default function CurrencyTransferCard({
             aria-label="Swap currencies"
             className="absolute left-1/2 flex size-10 -translate-x-1/2 items-center justify-center rounded-full border border-border bg-background text-primary shadow-sm transition-all hover:rotate-180 hover:border-primary hover:bg-secondary"
           >
-            <ArrowDown className="size-5" />
+            <ArrowUpDown className="size-5" />
           </button>
         </div>
 
@@ -207,7 +208,6 @@ export default function CurrencyTransferCard({
                       data-highlighted:text-foreground!
                       data-[state=checked]:bg-accent
                       data-[state=checked]:text-foreground!
-                      [&_svg]:text-current!
                     "
                   >
                     <div className="flex items-center gap-3">
@@ -218,7 +218,7 @@ export default function CurrencyTransferCard({
                             : "bg-secondary text-secondary-foreground"
                         }`}
                       >
-                        <Icon className="size-5 text-current!" />
+                        <Icon className="size-5" />
                       </div>
 
                       <div className="flex min-w-0 flex-col gap-1">
@@ -226,12 +226,12 @@ export default function CurrencyTransferCard({
                           {method.label}
                         </span>
 
-                        <span className="text-xs text-muted-foreground!">
+                        {/* <span className="text-xs text-muted-foreground!">
                           {method.description}
-                        </span>
+                        </span> */}
 
-                        <span className="flex items-center gap-1 text-[11px] font-medium text-success!">
-                          <Clock3 className="size-3 text-success!" />
+                        <span className="flex items-center gap-1 text-xs font-medium text-success!">
+                          <Clock3 className="size-4 text-success!" />
                           {method.transferTime}
                         </span>
                       </div>
@@ -246,11 +246,11 @@ export default function CurrencyTransferCard({
         {/* Payment Summary - Visible After Input Focus */}
         {showPaymentSummary && (
           <div className="animate-in fade-in slide-in-from-top-2 duration-300">
-            <div className="space-y-1 rounded-2xl border border-border bg-muted/50 p-4 sm:p-5">
+            <div className="rounded-2xl border border-border bg-muted/50 p-4 sm:p-5">
               {/* Exchange Rate */}
               <div className="flex items-center justify-between gap-3 py-2">
                 <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                  <ArrowUpDown className="size-4 shrink-0" />
+                  <ArrowLeftRight className="size-4 shrink-0" />
                   Exchange rate
                 </div>
 
@@ -286,7 +286,7 @@ export default function CurrencyTransferCard({
                   </p>
                 </div>
 
-                <div className="min-w-0 flex-1 text-right">
+                <div className="min-w-0 flex-1 text-right flex justify-end items-baseline gap-2">
                   <p
                     className={`font-extrabold leading-tight tracking-tight text-primary transition-all duration-200 ${getAmountFontSize(
                       formattedTotal,
@@ -295,7 +295,7 @@ export default function CurrencyTransferCard({
                     {formattedTotal}
                   </p>
 
-                  <p className="mt-1 text-sm font-semibold text-muted-foreground">
+                  <p className="text-base font-semibold text-foreground">
                     {sendCurrency}
                   </p>
                 </div>
@@ -306,7 +306,8 @@ export default function CurrencyTransferCard({
 
         {/* Continue Button */}
         <Button
-          className="h-14 w-full text-base font-semibold transition-colors"
+          size={"lg"}
+          className="w-full"
           disabled={
             !sendAmount ||
             !Number.isFinite(Number(sendAmount)) ||

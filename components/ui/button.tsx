@@ -26,7 +26,7 @@ const buttonVariants = cva(
       },
       size: {
         default:
-          "h-12 gap-2 px-5 text-sm leading-5 " +
+          "h-12 gap-2 px-5 text-base leading-5 " +
           "has-data-[icon=inline-start]:ps-4 " +
           "has-data-[icon=inline-end]:pe-4 " +
           "[&_svg:not([class*='size-'])]:size-5",

@@ -9,6 +9,7 @@ import {
   Wallet,
   Headset,
   UsersRound,
+  Star,
 } from "lucide-react";
 
 const services = [
@@ -44,16 +45,11 @@ const services = [
 
 const trustHighlights = [
   {
-    title: "Excellent on Trustpilot",
+    title: "Top rated by our customers",
     icon: "trustpilot",
   },
   {
-    title: (
-      <>
-        24/7/365 human support
-        <sup className="ml-0.5 text-xs text-primary">2</sup>
-      </>
-    ),
+    title: <>24/7/365 human support</>,
     icon: "support",
   },
   {
@@ -98,7 +94,7 @@ function TrustpilotIcon() {
 
 function TrustIcon({ icon }: { icon: string }) {
   if (icon === "trustpilot") {
-    return <TrustpilotIcon />;
+    return <Star size={40} strokeWidth={2} />;
   }
 
   if (icon === "support") {
@@ -131,22 +127,22 @@ export default function ServicesSection() {
                 variants={cardVariants}
                 className=""
               >
-                 <Card className="group relative border-0 shadow-none">
+                <Card className="group relative border-0 shadow-none h-full">
                   <CardContent className="flex flex-col gap-3 p-5 sm:gap-4 sm:p-6">
-                <div className="flex items-center justify-between">
-                  <div className="flex size-12 items-center justify-center rounded-2xl bg-primary/10 text-primary transition-all duration-300 group-hover:bg-primary group-hover:text-primary-foreground sm:size-14">
-                    <Icon size={26} strokeWidth={1.8} />
-                  </div>
-                </div>
+                    <div className="flex items-center justify-between">
+                      <div className="flex size-12 items-center justify-center rounded-2xl bg-primary/10 text-primary transition-all duration-300 group-hover:bg-primary group-hover:text-primary-foreground sm:size-14">
+                        <Icon size={26} strokeWidth={1.8} />
+                      </div>
+                    </div>
 
-                <h3 className="text-base font-bold text-foreground sm:text-lg lg:text-xl">
-                  {service.title}
-                </h3>
+                    <h3 className="text-base font-bold text-foreground sm:text-lg lg:text-xl">
+                      {service.title}
+                    </h3>
 
-                <p className="mt-3 flex-1 text-sm leading-6 text-muted-foreground  sm:leading-7">
-                  {service.description}
-                </p>
-                </CardContent>
+                    <p className="mt-3 flex-1 text-sm leading-6 text-muted-foreground  sm:leading-7">
+                      {service.description}
+                    </p>
+                  </CardContent>
                 </Card>
               </motion.div>
             );
