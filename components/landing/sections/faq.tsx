@@ -71,7 +71,7 @@ export default function FAQSection() {
   return (
     <section
       id="faq"
-      className="relative overflow-hidden bg-accent rounded-t-[50px] rounded-b-[50px]  py-20 sm:py-24"
+      className="relative overflow-hidden bg-secondary rounded-t-[50px]  py-20 sm:py-24"
     >
       <div className="container mx-auto px-4 sm:px-6">
         {/* Section heading */}
@@ -85,11 +85,11 @@ export default function FAQSection() {
           }}
           className="mx-auto mb-12 max-w-2xl text-center sm:mb-16"
         >
-          <h2 className="text-4xl font-extrabold leading-[1.08] tracking-tight text-foreground sm:text-5xl lg:text-5xl">
+          <h2 className="text-4xl font-extrabold leading-[1.08] tracking-tight text-secondary-foreground sm:text-5xl lg:text-5xl">
             Sending made simple.
           </h2>
 
-          <p className="mx-auto mt-5 max-w-xl text-base font-medium leading-8 text-muted-foreground sm:text-lg">
+          <p className="mx-auto mt-5 max-w-xl text-base font-medium leading-8 text-secondary-foreground/70 sm:text-lg">
             From making your first transfer to tracking your money, find
             straightforward answers to the questions that matter.
           </p>
