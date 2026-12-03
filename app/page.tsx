@@ -8,7 +8,7 @@ import Testimonials from "@/components/landing/sections/testimonials";
 import Services from "@/components/landing/sections/Services";
 import Hero from "@/components/landing/sections/Hero";
 import TestimonialsSectionBold from "@/components/testimonials-section";
-import HowItWorksSection from "@/components/landing/sections/hoo";
+import HowItWorksSection from "@/components/landing/sections/how-it-works-sticky";
 
 export default function Page() {
   return (
@@ -18,7 +18,7 @@ export default function Page() {
       <Services />
       {/* <Testimonials /> */}
       <TestimonialsSectionBold />
-      <HowItWorks />
+      {/* <HowItWorks /> */}
       <HowItWorksSection />
       <FAQ />
 

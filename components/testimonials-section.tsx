@@ -112,14 +112,13 @@ export default function TestimonialsSectionBold() {
       };
 
   return (
-    <main className="min-h-svh overflow-hidden bg-background">
-      <section
-        aria-labelledby="testimonials-heading"
-        className="mx-auto grid min-h-svh max-w-[1800px] grid-cols-1 items-center gap-10 py-12 md:grid-cols-[minmax(375px,0.88fr)_minmax(0,1.52fr)] md:gap-8 md:py-16"
-      >
-        {/* Left Content */}
-        <div className="px-5 sm:px-8 md:pl-10 lg:pl-16">
-          {/* <div className="mb-5 flex items-center gap-2 text-sm">
+    <section
+      aria-labelledby="testimonials-heading"
+      className="mx-auto grid min-h-svh max-w-[1800px] grid-cols-1 items-center gap-10 py-12 md:grid-cols-[minmax(375px,0.88fr)_minmax(0,1.52fr)] md:gap-8 md:py-16"
+    >
+      {/* Left Content */}
+      <div className="px-5 sm:px-8 md:pl-10 lg:pl-16">
+        {/* <div className="mb-5 flex items-center gap-2 text-sm">
             <span className="font-semibold">4.8</span>
             <span className="flex size-5 items-center justify-center rounded-full bg-amber-500 text-background">
               <Star className="size-3 fill-current" aria-hidden="true" />
@@ -127,118 +126,117 @@ export default function TestimonialsSectionBold() {
             <span className="text-muted-foreground">400+ reviews</span>
           </div> */}
 
-          <h1
-            id="testimonials-heading"
-            className="max-w-155 text-[clamp(3rem,4vw,5rem)] leading-[0.86] font-black tracking-tighter uppercase"
-          >
-            From our customers
-          </h1>
-          <p className="mt-6 text-muted-foreground text-base lg:text-lg">
-            Hear how MoneyFex helps people send money, support loved ones, and
-            stay connected across borders.
-          </p>
-
-          {/* Slider Navigation */}
-          <div className="mt-8 flex gap-3">
-            <Button
-              type="button"
-              size="icon-lg"
-              onClick={() => goTo(activeIndex - 1)}
-              aria-label="Previous testimonial"
-              disabled={isFirst}
-              className="transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 disabled:pointer-events-none disabled:opacity-50"
-            >
-              <ArrowLeft aria-hidden="true" />
-            </Button>
-
-            <Button
-              type="button"
-              size="icon-lg"
-              onClick={() => goTo(activeIndex + 1)}
-              aria-label="Next testimonial"
-              disabled={isLast}
-              className="transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 disabled:pointer-events-none disabled:opacity-50"
-            >
-              <ArrowRight aria-hidden="true" />
-            </Button>
-          </div>
-        </div>
-
-        {/* Slider Viewport */}
-        <div
-          role="region"
-          aria-roledescription="carousel"
-          aria-label="Customer testimonials"
-          className="overflow-hidden px-5 sm:px-8 md:pr-0 md:pl-0"
+        <h1
+          id="testimonials-heading"
+          className="max-w-155 text-[clamp(3rem,4vw,5rem)] leading-[0.86] font-black tracking-tighter uppercase"
         >
-          {/* Animated Track */}
-          <motion.div
-            ref={trackRef}
-            initial={false}
-            animate={{
-              x: -(positions[activeIndex] ?? 0),
-            }}
-            transition={slideTransition}
-            className="flex w-max gap-5"
+          From our customers
+        </h1>
+        <p className="mt-6 text-muted-foreground text-base lg:text-lg">
+          Hear how MoneyFex helps people send money, support loved ones, and
+          stay connected across borders.
+        </p>
+
+        {/* Slider Navigation */}
+        <div className="mt-8 flex gap-3">
+          <Button
+            type="button"
+            size="icon-lg"
+            onClick={() => goTo(activeIndex - 1)}
+            aria-label="Previous testimonial"
+            disabled={isFirst}
+            className="transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 disabled:pointer-events-none disabled:opacity-50"
           >
-            {testimonials.map((testimonial, index) => {
-              const isDarkCard = index % 2 === 0;
+            <ArrowLeft aria-hidden="true" />
+          </Button>
 
-              // Cards before the active card fade out.
-              const isVisible = index >= activeIndex;
+          <Button
+            type="button"
+            size="icon-lg"
+            onClick={() => goTo(activeIndex + 1)}
+            aria-label="Next testimonial"
+            disabled={isLast}
+            className="transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 disabled:pointer-events-none disabled:opacity-50"
+          >
+            <ArrowRight aria-hidden="true" />
+          </Button>
+        </div>
+      </div>
 
-              return (
-                <motion.article
-                  key={testimonial.name}
-                  ref={(element) => {
-                    cardRefs.current[index] = element;
-                  }}
-                  initial={false}
-                  animate={{
-                    opacity: isVisible ? 1 : 0,
-                  }}
-                  transition={fadeTransition}
-                  aria-label={`${testimonial.name}, ${testimonial.country}`}
-                  aria-hidden={!isVisible}
-                  className={`flex h-[410px] w-[min(82vw,330px)] shrink-0 flex-col overflow-hidden rounded-[28px] p-7 sm:h-[440px] sm:p-8 ${
-                    isDarkCard
-                      ? "bg-tertiary text-tertiary-foreground"
-                      : "bg-secondary text-secondary-foreground"
-                  }`}
+      {/* Slider Viewport */}
+      <div
+        role="region"
+        aria-roledescription="carousel"
+        aria-label="Customer testimonials"
+        className="overflow-hidden px-5 sm:px-8 md:pr-0 md:pl-0"
+      >
+        {/* Animated Track */}
+        <motion.div
+          ref={trackRef}
+          initial={false}
+          animate={{
+            x: -(positions[activeIndex] ?? 0),
+          }}
+          transition={slideTransition}
+          className="flex w-max gap-5"
+        >
+          {testimonials.map((testimonial, index) => {
+            const isDarkCard = index % 2 === 0;
+
+            // Cards before the active card fade out.
+            const isVisible = index >= activeIndex;
+
+            return (
+              <motion.article
+                key={testimonial.name}
+                ref={(element) => {
+                  cardRefs.current[index] = element;
+                }}
+                initial={false}
+                animate={{
+                  opacity: isVisible ? 1 : 0,
+                }}
+                transition={fadeTransition}
+                aria-label={`${testimonial.name}, ${testimonial.country}`}
+                aria-hidden={!isVisible}
+                className={`flex h-[410px] w-[min(82vw,330px)] shrink-0 flex-col overflow-hidden rounded-[28px] p-7 sm:h-[440px] sm:p-8 ${
+                  isDarkCard
+                    ? "bg-tertiary text-tertiary-foreground"
+                    : "bg-secondary text-secondary-foreground"
+                }`}
+              >
+                {/* Country Flag */}
+                <span
+                  className="relative mb-6 flex size-16 shrink-0 items-center justify-center overflow-hidden rounded-full bg-background/15"
+                  aria-label={testimonial.country}
+                  role="img"
                 >
-                  {/* Country Flag */}
                   <span
-                    className="relative mb-6 flex size-16 shrink-0 items-center justify-center overflow-hidden rounded-full bg-background/15"
-                    aria-label={testimonial.country}
-                    role="img"
-                  >
-                    <span
-                      className={`fi fis fi-${testimonial.countryCode} absolute inset-0 m-0 block h-full! w-full! rounded-full bg-cover! bg-center`}
-                      aria-hidden="true"
-                    />
-                  </span>
+                    className={`fi fis fi-${testimonial.countryCode} absolute inset-0 m-0 block h-full! w-full! rounded-full bg-cover! bg-center`}
+                    aria-hidden="true"
+                  />
+                </span>
 
-                  {/* Testimonial Quote */}
-                  <p className="text-lg leading-[1.45] font-semibold tracking-tight sm:text-[19px]">
-                    &ldquo;{testimonial.quote}&rdquo;
+                {/* Testimonial Quote */}
+                <p className="text-lg leading-[1.45] font-semibold tracking-tight sm:text-[19px]">
+                  &ldquo;{testimonial.quote}&rdquo;
+                </p>
+
+                {/* Customer */}
+                <div className="mt-auto pt-8">
+                  <p className="text-sm font-semibold tracking-[-0.01em]">
+                    {testimonial.name}
                   </p>
 
-                  {/* Customer */}
-                  <div className="mt-auto pt-8">
-                    <p className="text-sm font-semibold tracking-[-0.01em]">
-                      {testimonial.name}
-                    </p>
-
-                    <p className="mt-1 text-xs font-medium opacity-70">
-                      {testimonial.country}
-                    </p>
-                  </div>
-                </motion.article>
-              );
-            })}
-          </motion.div>
-        </div>
-      </section>
-    </main>
+                  <p className="mt-1 text-xs font-medium opacity-70">
+                    {testimonial.country}
+                  </p>
+                </div>
+              </motion.article>
+            );
+          })}
+        </motion.div>
+      </div>
+    </section>
   );
 }

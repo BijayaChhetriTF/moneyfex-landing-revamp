@@ -15,33 +15,33 @@ import { cn } from "@/lib/utils";
 const steps = [
   {
     id: "01",
-    title: "Create your account",
+    title: "Choose where your money goes.",
     description:
-      "Sign up for a free MoneyFex account and complete your profile to get started.",
+      "Select your recipient's country, enter the amount, and see exactly how much they'll receive before you send.",
     image: "/images/how-it-works/create-account.webp",
     imageAlt: "MoneyFex account registration screen",
   },
   {
     id: "02",
-    title: "Set up your transfer",
+    title: "Tell us who you're sending to.",
     description:
-      "Choose where you're sending money, enter the amount and see your exchange rate and fees upfront.",
+      "Add your recipient's bank details. We'll help you make sure everything is correct before moving ahead.",
     image: "/images/how-it-works/setup-transfer.webp",
     imageAlt: "MoneyFex money transfer calculator",
   },
   {
     id: "03",
-    title: "Add recipient and pay",
+    title: "Pay your way.",
     description:
-      "Enter your recipient's details and securely pay using your preferred payment method.",
+      "Choose a convenient payment method and securely complete your transfer in just a few moments.",
     image: "/images/how-it-works/add-recipient.webp",
     imageAlt: "MoneyFex recipient and payment screen",
   },
   {
     id: "04",
-    title: "Track your transfer",
+    title: "Money delivered. Just like that.",
     description:
-      "Follow your transfer every step of the way and stay informed until your money arrives.",
+      "Your money is sent directly to your recipient's bank account, ready to access locally.",
     image: "/images/how-it-works/track-transfer.webp",
     imageAlt: "MoneyFex transfer tracking screen",
   },
@@ -120,8 +120,8 @@ function StepCard({ step, index, total }: StepCardProps) {
           aria-labelledby={`step-title-${step.id}`}
           className={cn(
             "relative overflow-hidden rounded-3xl",
-            "grid min-h-[420px] grid-cols-1",
-            "lg:h-[460px] lg:grid-cols-2",
+            "grid min-h-[420px] ",
+            "lg:h-[460px] ",
             "will-change-transform",
             CARD_STYLE,
           )}
@@ -140,7 +140,7 @@ function StepCard({ step, index, total }: StepCardProps) {
             </div>
 
             {/* Title and Description */}
-            <div className="max-w-[480px]">
+            <div className="max-w-3xl">
               <h3
                 id={`step-title-${step.id}`}
                 className={cn(
@@ -155,7 +155,7 @@ function StepCard({ step, index, total }: StepCardProps) {
 
               <p
                 className={cn(
-                  "mt-5 max-w-md",
+                  "mt-5",
                   "text-base leading-relaxed opacity-80",
                   "sm:text-lg",
                 )}
@@ -221,7 +221,7 @@ export default function HowItWorksSection() {
           <h2
             id="how-it-works-heading"
             className={cn(
-              "text-4xl font-bold",
+              "text-4xl font-bold text-center",
               "leading-[1.05] tracking-tight",
               "text-tertiary text-balance",
               "sm:text-5xl lg:text-6xl",
