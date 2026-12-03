@@ -17,7 +17,6 @@ export default function Page() {
       <Testimonials />
       <HowItWorks />
       <FAQ />
-
       {/* <SecuritySection/> */}
       <Footer />
     </main>

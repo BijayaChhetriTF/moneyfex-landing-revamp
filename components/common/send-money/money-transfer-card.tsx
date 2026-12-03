@@ -91,7 +91,7 @@ export default function MoneyTransferCard({
     React.useState<ReceiveMethod>("bank");
 
   // Show payment summary after amount input receives focus
-  const [showPaymentSummary, setShowPaymentSummary] = React.useState(false);
+  const [, setShowPaymentSummary] = React.useState(false);
 
   const selectedMethod = RECEIVE_METHODS.find(
     (method) => method.value === receiveMethod,
@@ -245,7 +245,7 @@ export default function MoneyTransferCard({
         </div>
 
         {/* Payment Summary - Visible After Input Focus */}
-        {showPaymentSummary && (
+         
           <div className="animate-in fade-in slide-in-from-top-2 duration-300">
             <div className="rounded-2xl border border-border bg-muted/50 p-4 sm:p-5">
               {/* Exchange Rate */}
@@ -303,7 +303,7 @@ export default function MoneyTransferCard({
               </div>
             </div>
           </div>
-        )}
+        
 
         {/* Continue Button */}
         <Button

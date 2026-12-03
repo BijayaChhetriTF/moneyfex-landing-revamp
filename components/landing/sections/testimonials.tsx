@@ -101,7 +101,7 @@ export default function Testimonials() {
   );
 
   return (
-    <section className="relative overflow-x-clip rounded-t-[50px] bg-accent py-20 sm:py-24 ">
+    <section className="relative overflow-x-clip rounded-t-[50px] bg-linear-to-b from-accent to-bg-background py-20 sm:py-24 ">
       {/* Main Container */}
       <div className="container">
         <div className="grid items-center gap-10 lg:grid-cols-[0.55fr_1fr] lg:gap-10 xl:gap-12">
@@ -187,7 +187,7 @@ export default function Testimonials() {
                 {testimonials.map((testimonial, index) => (
                   <CarouselItem
                     key={testimonial.id}
-                    className="basis-[88%] pl-4 sm:basis-[55%] sm:pl-5 lg:basis-[38%]"
+                    className="basis-full pl-4 sm:basis-xl sm:pl-5 lg:basis-lg p-1"
                   >
                     <Card
                       className={`flex h-full min-h-97.5 border-0 shadow-none sm:min-h-107.5 lg:min-h-115 ${
