@@ -19,7 +19,7 @@ const steps = [
     description:
       "Select your recipient's country, enter the amount, and see exactly how much they'll receive before you send.",
     image: "/images/how-it-works/bank.png",
-    imageAlt: "MoneyFex account registration screen",
+    imageAlt: "MoneyFex transfer destination screen",
   },
   {
     id: "02",
@@ -27,7 +27,7 @@ const steps = [
     description:
       "Add your recipient's bank details. We'll help you make sure everything is correct before moving ahead.",
     image: "/images/how-it-works/recipients.png",
-    imageAlt: "MoneyFex money transfer calculator",
+    imageAlt: "MoneyFex recipient details screen",
   },
   {
     id: "03",
@@ -35,7 +35,7 @@ const steps = [
     description:
       "Choose a convenient payment method and securely complete your transfer in just a few moments.",
     image: "/images/how-it-works/payment.png",
-    imageAlt: "MoneyFex recipient and payment screen",
+    imageAlt: "MoneyFex payment screen",
   },
   {
     id: "04",
@@ -43,7 +43,7 @@ const steps = [
     description:
       "Your money is sent directly to your recipient's bank account, ready to access locally.",
     image: "/images/how-it-works/success.png",
-    imageAlt: "MoneyFex transfer tracking screen",
+    imageAlt: "MoneyFex successful transfer screen",
   },
 ];
 
@@ -105,7 +105,7 @@ function StepCard({ step, index, total }: StepCardProps) {
     <>
       {/* Sticky Card Wrapper */}
       <div
-        className={cn("sticky", "motion-reduce:static")}
+        className="sticky motion-reduce:static"
         style={{
           top: STACK_CONFIG.stickyTop,
           zIndex: index + 1,
@@ -126,11 +126,18 @@ function StepCard({ step, index, total }: StepCardProps) {
           )}
         >
           {/* Two Column Layout */}
-          <div className="grid h-full min-h-[640px] grid-cols-1 lg:min-h-0 lg:grid-cols-2">
+          <div
+            className={cn(
+              "grid min-h-[640px] grid-cols-1",
+              "grid-rows-[auto_320px]",
+              "lg:h-full lg:min-h-0",
+              "lg:grid-cols-2 lg:grid-rows-[minmax(0,1fr)]",
+            )}
+          >
             {/* Left: Step Content */}
             <div
               className={cn(
-                "relative z-10 flex flex-col",
+                "relative z-10 flex min-w-0 flex-col",
                 "justify-center gap-12",
                 "p-8 sm:p-10 lg:p-14",
               )}
@@ -147,7 +154,6 @@ function StepCard({ step, index, total }: StepCardProps) {
                   className={cn(
                     "text-4xl font-bold",
                     "leading-[1.05] tracking-tight",
-                    "sm:text-4xl",
                   )}
                 >
                   {step.title}
@@ -168,23 +174,27 @@ function StepCard({ step, index, total }: StepCardProps) {
             {/* Right: Step Illustration */}
             <div
               className={cn(
-                "relative flex min-h-[300px]",
+                "relative flex min-h-0 min-w-0",
                 "items-start justify-center overflow-hidden",
-                "px-8 pt-8",
-                "lg:min-h-0 lg:px-10 lg:pt-10",
+                "h-[320px] px-8 pt-4",
+                "lg:h-full lg:px-10 lg:pt-10",
               )}
             >
-              <Image
-                src={step.image}
-                alt={step.imageAlt}
-                width={680}
-                height={760}
-                sizes="(max-width: 1023px) 90vw, 50vw"
+              {/* Controlled Image Container */}
+              <div
                 className={cn(
-                  "h-auto w-full max-w-[440px]",
-                  "object-contain object-top",
+                  "relative h-full w-full",
+                  "max-w-[440px] overflow-hidden",
                 )}
-              />
+              >
+                <Image
+                  src={step.image}
+                  alt={step.imageAlt}
+                  fill
+                  sizes="(max-width: 1023px) 90vw, 440px"
+                  className="object-cover object-top"
+                />
+              </div>
             </div>
           </div>
 
@@ -214,7 +224,7 @@ export default function HowItWorksSection() {
     <section
       id="how-it-works"
       aria-labelledby="how-it-works-heading"
-      className="relative bg-background"
+      className="relative bg-background section"
     >
       <div className="container-sm">
         {/* Section Heading */}

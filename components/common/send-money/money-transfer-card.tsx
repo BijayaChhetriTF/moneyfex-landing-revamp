@@ -128,7 +128,7 @@ export default function MoneyTransferCard({
   };
 
   return (
-    <div className="w-full overflow-visible bg-background rounded-2xl shadow-card-lg p-4 md:p-8">
+    <div className="w-full md:max-w-2xl lg:max-w-full mx-auto overflow-visible bg-background rounded-2xl shadow-card-lg p-4 md:p-8">
       <div className="space-y-5">
         {/* Sender Amount */}
         <CurrencyAmountInput
