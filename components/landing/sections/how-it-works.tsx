@@ -298,7 +298,7 @@ export default function HowItWorks() {
               {/* Supporting visual */}
               <motion.div
                 variants={itemVariants}
-                className="relative mt-8 overflow-hidden rounded-3xl border border-accentd p-6 sm:mt-10 sm:p-8"
+                className="hidden lg:block relative mt-8 overflow-hidden rounded-3xl border border-accentd p-6 sm:mt-10 sm:p-8"
               >
                 <div className="relative z-10">
                   <div className="flex size-11 items-center justify-center rounded-2xl bg-tertiary text-tertiary-foreground">
@@ -318,7 +318,7 @@ export default function HowItWorks() {
 
                 <div className="pointer-events-none absolute -right-12 -top-12 size-48 rounded-full border border-primary/10" />
                 <div className="pointer-events-none absolute -right-4 -top-4 size-32 rounded-full border border-primary/15" />
-                <div className="pointer-events-none absolute -bottom-20 right-8 size-40 rounded-full bg-primary/5 blur-2xl" />
+                <div className="pointer-events-none absolute -bottom-20 right-8 size-40 rounded-full bg-tertiary/5 blur-2xl" />
 
                 <ArrowUpRight className="absolute bottom-7 right-7 size-5 text-primary" />
               </motion.div>
@@ -430,7 +430,7 @@ export default function HowItWorks() {
                       {/* Card Content */}
 
                       <div className="relative z-10 my-9 max-w-xl sm:my-12">
-                        <h3 className="max-w-lg text-2xl font-bold leading-[1.15] tracking-[-0.035em] sm:text-3xl lg:text-4xl">
+                        <h3 className="max-w-lg text-2xl font-bold leading-[1.15] tracking-[-0.035em] sm:text-3xl  ">
                           {step.title}
                         </h3>
 
