@@ -3,7 +3,6 @@
 import * as React from "react";
 
 import {
-  ArrowDown,
   ArrowUpDown,
   Clock3,
   Landmark,
@@ -90,9 +89,6 @@ export default function MoneyTransferCard({
   const [receiveMethod, setReceiveMethod] =
     React.useState<ReceiveMethod>("bank");
 
-  // Show payment summary after amount input receives focus
-  const [showPaymentSummary, setShowPaymentSummary] = React.useState(false);
-
   const selectedMethod = RECEIVE_METHODS.find(
     (method) => method.value === receiveMethod,
   )!;
@@ -131,25 +127,17 @@ export default function MoneyTransferCard({
     });
   };
 
-  const handleAmountFocus = (event: React.FocusEvent<HTMLDivElement>) => {
-    if (event.target instanceof HTMLInputElement) {
-      setShowPaymentSummary(true);
-    }
-  };
-
   return (
-    <Card className="w-full overflow-visible shadow-xs">
-      <CardContent className="space-y-5">
+    <div className="w-full overflow-visible bg-background rounded-2xl shadow-card-lg p-4 md:p-8">
+      <div className="space-y-5">
         {/* Sender Amount */}
-        <div onFocusCapture={handleAmountFocus}>
-          <CurrencyAmountInput
-            label="You send exactly"
-            amount={sendAmount}
-            currency={sendCurrency}
-            onAmountChange={setSendAmount}
-            onCurrencyChange={handleSendCurrency}
-          />
-        </div>
+        <CurrencyAmountInput
+          label="You send exactly"
+          amount={sendAmount}
+          currency={sendCurrency}
+          onAmountChange={setSendAmount}
+          onCurrencyChange={handleSendCurrency}
+        />
 
         {/* Swap Currencies */}
         <div className="relative flex items-center py-1">
@@ -159,22 +147,20 @@ export default function MoneyTransferCard({
             type="button"
             onClick={handleSwap}
             aria-label="Swap currencies"
-            className="absolute left-1/2 flex size-10 -translate-x-1/2 items-center justify-center rounded-full border border-border bg-background text-primary shadow-sm transition-all hover:rotate-180 hover:border-primary hover:bg-secondary"
+            className="absolute left-1/2 flex size-10 -translate-x-1/2 items-center justify-center rounded-full border border-border bg-background text-primary transition-all hover:rotate-180 hover:border-primary hover:bg-secondary"
           >
             <ArrowUpDown className="size-5" />
           </button>
         </div>
 
         {/* Recipient Amount */}
-        <div onFocusCapture={handleAmountFocus}>
-          <CurrencyAmountInput
-            label="Recipient gets"
-            amount={receiveAmount}
-            currency={receiveCurrency}
-            onCurrencyChange={handleReceiveCurrency}
-            readOnly
-          />
-        </div>
+        <CurrencyAmountInput
+          label="Recipient gets"
+          amount={receiveAmount}
+          currency={receiveCurrency}
+          onCurrencyChange={handleReceiveCurrency}
+          readOnly
+        />
 
         {/* Receive Method */}
         <div className="space-y-3">
@@ -244,66 +230,64 @@ export default function MoneyTransferCard({
           </Select>
         </div>
 
-        {/* Payment Summary - Visible After Input Focus */}
-        {showPaymentSummary && (
-          <div className="animate-in fade-in slide-in-from-top-2 duration-300">
-            <div className="rounded-2xl border border-border bg-muted/50 p-4 sm:p-5">
-              {/* Exchange Rate */}
-              <div className="flex items-center justify-between gap-3 py-2">
-                <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                  <ArrowLeftRight className="size-4 shrink-0" />
-                  Exchange rate
-                </div>
-
-                <span className="text-right text-sm font-semibold text-foreground">
-                  1 {sendCurrency} = {EXCHANGE_RATE.toLocaleString("en-US")}{" "}
-                  {receiveCurrency}
-                </span>
+        {/* Payment Summary */}
+        <div className="animate-in fade-in slide-in-from-top-2 duration-300">
+          <div className="rounded-2xl border border-border bg-muted/50 p-4 sm:p-5">
+            {/* Exchange Rate */}
+            <div className="flex items-center justify-between gap-3 py-2">
+              <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                <ArrowLeftRight className="size-4 shrink-0" />
+                Exchange rate
               </div>
 
-              {/* Transfer Fee */}
-              <div className="flex items-center justify-between gap-3 py-2">
-                <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                  <Info className="size-4 shrink-0" />
-                  Transfer fee
-                </div>
+              <span className="text-right text-sm font-semibold text-foreground">
+                1 {sendCurrency} = {EXCHANGE_RATE.toLocaleString("en-US")}{" "}
+                {receiveCurrency}
+              </span>
+            </div>
 
-                <span className="text-sm font-semibold text-foreground">
-                  {TRANSFER_FEE.toFixed(2)} {sendCurrency}
-                </span>
+            {/* Transfer Fee */}
+            <div className="flex items-center justify-between gap-3 py-2">
+              <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                <Info className="size-4 shrink-0" />
+                Transfer fee
               </div>
 
-              <Separator className="my-4" />
+              <span className="text-sm font-semibold text-foreground">
+                {TRANSFER_FEE.toFixed(2)} {sendCurrency}
+              </span>
+            </div>
 
-              {/* Total Payable */}
-              <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-1">
-                <div className="min-w-0 shrink-0">
-                  <p className="text-base font-bold text-foreground">
-                    Total to pay
-                  </p>
+            <Separator className="my-4" />
 
-                  <p className="mt-1 text-xs text-muted-foreground">
-                    Including transfer fee
-                  </p>
-                </div>
+            {/* Total Payable */}
+            <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-1">
+              <div className="min-w-0 shrink-0">
+                <p className="text-base font-bold text-foreground">
+                  Total to pay
+                </p>
 
-                <div className="min-w-0 flex-1 text-right flex justify-end items-baseline gap-2">
-                  <p
-                    className={`font-extrabold leading-tight tracking-tight text-primary transition-all duration-200 ${getAmountFontSize(
-                      formattedTotal,
-                    )}`}
-                  >
-                    {formattedTotal}
-                  </p>
+                <p className="mt-1 text-xs text-muted-foreground">
+                  Including transfer fee
+                </p>
+              </div>
 
-                  <p className="text-base font-semibold text-foreground">
-                    {sendCurrency}
-                  </p>
-                </div>
+              <div className="min-w-0 flex-1 text-right flex justify-end items-baseline gap-2">
+                <p
+                  className={`font-extrabold leading-tight tracking-tight text-primary transition-all duration-200 ${getAmountFontSize(
+                    formattedTotal,
+                  )}`}
+                >
+                  {formattedTotal}
+                </p>
+
+                <p className="text-base font-semibold text-foreground">
+                  {sendCurrency}
+                </p>
               </div>
             </div>
           </div>
-        )}
+        </div>
 
         {/* Continue Button */}
         <Button
@@ -318,7 +302,7 @@ export default function MoneyTransferCard({
         >
           Send Money
         </Button>
-      </CardContent>
-    </Card>
+      </div>
+    </div>
   );
 }

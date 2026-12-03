@@ -1,10 +1,18 @@
-import { Geist, Geist_Mono, Inter } from "next/font/google";
+import { Geist_Mono, Inter, Plus_Jakarta_Sans } from "next/font/google";
 
-import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
 import { cn } from "@/lib/utils";
+import "./globals.css";
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
+});
+
+const plusJakartaSans = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  variable: "--font-plus-jakarta-sans",
+});
 
 const fontMono = Geist_Mono({
   subsets: ["latin"],
@@ -25,6 +33,7 @@ export default function RootLayout({
         fontMono.variable,
         "font-sans",
         inter.variable,
+        plusJakartaSans.variable,
       )}
     >
       <body>
