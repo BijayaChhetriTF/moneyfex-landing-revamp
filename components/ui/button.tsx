@@ -38,7 +38,7 @@ const buttonVariants = cva(
           "[&_svg:not([class*='size-'])]:size-4",
 
         sm:
-          "h-10 gap-2 px-4 text-sm leading-5 " +
+          "h-10 gap-2 px-4 text-base leading-5 " +
           "has-data-[icon=inline-start]:ps-3 " +
           "has-data-[icon=inline-end]:pe-3 " +
           "[&_svg:not([class*='size-'])]:size-4.5",
