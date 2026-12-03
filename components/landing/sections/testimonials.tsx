@@ -38,6 +38,37 @@ const testimonials = [
     country: "Philippines",
     countryCode: "ph",
   },
+  {
+    id: 4,
+    quote:
+      "The transfers are quick, and I always know where my money is going. It has made supporting my loved ones back home much more convenient.",
+    name: "David M.",
+    country: "United States",
+    countryCode: "us",
+  },
+  {
+    id: 5,
+    quote:
+      "What I like most is how easy everything feels. I can send money in just a few steps and feel confident that my family will receive it.",
+    name: "Sofia R.",
+    country: "Spain",
+    countryCode: "es",
+  },
+  {
+    id: 6,
+    quote:
+      "A simple and dependable way to send money home. The experience saves me time and makes staying connected with my family easier.",
+    name: "James K.",
+    country: "United Kingdom",
+    countryCode: "gb",
+  },
+];
+
+const cardColors = [
+  "bg-tertiary text-tertiary-foreground",
+  "bg-secondary text-secondary-foreground",
+  "bg-card text-card-foreground",
+  "bg-primary text-primary-foreground",
 ];
 
 const fadeUp = {
@@ -73,7 +104,7 @@ export default function Testimonials() {
     <section className="relative overflow-x-clip rounded-t-[50px] bg-accent py-20 sm:py-24 ">
       {/* Main Container */}
       <div className="container">
-        <div className="grid items-center gap-12 lg:grid-cols-[0.85fr_1.35fr] lg:gap-16">
+        <div className="grid items-center gap-10 lg:grid-cols-[0.55fr_1fr] lg:gap-10 xl:gap-12">
           {/* Left Content */}
           <motion.div
             variants={{
@@ -85,10 +116,8 @@ export default function Testimonials() {
             initial={shouldReduceMotion ? false : "hidden"}
             whileInView="visible"
             viewport={{ once: true, amount: 0.2 }}
-            className="relative z-10 max-w-xl"
+            className="relative z-10 lg:max-w-xl"
           >
-             
-
             {/* Heading */}
             <motion.h2
               variants={fadeUp}
@@ -150,38 +179,43 @@ export default function Testimonials() {
                 align: "start",
                 loop: true,
                 skipSnaps: false,
+                slidesToScroll: 1,
               }}
               className="w-full"
             >
-              <CarouselContent className="-ml-6">
-                {testimonials.map((testimonial) => (
+              <CarouselContent className="lg:-ml-1 overflow-visible">
+                {testimonials.map((testimonial, index) => (
                   <CarouselItem
                     key={testimonial.id}
-                    className="basis-full pl-6 sm:basis-[85%] lg:basis-152.5"
+                    className="basis-[88%] pl-4 sm:basis-[55%] sm:pl-5 lg:basis-[38%]"
                   >
-                    <Card className="flex h-full   border-0 shadow-none">
-                      <CardContent className="flex min-h-125 w-full flex-col p-8 sm:min-h-135 sm:p-12">
+                    <Card
+                      className={`flex h-full min-h-97.5 border-0 shadow-none sm:min-h-107.5 lg:min-h-115 ${
+                        cardColors[index % cardColors.length]
+                      }`}
+                    >
+                      <CardContent className="flex w-full flex-col p-6 sm:p-8 lg:p-9">
                         {/* Country Flag */}
-                        <div className="relative mb-10 flex size-16 items-center justify-center overflow-hidden rounded-full bg-secondary shadow-sm">
+                        <div className="relative mb-8 flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-full bg-background shadow-sm sm:mb-10 sm:size-12 lg:size-14">
                           <span
-                            className={`fi fi-${testimonial.countryCode} absolute inset-0 m-0 block h-full! w-full! rounded-none bg-cover! bg-center`}
+                            className={`fi fi-${testimonial.countryCode} absolute inset-0 block h-full! w-full! rounded-none bg-cover! bg-center`}
                             aria-label={`${testimonial.country} flag`}
                             role="img"
                           />
                         </div>
 
                         {/* Quote */}
-                        <blockquote className="text-xl font-bold leading-[1.55] tracking-tight text-foreground/80">
+                        <blockquote className="text-lg leading-[1.48] font-semibold tracking-tight sm:text-[19px]">
                           “{testimonial.quote}”
                         </blockquote>
 
                         {/* Customer Details */}
-                        <div className="mt-auto pt-12">
-                          <h3 className="text-lg font-bold text-foreground sm:text-xl">
+                        <div className="mt-auto pt-10 sm:pt-12">
+                          <h3 className="text-base font-bold sm:text-lg">
                             {testimonial.name}
                           </h3>
 
-                          <p className="mt-2 text-sm font-medium text-muted-foreground sm:text-lg">
+                          <p className="mt-2 text-sm font-medium opacity-70 sm:text-base">
                             {testimonial.country}
                           </p>
                         </div>
