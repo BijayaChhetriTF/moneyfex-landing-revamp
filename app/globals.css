@@ -91,8 +91,8 @@
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.148 0.004 228.8);
   --primary: oklch(73.471% 0.1588 236.431);
-  --primary-foreground: oklch(25.527% 0.06212 255.55);
-  --tertiary: oklch(25.527% 0.06212 255.55);
+  --primary-foreground: oklch(1 0 0);
+  --tertiary: oklch(37.425% 0.08241 237.989);
   --tertiary-foreground: oklch(0.984 0.019 200.873);
   --secondary: oklch(91.174% 0.04612 244.38);
   --secondary-foreground: oklch(36.929% 0.08568 240.74);
