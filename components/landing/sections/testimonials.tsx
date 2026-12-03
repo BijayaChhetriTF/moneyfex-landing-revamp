@@ -183,14 +183,14 @@ export default function Testimonials() {
               }}
               className="w-full"
             >
-              <CarouselContent className="lg:-ml-1 overflow-visible">
+              <CarouselContent className="ml-0 sm:-ml-5">
                 {testimonials.map((testimonial, index) => (
                   <CarouselItem
                     key={testimonial.id}
-                    className="basis-full pl-4 sm:basis-xl sm:pl-5 lg:basis-lg p-1"
+                    className="basis-full pl-0 sm:basis-xl sm:pl-5 lg:basis-lg"
                   >
                     <Card
-                      className={`flex h-full min-h-97.5 border-0 shadow-none sm:min-h-107.5 lg:min-h-115 ${
+                      className={`flex h-full min-h-97.5 border-0 p-1 shadow-none sm:min-h-107.5 lg:min-h-115 ${
                         cardColors[index % cardColors.length]
                       }`}
                     >
