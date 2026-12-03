@@ -4,6 +4,7 @@ import { useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 
 import {
+  ArrowUpRight,
   Check,
   CreditCard,
   Globe2,
@@ -282,16 +283,44 @@ export default function HowItWorks() {
               </motion.div>
 
               {/* Intro Content */}
-
               <motion.div variants={itemVariants} className="hidden md:block">
                 <h3 className="text-xl font-semibold leading-tight tracking-tight text-foreground/80 sm:text-2xl">
-                  Your transfer, simplified.
+                  Sending money, made simple.
                 </h3>
 
                 <p className="mt-4 max-w-md text-base font-medium leading-8 text-muted-foreground sm:text-lg">
-                  No complicated processes. Just a few easy steps to get your
-                  money where it needs to be.
+                  A straightforward process designed to make every transfer
+                  quick, easy, and hassle-free. Just a few simple steps, and
+                  your money is on its way.
                 </p>
+              </motion.div>
+
+              {/* Supporting visual */}
+              <motion.div
+                variants={itemVariants}
+                className="hidden lg:block relative mt-8 overflow-hidden rounded-3xl border border-accentd p-6 sm:mt-10 sm:p-8"
+              >
+                <div className="relative z-10">
+                  <div className="flex size-11 items-center justify-center rounded-2xl bg-tertiary text-tertiary-foreground">
+                    <Globe2 className="size-5" />
+                  </div>
+
+                  <h4 className="mt-7 max-w-65 text-2xl font-semibold leading-tight tracking-tight text-secondary-foreground">
+                    Stay connected, no matter the distance.
+                  </h4>
+
+                  <p className="mt-3 max-w-70 text-sm leading-6 text-muted-foreground">
+                    Distance shouldn&apos;t make a difference. Send money
+                    effortlessly and support the people who matter most,
+                    wherever they are.
+                  </p>
+                </div>
+
+                <div className="pointer-events-none absolute -right-12 -top-12 size-48 rounded-full border border-primary/10" />
+                <div className="pointer-events-none absolute -right-4 -top-4 size-32 rounded-full border border-primary/15" />
+                <div className="pointer-events-none absolute -bottom-20 right-8 size-40 rounded-full bg-tertiary/5 blur-2xl" />
+
+                <ArrowUpRight className="absolute bottom-7 right-7 size-5 text-primary" />
               </motion.div>
             </div>
           </motion.aside>
@@ -401,7 +430,7 @@ export default function HowItWorks() {
                       {/* Card Content */}
 
                       <div className="relative z-10 my-9 max-w-xl sm:my-12">
-                        <h3 className="max-w-lg text-2xl font-bold leading-[1.15] tracking-[-0.035em] sm:text-3xl lg:text-4xl">
+                        <h3 className="max-w-lg text-2xl font-bold leading-[1.15] tracking-[-0.035em] sm:text-3xl  ">
                           {step.title}
                         </h3>
 

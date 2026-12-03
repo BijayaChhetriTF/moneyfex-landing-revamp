@@ -80,19 +80,6 @@ const cardVariants = {
   },
 };
 
-function TrustpilotIcon() {
-  return (
-    <svg
-      viewBox="0 0 40 40"
-      fill="currentColor"
-      className="size-10"
-      aria-hidden="true"
-    >
-      <path d="M20 1.5 24.4 14.9H38.5L27.1 23.2 31.5 36.5 20 28.3 8.5 36.5 12.9 23.2 1.5 14.9H15.6L20 1.5Z" />
-    </svg>
-  );
-}
-
 function TrustIcon({ icon }: { icon: string }) {
   if (icon === "trustpilot") {
     return <Star size={40} strokeWidth={2} />;

@@ -98,7 +98,7 @@ export function CurrencySelector({
       <PopoverContent
         align="start"
         sideOffset={10}
-        className="z-50 w-[min(90vw,440px)] border bg-white p-0 "
+        className="z-50 w-[min(90vw,440px)] p-0 "
       >
         <Command shouldFilter={false}>
           <div className="p-3">
@@ -173,7 +173,7 @@ function CurrencyItem({
       className={cn(
         "my-1.5 flex h-12 cursor-pointer items-center gap-3",
         "border border-transparent px-3",
-        selected && "border-primary bg-white",
+        selected && "border-muted bg-muted",
       )}
     >
       <CountryFlag countryCode={currency.flagCode} />
