@@ -16,8 +16,8 @@ export default function Page() {
       <Header />
       <Hero />
       <Services />
-      {/* <Testimonials /> */}
-      <TestimonialsSectionBold />
+      <Testimonials />
+      {/* <TestimonialsSectionBold /> */}
       {/* <HowItWorks /> */}
       <HowItWorksSection />
       <FAQ />
