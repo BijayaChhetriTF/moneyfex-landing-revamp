@@ -135,10 +135,9 @@ export default function Footer() {
 
           {/* App downloads and PCI */}
           <div className="col-span-2 lg:col-span-1">
-           
             <h3 className="mb-5 text-sm font-semibold text-accent-foreground sm:text-lg">
               Get the MoneyFex App
-            </h3>  
+            </h3>
 
             <div className="flex   gap-4">
               <Link href="#">
@@ -175,11 +174,11 @@ export default function Footer() {
         </div>
 
         <div className="space-y-4 pt-8 sm:pt-10">
-         <div className="flex flex-col items-center justify-between gap-4 sm:flex-row">
-           <p className="text-sm font-medium text-accent-foreground/70 m-0">
-            &copy; MoneyFex Ltd. {new Date().getFullYear()}
-          </p>
- {/* <h3 className="text-sm font-semibold text-accent-foreground sm:text-lg">
+          <div className="flex flex-col items-center justify-between gap-4 sm:flex-row">
+            <p className="text-sm font-medium text-accent-foreground/70 m-0">
+              &copy; MoneyFex Ltd. {new Date().getFullYear()}
+            </p>
+            {/* <h3 className="text-sm font-semibold text-accent-foreground sm:text-lg">
               Follow us on
             </h3> */}
             <div className="mt-2 mb-4 flex items-center gap-4">
@@ -195,8 +194,7 @@ export default function Footer() {
                 </Link>
               ))}
             </div>
-            
-         </div>
+          </div>
           <p className="text-xs text-muted-foreground sm:text-sm">
             MoneyFex Ltd. Unit 9, Astra Centre, Edinburgh Way, Harlow, Essex,
             CM20 2BN, United Kingdom | Company Registration Number: 10105082.

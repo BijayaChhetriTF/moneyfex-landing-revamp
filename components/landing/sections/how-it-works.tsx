@@ -294,13 +294,14 @@ export default function HowItWorks() {
                   your money is on its way.
                 </p>
               </motion.div>
+
               {/* Supporting visual */}
               <motion.div
                 variants={itemVariants}
-                className="relative mt-8 overflow-hidden rounded-3xl bg-secondary p-6 sm:mt-10 sm:p-8"
+                className="relative mt-8 overflow-hidden rounded-3xl border border-accentd p-6 sm:mt-10 sm:p-8"
               >
                 <div className="relative z-10">
-                  <div className="flex size-11 items-center justify-center rounded-2xl bg-primary text-primary-foreground">
+                  <div className="flex size-11 items-center justify-center rounded-2xl bg-tertiary text-tertiary-foreground">
                     <Globe2 className="size-5" />
                   </div>
 

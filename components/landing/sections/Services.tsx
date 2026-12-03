@@ -78,7 +78,6 @@ const cardVariants = {
     },
   },
 };
- 
 
 function TrustIcon({ icon }: { icon: string }) {
   if (icon === "trustpilot") {

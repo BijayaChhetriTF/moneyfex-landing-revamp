@@ -28,7 +28,7 @@ export default function Hero() {
     <section className="relative isolate bg-secondary  pt-28  lg:pt-40 pb-24 lg:pb-40 rounded-b-[50px]">
       {/* //  <section className="relative isolate bg-linear-to-b from-secondary via-secondary/50 to-background pt-28 pb-40 lg:pt-40 ">  */}
       <div className="container relative">
-        <div className="grid items-stretch gap-8 lg:grid-cols-[1fr_0.85fr] lg:gap-14">
+        <div className="grid items-center gap-8 lg:grid-cols-[1fr_0.85fr] lg:gap-14">
           {/* LEFT CONTENT - STICKY */}
           <div className="relative">
             <motion.div

@@ -49,7 +49,7 @@ export default function TestimonialsSectionBold() {
   const [positions, setPositions] = useState<number[]>([]);
 
   const trackRef = useRef<HTMLDivElement>(null);
-  const cardRefs = useRef<(HTMLArticleElement | null)[]>([]);
+  const cardRefs = useRef<(HTMLElement | null)[]>([]);
 
   const shouldReduceMotion = useReducedMotion();
 
