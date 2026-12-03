@@ -116,15 +116,15 @@ export default function FAQSection() {
               >
                 <AccordionTrigger>
                   <span className="flex items-start gap-4">
-                    <span className="mt-0.5 text-xs font-semibold tabular-nums text-muted-foreground/60 sm:text-sm">
+                    {/* <span className="mt-0.5 text-xs font-semibold tabular-nums text-muted-foreground/60 sm:text-sm">
                       {String(index + 1).padStart(2, "0")}
-                    </span>
+                    </span> */}
 
                     <span>{faq.question}</span>
                   </span>
                 </AccordionTrigger>
 
-                <AccordionContent className="pl-9 sm:pl-12">
+                <AccordionContent className="">
                   <p className="max-w-3xl text-sm leading-7 sm:text-base">
                     {faq.answer}
                   </p>
