@@ -114,7 +114,7 @@ export default function Services() {
                 variants={cardVariants}
                 className=""
               >
-               <Card className="group relative h-full border-0 shadow-none bg-background">
+                <Card className="group relative h-full border-0 shadow-none bg-background">
                   <div className="flex flex-col gap-3 m:gap-4 px-6">
                     <div className="flex items-center justify-between">
                       <div className="flex size-12 items-center justify-center rounded-2xl bg-secondary text-secondary-foreground transition-all duration-300 group-hover:bg-primary group-hover:text-primary-foreground sm:size-14">

@@ -1,4 +1,3 @@
-
 "use client";
 
 import {
@@ -91,11 +90,7 @@ function StepCard({ step, index, total }: StepCardProps) {
   const smoothProgress = useSpring(scrollYProgress, STACK_CONFIG.spring);
 
   // Scale the card as the next card approaches.
-  const scale = useTransform(
-    smoothProgress,
-    [0, 1],
-    [1, STACK_CONFIG.scale],
-  );
+  const scale = useTransform(smoothProgress, [0, 1], [1, STACK_CONFIG.scale]);
 
   // Add subtle depth to the outgoing card.
   const overlayOpacity = useTransform(
@@ -132,7 +127,6 @@ function StepCard({ step, index, total }: StepCardProps) {
         >
           {/* Two Column Layout */}
           <div className="grid h-full min-h-[640px] grid-cols-1 lg:min-h-0 lg:grid-cols-2">
-
             {/* Left: Step Content */}
             <div
               className={cn(
@@ -143,9 +137,7 @@ function StepCard({ step, index, total }: StepCardProps) {
             >
               {/* Step Number */}
               <div className="flex items-center gap-3">
-                <span className="text-base font-semibold">
-                  {step.id}
-                </span>
+                <span className="text-base font-semibold">{step.id}</span>
               </div>
 
               {/* Title and Description */}

@@ -28,7 +28,7 @@ export default function Hero() {
     <section className="relative isolate bg-secondary  pt-28  lg:pt-40 pb-24 lg:pb-40 rounded-b-[50px]">
       {/* //  <section className="relative isolate bg-linear-to-b from-secondary via-secondary/50 to-background pt-28 pb-40 lg:pt-40 ">  */}
       <div className="container relative">
-      <div className="grid items-center gap-8 md:grid-cols-2 lg:gap-14">
+        <div className="grid items-center gap-8 md:grid-cols-2 lg:gap-14">
           {/* LEFT CONTENT - STICKY */}
           <div className="relative">
             <motion.div
@@ -38,12 +38,12 @@ export default function Hero() {
               className="space-y-8 lg:sticky lg:top-32 lg:self-start"
             >
               <motion.div variants={fadeUp} className="space-y-6">
-               <h1 className="text-4xl font-extrabold tracking-tighter text-foreground sm:text-5xl lg:text-6xl">
+                <h1 className="text-4xl font-extrabold tracking-tighter text-foreground sm:text-5xl lg:text-6xl">
                   Fast, Secure & <br /> Hassle-Free Money
                   <span className="relative block text-primary">Transfers</span>
                 </h1>
 
-               <p className="max-w-xl text-base font-medium  text-muted-foreground sm:text-lg">
+                <p className="max-w-xl text-base font-medium  text-muted-foreground sm:text-lg">
                   Send money across borders in just a few clicks with fast,
                   reliable, and secure transfers. Enjoy a seamless way to send
                   money anytime, anywhere, with complete peace of mind.
