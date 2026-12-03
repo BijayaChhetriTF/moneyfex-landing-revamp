@@ -101,7 +101,7 @@ export default function Testimonials() {
   );
 
   return (
-    <section className="relative overflow-x-clip rounded-t-[50px] bg-linear-to-b from-accent to-bg-background py-20 sm:py-24 ">
+    <section className="relative overflow-x-clip rounded-t-[50px] bg-linear-to-b from-accent to-bg-background section">
       {/* Main Container */}
       <div className="container">
         <div className="grid items-center gap-10 lg:grid-cols-[0.55fr_1fr] lg:gap-10 xl:gap-12">

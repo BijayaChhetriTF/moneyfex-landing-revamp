@@ -67,8 +67,8 @@ export default function FAQSection() {
   const shouldReduceMotion = useReducedMotion();
 
   return (
-    <section id="faq" className="relative overflow-hidden py-20 sm:py-24">
-      <div className="container mx-auto  py-16 bg-accent rounded-4xl">
+    <section id="faq" className="relative overflow-hidden section">
+      <div className="container mx-auto  py-16 bg-linear-to-b from-accent to-bg-background rounded-4xl">
         {/* Section heading */}
         <motion.div
           initial={shouldReduceMotion ? false : { opacity: 0, y: 24 }}

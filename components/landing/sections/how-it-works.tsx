@@ -164,17 +164,18 @@ type TransferMethod = keyof typeof transferMethods;
 // ---------------------------------------------
 
 const surfaces = [
-  {
-    card: "bg-tertiary text-tertiary-foreground border-tertiary",
-    muted: "text-tertiary-foreground/70",
-    icon: "border-tertiary-foreground/20 bg-tertiary-foreground/10",
-    divider: "border-tertiary-foreground/15",
-  },
+  
   {
     card: "bg-secondary text-secondary-foreground border-secondary",
     muted: "text-secondary-foreground/70",
     icon: "border-secondary-foreground bg-secondary-foreground/40",
     divider: "border-secondary-foreground",
+  },
+  {
+    card: "bg-tertiary text-tertiary-foreground border-tertiary",
+    muted: "text-tertiary-foreground/70",
+    icon: "border-tertiary-foreground/20 bg-tertiary-foreground/10",
+    divider: "border-tertiary-foreground/15",
   },
   {
     card: "bg-accent text-accent-foreground border-accent",
@@ -214,7 +215,7 @@ export default function HowItWorks() {
   return (
     <section
       id="how-it-works"
-      className="relative scroll-mt-20 bg-background py-16 sm:py-20 md:py-24 lg:py-32"
+      className="relative scroll-mt-20 bg-background section"
     >
       <div className="container">
         <div className="grid grid-cols-1 items-start gap-10 md:gap-12 lg:grid-cols-[0.72fr_1.28fr] lg:gap-16 xl:gap-20">
