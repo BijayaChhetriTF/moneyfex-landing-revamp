@@ -37,7 +37,7 @@ export default function RootLayout({
       )}
     >
       <body>
-        <ThemeProvider>{children}</ThemeProvider>
+        <body>{children}</body>
       </body>
     </html>
   );
