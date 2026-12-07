@@ -3,6 +3,8 @@ import { Geist_Mono, Inter, Plus_Jakarta_Sans } from "next/font/google";
 import { ThemeProvider } from "@/components/theme-provider";
 import { cn } from "@/lib/utils";
 import "./globals.css";
+import Footer from "@/components/common/footer";
+import Header from "@/components/common/header";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -38,7 +40,9 @@ export default function RootLayout({
     >
       <body>
         {/* <ThemeProvider>{children}</ThemeProvider> */}
+        <Header />
         <main>{children}</main>
+        <Footer />
       </body>
     </html>
   );

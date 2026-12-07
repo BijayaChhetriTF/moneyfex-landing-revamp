@@ -1,6 +1,3 @@
-import Header from "@/components/common/header";
-
-import Footer from "@/components/common/footer";
 import FAQ from "@/components/landing/sections/faq";
 import HowItWorks from "@/components/landing/sections/how-it-works";
 import Testimonials from "@/components/landing/sections/testimonials";
@@ -13,7 +10,6 @@ import HowItWorksSection from "@/components/landing/sections/how-it-works-sticky
 export default function Page() {
   return (
     <main>
-      <Header />
       <Hero />
       <Services />
       <Testimonials />
@@ -22,7 +18,6 @@ export default function Page() {
       <HowItWorksSection />
       <FAQ />
       {/* <SecuritySection/> */}
-      <Footer />
     </main>
   );
 }
