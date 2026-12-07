@@ -61,7 +61,12 @@ const STACK_CONFIG = {
   },
 } as const;
 
-const CARD_STYLE = "bg-secondary text-secondary-foreground";
+const CARD_STYLES = [
+  "bg-secondary text-secondary-foreground",
+  "bg-accent text-accent-foreground",
+  "bg-primary text-primary-foreground",
+  "bg-tertiary text-tertiary-foreground",
+];
 
 type Step = (typeof steps)[number];
 
@@ -122,7 +127,7 @@ function StepCard({ step, index, total }: StepCardProps) {
             "relative overflow-hidden rounded-3xl",
             "min-h-[640px] lg:h-[460px] lg:min-h-0",
             "will-change-transform",
-            CARD_STYLE,
+            CARD_STYLES[index % CARD_STYLES.length],
           )}
         >
           {/* Two Column Layout */}
@@ -191,7 +196,7 @@ function StepCard({ step, index, total }: StepCardProps) {
                   src={step.image}
                   alt={step.imageAlt}
                   fill
-                  sizes="(max-width: 1023px) 90vw, 440px"
+                  sizes="(max-width: 1023px) 970vw, 440px"
                   className="object-cover object-top"
                 />
               </div>
