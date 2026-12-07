@@ -87,7 +87,6 @@ export function AboutUsSection() {
             goes and how it is used.
           </p>
         </motion.div>
-
         {/* Solutions */}
         <div className="mt-16 grid gap-5 sm:grid-cols-2 lg:mt-24 lg:grid-cols-4">
           {solutions.map((item, index) => {
