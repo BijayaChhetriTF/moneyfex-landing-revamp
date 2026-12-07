@@ -70,11 +70,6 @@ export function AboutUsSection() {
       <div className="container mx-auto px-5 sm:px-8 lg:px-12">
         {/* Introduction */}
         <motion.div {...fadeUp} className="mx-auto max-w-4xl text-center">
-          <span className="mb-5 inline-flex items-center gap-2 rounded-full border border-border bg-secondary/50 px-4 py-2 text-sm font-medium text-primary">
-            <span className="size-2 rounded-full bg-primary" />
-            About MoneyFex
-          </span>
-
           <h2 className="text-3xl font-semibold tracking-tight text-foreground sm:text-4xl lg:text-6xl lg:leading-[1.12]">
             Making international money transfers{" "}
             <span className="text-primary">simpler and smarter.</span>
