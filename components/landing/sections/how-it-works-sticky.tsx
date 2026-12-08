@@ -11,6 +11,12 @@ import Image from "next/image";
 import { useRef } from "react";
 
 import { cn } from "@/lib/utils";
+import {
+  HEADING,
+  HEADING_GAP,
+  RADIUS,
+  SURFACE_ROTATION,
+} from "@/lib/design-tokens";
 
 const steps = [
   {
@@ -52,7 +58,6 @@ const STACK_CONFIG = {
   scale: 0.94,
   animationStart: "85%",
   overlayOpacity: 0.08,
-
   spring: {
     stiffness: 180,
     damping: 30,
@@ -60,13 +65,6 @@ const STACK_CONFIG = {
     restDelta: 0.001,
   },
 } as const;
-
-const CARD_STYLES = [
-  "bg-secondary text-secondary-foreground",
-  "bg-accent text-accent-foreground",
-  "bg-primary text-primary-foreground",
-  "bg-tertiary text-tertiary-foreground",
-];
 
 type Step = (typeof steps)[number];
 
@@ -79,10 +77,8 @@ type StepCardProps = {
 function StepCard({ step, index, total }: StepCardProps) {
   const markerRef = useRef<HTMLDivElement>(null);
   const shouldReduceMotion = useReducedMotion();
-
   const isLast = index === total - 1;
 
-  // Track the position of the approaching card.
   const { scrollYProgress } = useScroll({
     target: markerRef,
     offset: [
@@ -91,13 +87,8 @@ function StepCard({ step, index, total }: StepCardProps) {
     ],
   });
 
-  // Smooth the scroll-driven animation.
   const smoothProgress = useSpring(scrollYProgress, STACK_CONFIG.spring);
-
-  // Scale the card as the next card approaches.
   const scale = useTransform(smoothProgress, [0, 1], [1, STACK_CONFIG.scale]);
-
-  // Add subtle depth to the outgoing card.
   const overlayOpacity = useTransform(
     smoothProgress,
     [0, 1],
@@ -108,13 +99,9 @@ function StepCard({ step, index, total }: StepCardProps) {
 
   return (
     <>
-      {/* Sticky Card Wrapper */}
       <div
         className="sticky motion-reduce:static"
-        style={{
-          top: STACK_CONFIG.stickyTop,
-          zIndex: index + 1,
-        }}
+        style={{ top: STACK_CONFIG.stickyTop, zIndex: index + 1 }}
       >
         <motion.article
           initial={false}
@@ -124,13 +111,12 @@ function StepCard({ step, index, total }: StepCardProps) {
           }}
           aria-labelledby={`step-title-${step.id}`}
           className={cn(
-            "relative overflow-hidden rounded-3xl",
+            "relative overflow-hidden will-change-transform",
+            RADIUS.card,
             "min-h-[640px] lg:h-[460px] lg:min-h-0",
-            "will-change-transform",
-            CARD_STYLES[index % CARD_STYLES.length],
+            SURFACE_ROTATION[index % SURFACE_ROTATION.length],
           )}
         >
-          {/* Two Column Layout */}
           <div
             className={cn(
               "grid min-h-[640px] grid-cols-1",
@@ -139,7 +125,6 @@ function StepCard({ step, index, total }: StepCardProps) {
               "lg:grid-cols-2 lg:grid-rows-[minmax(0,1fr)]",
             )}
           >
-            {/* Left: Step Content */}
             <div
               className={cn(
                 "relative z-10 flex min-w-0 flex-col",
@@ -147,36 +132,23 @@ function StepCard({ step, index, total }: StepCardProps) {
                 "p-8 sm:p-10 lg:p-14",
               )}
             >
-              {/* Step Number */}
               <div className="flex items-center gap-3">
                 <span className="text-base font-semibold">{step.id}</span>
               </div>
 
-              {/* Title and Description */}
               <div className="max-w-xl">
                 <h3
                   id={`step-title-${step.id}`}
-                  className={cn(
-                    "text-4xl font-bold",
-                    "leading-[1.05] tracking-tight",
-                  )}
+                  className="text-4xl font-bold leading-[1.05] tracking-tight"
                 >
                   {step.title}
                 </h3>
-
-                <p
-                  className={cn(
-                    "mt-5",
-                    "text-base leading-relaxed opacity-80",
-                    "sm:text-lg",
-                  )}
-                >
+                <p className="mt-5 text-base leading-relaxed opacity-80 sm:text-lg">
                   {step.description}
                 </p>
               </div>
             </div>
 
-            {/* Right: Step Illustration */}
             <div
               className={cn(
                 "relative flex min-h-0 min-w-0",
@@ -185,36 +157,26 @@ function StepCard({ step, index, total }: StepCardProps) {
                 "lg:h-full lg:px-10 lg:pt-10",
               )}
             >
-              {/* Controlled Image Container */}
-              <div
-                className={cn(
-                  "relative h-full w-full",
-                  "max-w-[440px] overflow-hidden",
-                )}
-              >
+              <div className="relative h-full w-full max-w-[440px] overflow-hidden">
                 <Image
                   src={step.image}
                   alt={step.imageAlt}
                   fill
-                  sizes="(max-width: 1023px) 970vw, 440px"
+                  sizes="(max-width: 1023px) 100vw, 440px"
                   className="object-cover object-top"
                 />
               </div>
             </div>
           </div>
 
-          {/* Animated Overlay */}
           <motion.div
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 z-20 bg-foreground"
-            style={{
-              opacity: shouldAnimate ? overlayOpacity : 0,
-            }}
+            style={{ opacity: shouldAnimate ? overlayOpacity : 0 }}
           />
         </motion.article>
       </div>
 
-      {/* Normal-flow Scroll Marker */}
       <div
         ref={markerRef}
         aria-hidden="true"
@@ -229,24 +191,15 @@ export default function HowItWorksSection() {
     <section
       id="how-it-works"
       aria-labelledby="how-it-works-heading"
-      className="relative bg-background section"
+      className="relative overflow-x-clip bg-background section"
     >
       <div className="container-sm">
-        {/* Section Heading */}
-        <div className="mb-12 lg:mb-16">
-          <h2
-            id="how-it-works-heading"
-            className={cn(
-              "text-center text-4xl font-extrabold",
-              "leading-[1.08] tracking-tight text-foreground",
-              "sm:text-5xl lg:text-5xl",
-            )}
-          >
+        <div className={cn("text-center", HEADING_GAP)}>
+          <h2 id="how-it-works-heading" className={HEADING}>
             Send money in 4 simple steps.
           </h2>
         </div>
 
-        {/* Sticky Card Stack */}
         <div className="relative isolate">
           {steps.map((step, index) => (
             <StepCard

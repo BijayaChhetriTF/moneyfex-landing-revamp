@@ -1,0 +1,355 @@
+{
+  "groups": [
+    {
+      "title": "General",
+      "questions": [
+        {
+          "question": "What services do MoneyFex offer?",
+          "answer": "• MoneyFex KiiPay wallet service\n• MoneyFex payments service\n• Cash pickup money transfer service\n• Bank account deposit\n• Payment into other wallets"
+        },
+        {
+          "question": "How do I pay for my transfer?",
+          "answer": "You can pay for your transfer using a debit or credit card, or a deposit to MoneyFex’s bank transfer. You can also pay through one of our local agents."
+        },
+        {
+          "question": "Where can I transfer money to?",
+          "answer": "MoneyFex allows you to transfer money to West Africa and some countries in Asia. We are currently preparing to launch our services in other parts of Africa, Asia, South America and Australia too."
+        },
+        {
+          "question": "Where can I transfer money from?",
+          "answer": "MoneyFex accepts money transfer services from Europe, Asia and North America. The fees to transfer money may vary depending on the registered country of the sender."
+        },
+        {
+          "question": "How much can I transfer at once?",
+          "answer": "The maximum amount of money you can transfer will depend on where you live. This is because different countries have different rules relating to money transfers.\nThe maximum amount will also depend on how you pay as some card companies may have expenditure limits on online payment"
+        },
+        {
+          "question": "How long will it take for the money to arrive?",
+          "answer": "In most cases, transfers sent using MoneyFex’s platform arrive instantly. There are some transfers that can take longer depending on the payment method used.\nNote that your transfer will not be sent until MoneyFex has received your payment"
+        },
+        {
+          "question": "Why do you need a mobile phone number of my receiver?",
+          "answer": "You must provide a mobile phone number of your receiver to allow MoneyFex to send notifications to both you and the receiver about the progress of your transfer."
+        },
+        {
+          "question": "Why do I need to supply identification?",
+          "answer": "To comply with anti-money laundering regulations, MoneyFex will require a copy of your photo ID (driver's license and passport are the only acceptable forms of ID) and a utility bill to prove your identity and address respectively. Additionally, for transactions of £5,000 and over, MoneyFex will require evidence of the source of funds in the form of payslip or bank statement."
+        }
+      ]
+    },
+    {
+      "title": "My Account",
+      "questions": [
+        {
+          "question": "How do I change the name on my MoneyFex account?",
+          "answer": "The name on your account must be your full legal name that appears on your government issued ID.\nIf you have made a mistake when registering (for example, you misspelled your name), please contact the customer care team who will be happy to help you."
+        },
+        {
+          "question": "How do I change the date of birth on my account?",
+          "answer": "The date of birth on your MoneyFex account must be your real date of birth that appears on your government issued ID.\nIf you have made a mistake when registering with MoneyFex (for example, you entered your date of birth incorrectly), please contact the customer care team who will be happy to help you."
+        },
+        {
+          "question": "How do I change the address on my account?",
+          "answer": "The address on your MoneyFex account must be your full residential address.\nIf you have made a mistake when registering (for example you mistyped your address), please go to your My Account Profile on your MoneyFex Dashboard to amend your address.\nIf you have moved to a new house, your address will need to be updated. In this instance, please go to My Account Profile and follow the instructions on how to update your address."
+        },
+        {
+          "question": "How do I change the e-mail address on my account?",
+          "answer": "If you wish to change the e-mail address on your account, please go to My Account Profile and follow the instructions on how to change your email address."
+        },
+        {
+          "question": "How do I change the password on my account?",
+          "answer": "If you have forgotten your MoneyFex account password for the website, please follow the below steps.\nStep 1. Go to www.MoneyFex.com\nStep 2. Click ‘Login’\nStep 3. Click ‘Forgotten Password?’\nStep 4. Enter the e-mail address or mobile number used during registration and ‘Request Security Code’\nStep 5. Check your e-mail address or mobile number for the e-mail/SMS from us. This email/SMS will include a one time security code.\nStep 6. Enter the one time security code\nStep 7. After confirmation of the code, proceed to reset your password\nStep 8. Enter your new password and confirm"
+        },
+        {
+          "question": "Can I have multiple accounts with MoneyFex?",
+          "answer": "No. We permit only one account per customer."
+        },
+        {
+          "question": "Can I have a joint account with MoneyFex?",
+          "answer": "We do not permit joint accounts or multiple account holders. Each customer must create their own individual account.\nThis is because we need to ensure that we are completing necessary identity checks on every individual who uses the MoneyFex platform."
+        },
+        {
+          "question": "How do I close my account with MoneyFex?",
+          "answer": "If you would like your MoneyFex account to be disabled or closed, please contact our customer service team who will be able to help.\nShould you change your mind, you can always reactivate your account by contacting us again.\nThe balance on all your MoneyFex KiiPay wallets will be refunded to you, and the account disabled. This will mean that your wallet users will no longer be able to withdraw money or make payments using the KiiPay wallet registered by you."
+        },
+        {
+          "question": "How do I delete my Money transfer history with MoneyFex?",
+          "answer": "MoneyFex is required by law to keep full records of customers’ transfer history. This means that we cannot remove or delete entries from our database."
+        }
+      ]
+    },
+    {
+      "title": "Sending Money Online",
+      "questions": [
+        {
+          "question": "How can I estimate the fees before I start sending money?",
+          "answer": "You can estimate the fees for your transfer directly from the homepage or after login to your account when using our App. You can also get an estimate of the transfer fee and exchange rate, by going to our agents in your home country."
+        },
+        {
+          "question": "How do I track the status of my transfer?",
+          "answer": "Tracking your transfer is easy, you can do this directly on your dashboard or from the homepage by clicking on Track a Transfer at the bottom of the page. You will need your surname and the MoneyFex Control Number (MFCN).\nNote: For MoneyFex KiiPay wallet, you can see the wallet balance and withdrawals by the user from Registered Wallet Statement on the DASHBOARD of Registered wallet after login in."
+        },
+        {
+          "question": "Which countries can I send money to?",
+          "answer": "To see which countries you can send money to, simply go to Find locations"
+        },
+        {
+          "question": "How much money can I send at a given time?",
+          "answer": "You can send up to £5000.00 within 30 calendar days."
+        },
+        {
+          "question": "What is the fee to send money?",
+          "answer": "Fees vary depending on where you are sending money to. To see the transfer fees, go to www.moneyfex.com or after login when using our App."
+        },
+        {
+          "question": "Can I send money to someone’s physical bank account?",
+          "answer": "Yes!"
+        },
+        {
+          "question": "When making a cash pickup transfer, how long does it take for the money to become available for the receiver to collect?",
+          "answer": "Money is typically available within minutes after confirmation of the online payment.\nNote that payment by our agents will be subject to their operating hours and compliance with regulatory requirements within their country."
+        },
+        {
+          "question": "Can I send money using another person’s bank account or a bank card that is not registered to my address?",
+          "answer": "No!\nWe will only accept payment from a credit/debit card or bank account that is registered to the money sender’s name and address.\nTo update your address, log in to your MoneyFex account and go to the account Profile section."
+        },
+        {
+          "question": "Does the name of the receiver have to match their government issued Identification Document?",
+          "answer": "Yes, for security reasons, our agents will not make a payment to the beneficiary if the name on the receiver’s Identification Document does not match the name stated by the sender.\nFor MoneyFex KiiPay wallet users, the name on the Identification Document must match the name on the wallet for withdrawals.\nPlease check the name of your MoneyFex KiiPay wallet user as it appears on their ID, before registering an account or sending money to them.\nDo not hesitate to contact MoneyFex Customer Care team if your digital wallet user or receiver is still having problems withdrawing or receiving money."
+        },
+        {
+          "question": "Can the beneficiary/ KiiPay wallet user withdraw or receive a transfer in a different country other than the one I initially sent to?",
+          "answer": "No. For security reasons, your KiiPay wallet user or beneficiary can only collect money from the country that the money was sent to. If the beneficiary is out of the country and unable to collect the money, please go to the “Transfer in Progress” section on your account Dashboard and cancel the transfer. You can choose to send this transfer to your receiver’s new location."
+        },
+        {
+          "question": "Can I send money by calling MoneyFex Customer Service?",
+          "answer": "Yes. Our customer care centre can help you transfer money and also make a payment to your MoneyFex KiiPay wallet. However, we encourage you to use the online platform as the volume of calls may be very high in the day."
+        },
+        {
+          "question": "How can I find a location to transfer money?",
+          "answer": "For those who have sporadic internet connection in their country of residence, please go to Find Location to search for MoneyFex Agents who will be happy to help transfer money for you."
+        },
+        {
+          "question": "How can I view my Transfer history?",
+          "answer": "Log in to your Moneyfex online account Dashboard and click on Transaction History"
+        }
+      ]
+    },
+    {
+      "title": "Cancellations and Refunds",
+      "questions": [
+        {
+          "question": "How do I cancel a transfer that I've made?",
+          "answer": "Login to your account and go to Cash Pickup transfer in Progress and cancel the transfer. However, you won’t be able to cancel a transfer that has been held by MoneyFex Customer Service or processed i.e. the receiver has been paid."
+        },
+        {
+          "question": "How long does it take to cancel a transfer?",
+          "answer": "Transfer cancellation is instant. Refund will be made approximately 48 hours after the cancellation has been requested."
+        },
+        {
+          "question": "How long does a refund take?",
+          "answer": "A refund of the money that was due to be transferred, will be made approximately 48 hours after the cancellation has been requested.\nThis may vary depending on the payment method and provider you chose. Please note that if you cancel a transfer, the transfer fee will not be refunded, only the money that was due to be transferred will be refunded, and only if the transfer has not yet been processed (i.e the receiver has not yet been paid)."
+        },
+        {
+          "question": "Can I recall a transfer that has been processed?",
+          "answer": "No. Under no circumstances will we be able to recall a paid transfer.\nIf you have transferred money to a wrong receiver, you must contact us immediately so that we can try to stop the transfer from being processed by our agents."
+        }
+      ]
+    },
+    {
+      "title": "Receiving money",
+      "questions": [
+        {
+          "question": "What information do I need to receive money that was sent to me?",
+          "answer": "When receiving money, you will need the MoneyFex Control Number (MFCN) for the transaction along with a valid photo ID. The person who sent money should have the MFCN. Some countries also require a valid proof of address when an I.D. does not contain an address."
+        },
+        {
+          "question": "When will funds be ready for me to receive?",
+          "answer": "Funds are usually available to be received instantly after confirmation of payment. In some cases, MoneyFex may require additional information from you before completing the process."
+        },
+        {
+          "question": "What does the receiver need to receive funds?",
+          "answer": "• A valid photo ID that shows their full name (this must match the details supplied by the money sender), and\n• The MoneyFex Control Number (MFCN), which is the number sent to your registered email address/ mobile number after completing the transfer process."
+        },
+        {
+          "question": "Will my receiver be charged when receiving cash?",
+          "answer": "No. Your receiver will not be charged by MoneyFex or by any paying agent in our network when receiving funds."
+        },
+        {
+          "question": "My receiver is having problems receiving funds from a paying agent?",
+          "answer": "If your receiver is having difficulty in receiving the money you sent to them, please check:\n• If they have a valid form of ID\n• If they are using the correct MoneyFex Control Number that was sent to you by email/SMS\n• If your transfer has been processed. Use Track a Transfer to find out the status of the transfer.\nIf the problem persists, please contact the MoneyFex customer service team using customerservice@MoneyFex.com."
+        },
+        {
+          "question": "How can I find an agent location to receive money that was sent to me?",
+          "answer": "Go to Find Location to search for the nearest MoneyFex agent in your country of residence."
+        },
+        {
+          "question": "What are the currency options when receiving money?",
+          "answer": "MoneyFex is only able to pay in the currency of your country of residence."
+        }
+      ]
+    },
+    {
+      "title": "Sending Money using MoneyFex KiiPay wallet",
+      "questions": [
+        {
+          "question": "What is a MoneyFex KiiPay wallet number?",
+          "answer": "This is a mobile number associated with with MoneyFex’s KiiPay wallet.\nWith this KiiPay wallet, the money sender can do the following:\n• Register a wallet in the name of a receiver who lives abroad\n• Pay money into the wallet anytime using credit/debit card or at our agent.\n• Control how much can be withdrawn or spent from the wallet at a given time by the wallet user who could be living abroad\n• Set standing order payments to the KiiPay wallet\n• Transfer money between multiple wallets registered in the same country\n• Get instant notifications whenever the wallet is used\n• See wallet transaction statement\n• See the balance on each wallet registered by the money sender.\nAlso, the wallet user can see transaction history, controls set on a wallet and transfer money from their wallet to other wallets and bank accounts and also pay for local services."
+        },
+        {
+          "question": "When will funds be available on the KiiPay wallet after payment?",
+          "answer": "Funds are usually available instantly. In some cases, however, we may require additional information from the money sender for the money to be available for the wallet user."
+        },
+        {
+          "question": "What information do I need to pay money into my registered KiiPay wallet?",
+          "answer": "The information required to pay money into a wallet is already saved on your dashboard during registration."
+        },
+        {
+          "question": "How can I pay money into my registered KiiPay wallet?",
+          "answer": "Login to your MoneyFex Account Dashboard --> Transfer money --> select Family & friends registered KiiPay Wallet --> Enter payment amount → Review ----> Proceed to Payment ---> Select Payment method --- > Pay"
+        },
+        {
+          "question": "Can I pay someone else’s MoneyFex KiiPay wallet?",
+          "answer": "Yes!\nLogin to your MoneyFex Account Dashboard --> Transfer money --> select send money to a KiiPay Wallet → select country and enter their mobile number ---> Enter payment amount → Review ----> Proceed to Payment ---> Select Payment method --- > Pay\nNote: The receiver does not need to be registered with our KiiPay wallet (KiiPay) in order to receive money as we will send them a message with instructions on how to download and register a KiiPay wallet."
+        },
+        {
+          "question": "Will a MoneyFex KiiPay wallet user be charged an additional fee after payment?",
+          "answer": "No, the money sender pays all fees related to paying money into the wallet."
+        },
+        {
+          "question": "In which countries can a MoneyFex KiiPay wallet be used?",
+          "answer": "A MoneyFex KiiPay wallet is registered to a name, address and a country. The wallet can only be used by the person and in the country that it was registered to.\nMoneyFex KiiPay wallet can be registered for usage in any country where MoneyFex is available."
+        }
+      ]
+    },
+    {
+      "title": "Paying for goods and services abroad",
+      "questions": [
+        {
+          "question": "What type of services can i pay for from abroad?",
+          "answer": "MoneyFex offers a user friendly online platform for people to pay for services such as school fees, rent, insurance, airtime top-up, loans, hospital and hotel bills from abroad."
+        },
+        {
+          "question": "Can I also pay bills from abroad?",
+          "answer": "Yes, you can pay monthly bills or top-up services after signing up for a MoneyFex account"
+        },
+        {
+          "question": "Who is a service provider when paying for goods and services abroad?",
+          "answer": "A service provider is a business that is selling goods or services. The service provider will only be able to accept payments from customers abroad using the MoneyFex platform after an enhanced due diligence (i.e. legality of their operations) has been conducted by us. If the service provider passes our diligence, the service provider will be added to the database of service providers Authorised by MoneyFex to receive payments through our platform."
+        },
+        {
+          "question": "How secure is paying for goods and services abroad?",
+          "answer": "Very secure. MoneyFex will not add a service provider who has not been properly vetted by our compliance team"
+        },
+        {
+          "question": "Can I recall a payment made to a service provider?",
+          "answer": "No. MoneyFex cannot recall payments that have been processed. It is your responsibility to contact the service provider and agree on the terms of payment before making the payment."
+        },
+        {
+          "question": "Is there a limit on how much I can pay for goods and services at a given time?",
+          "answer": "Yes. A maximum of £500 can be paid to a service provider at a given time. Where large amounts of money are involved, please contact our customer service team who will be happy to help you."
+        },
+        {
+          "question": "Can I contact a service provider before paying for goods and/or services?",
+          "answer": "Yes. You must contact the service provider prior to making a payment, as you will need to know their mobile number and the payable amount before making the payment."
+        },
+        {
+          "question": "When will the service provider receive money paid into their account?",
+          "answer": "Once your payment is confirmed by MoneyFex, the service provider’s electronic wallet is instantly credited. The service provider can then withdraw the money from our paying agent at a time that is convenient to them. An email and notification message is sent to both you and the service provider to confirm the transaction."
+        },
+        {
+          "question": "Will the service provider be charged a fee for receiving my payment via MoneyFex?",
+          "answer": "No. The registrant (sender) pays all the fees related to the transaction."
+        },
+        {
+          "question": "Can I save my credit/debit card information on my profile so that I can easily access it when making a transaction?",
+          "answer": "Yes!\nHow safe are my saved credit/debit card details on MoneyFex’s money transfer platform?\nVery safe. Your card information is scrambled and part masked to avoid it being compromised."
+        },
+        {
+          "question": "How do I save my credit/debit card details to my MoneyFex account?",
+          "answer": "To add your credit/debit card to your account, go to you profile and click on Saved Credit/Debit Card, follow the instructions to add your add your card"
+        }
+      ]
+    },
+    {
+      "title": "Standing order payments",
+      "questions": [
+        {
+          "question": "Can I set up standing order payment to my MoneyFex wallet?",
+          "answer": "Yes!\nLogin to your MoneyFex Account --> select standing order payments → KiiPay Wallet Standing Orders ---> select registered wallet -- >Add ----> Enter amount → Confirm and add"
+        },
+        {
+          "question": "Can I update the standing order amount?",
+          "answer": "Yes!\nLogin to your MoneyFex Account --> select standing order payments → KiiPay Wallet Standing Orders ---> select registered wallet -- >Update ----> Enter new amount → Confirm and add"
+        },
+        {
+          "question": "Can I remove standing order payments from my MoneyFex Account?",
+          "answer": "Yes!\nLogin to your MoneyFex Account --> select standing order payments → KiiPay Wallet Standing Orders ---> select registered wallet -- >Remove"
+        },
+        {
+          "question": "Can I set up standing order payments someone else’s KiiPay wallet?",
+          "answer": "Yes!\nYou can add standing order payments to all mobile wallets"
+        },
+        {
+          "question": "Can I set up a standing order payment to a business from abroad?",
+          "answer": "Yes!\nWe understand that some customers may have recurring monthly payments to make. Therefore we have designed our platform to have an auto payment feature. Your credit/debit card will be debited as instructed by you."
+        },
+        {
+          "question": "Can I update the standing order amount on someone else’s KiiPay wallet?",
+          "answer": "Yes!\nYou can make updates to all standing order payments"
+        },
+        {
+          "question": "Can I remove standing order payments from someone else’s KiiPay wallet?",
+          "answer": "Yes!"
+        },
+        {
+          "question": "Can I set up a standing order payment without saving my credit/debit card details to my MoneyFex account?",
+          "answer": "No\nYour Credit/Debit card will automatically be debited to pay for your standing order"
+        }
+      ]
+    },
+    {
+      "title": "Identity verification",
+      "questions": [
+        {
+          "question": "What type of documents do you accept in order to verify my identity?",
+          "answer": "If we need to verify your identity we can accept the following:\n• Current signed passport\n• Current driving license\n• Current Residence permit\nTo upload your identification documents for verification, please login to your MoneyFex Account Dashboard My Account Profile, Update Photo ID."
+        },
+        {
+          "question": "Why do I need to provide ID?",
+          "answer": "Every customer needs to have their identity verified at some stage when using MoneyFex. Part of this process involves photo ID verification."
+        },
+        {
+          "question": "Is there anything else I need to know?",
+          "answer": "•\nIf you are providing photo ID, it needs to include the following:\n• Your photograph\n• Your full name\n• Your date of birth\n• The expiry date (the documents MUST NOT have expired)\n• We may at some stage need further documentation from you after initial verification. If this is the case we will contact you by e-mail or telephone to advise you.\n• Please send a high quality image. If the image is unclear we may ask for another copy.\n•\nWe need to see the full document including all four corners. If we cannot see the full document we may ask for another copy."
+        }
+      ]
+    },
+    {
+      "title": "Security and Privacy with MoneyFex",
+      "questions": [
+        {
+          "question": "How safe is MoneyFex?",
+          "answer": "MoneyFex is a financial institution regulated (in the UK) by the Financial Conduct Authority (FCA).\nAs we transfer money internationally, we also have to satisfy the requirements of a number of other global regulatory bodies.\nOur website and Apps are specifically designed to ensure that we are protecting your account from unauthorised login attempts.\nWe implement strict verification processes to ensure that we fully identify all of our customers.\nWe have teams dedicated to the monitoring of customer accounts and transactions for signs of unusual activity."
+        },
+        {
+          "question": "What is the FCA?",
+          "answer": "The Financial Conduct Authority (FCA) is a regulatory body based in the UK. MoneyFex must ensure it operates in accordance with the rules of the FCA. They ensure that MoneyFex operates in accordance with all appropriate rules, obligations and regulations they set. All financial institutions and services registered in the UK must adhere to these guidelines."
+        },
+        {
+          "question": "How do MoneyFex protect my privacy?",
+          "answer": "The security and privacy of our customers is of the utmost importance to us.\nVisit our privacy policy to read more."
+        }
+      ]
+    },
+    {
+      "title": "Preventing Fraud",
+      "questions": [
+        {
+          "question": "I received an email from MoneyFex asking for my financial information. Should I provide it?",
+          "answer": "No. MoneyFex will never send you unsolicited emails asking for your personal or financial information. You should only submit this information through your account account dashboard after login.\nIf you receive a suspicious email purporting to be from MoneyFex, please email us immediately so that we can investigate. Also, if your financial information has been compromised, we recommend that you contact your financial institution immediately."
+        }
+      ]
+    }
+  ]
+}

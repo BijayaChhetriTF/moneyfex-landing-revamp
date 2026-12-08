@@ -1,119 +1,171 @@
 "use client";
 
+import Image from "next/image";
 import { motion, useReducedMotion } from "motion/react";
 
-import {
-  ArrowUpRight,
-  Wallet,
-  BellRing,
-  ReceiptText,
-  Globe2,
-  ShieldCheck,
-  Building2,
-  CreditCard,
-  CircleDollarSign,
-  Target,
-  Lightbulb,
-} from "lucide-react";
+import { Wallet, CreditCard, Target, ReceiptText } from "lucide-react";
 
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
+import {
+  BODY,
+  BODY_LEAD,
+  EYEBROW,
+  HEADING,
+  HEADING_GAP,
+  RADIUS,
+} from "@/lib/design-tokens";
+
+/* --------------------------------
+   Solutions
+--------------------------------- */
 
 const solutions = [
   {
     icon: Wallet,
-    title: "Smart Digital Wallets",
+    title: "Digital Wallet Management",
     description:
-      "Create digital wallets for beneficiaries abroad, control how much you send, and manage how funds are accessed and used.",
-  },
-  {
-    icon: BellRing,
-    title: "Complete Spending Control",
-    description:
-      "Stay informed with transaction notifications and decide how much beneficiaries can withdraw or spend.",
+      "The control has been given back to you with our innovative solutions as you can now create a digital wallet for your beneficiary who lives abroad, have control on how much you credit into the wallet, see how the wallet is used by the beneficiary, get notifications whenever the wallet is used.",
   },
   {
     icon: ReceiptText,
-    title: "Direct International Payments",
+    title: "International Payments",
     description:
-      "Pay school fees, hospital bills, utilities, accommodation, and other essential services directly in your home country.",
+      "Also, you can pay directly for services such as school fees, hospital and utility bills, accommodation and many others in your home country without the need for going through another person.",
   },
   {
-    icon: Globe2,
-    title: "Flexible Money Transfers",
+    icon: CreditCard,
+    title: "Traditional Money Transfers",
     description:
-      "Send money through direct bank transfers, mobile money, and convenient cash pickup services.",
+      "Apart from this new service that we are bringing to market, we are also active in traditional money transfer services such as direct bank transfers, cash pickup and mobile money transfer.",
   },
 ];
 
-const storyPoints = [
-  "Regularly sending money abroad for charity projects was expensive and time-consuming.",
-  "Managing how transferred funds were spent became difficult without being physically present.",
-  "A lack of spending control often resulted in overspending and limited accountability.",
+/* --------------------------------
+   Founder story (deduplicated)
+--------------------------------- */
+
+const founderStory = [
+  "Although, Dr Anegekuh regularly transferred money abroad for projects, his absence from the continent to manage or control how the money transferred was spent by project managers, resulted in overspending and a lack of proper accountability.",
+  "He therefore embarked on a journey to try to create an improved money transfer service.",
+  "This journey involved designing and developing an online solutions that gives organisations like his and people sending money abroad, the ability to control or manage money transferred as remittances. This control is achieved through a virtual accounting wallet system that allows a money sender to register a digital wallet in the name of a potential beneficiary who lives abroad. This wallet can be credited online from abroad and control usage by the money sender (registrar). A wallet registered by a money sender comes with a user-friendly dashboard that is instantly accessible to beneficiary (i.e. wallet user) who in most cases will be living in the money sender's home country.",
+  "In addition to controlling withdrawal from a wallet, MoneyFex allows money sender to set standing order payments to ensure that money is always available when needed by the beneficiary.",
+  "As the sender can determine how much is withdrawn from the wallet by the beneficiary, MoneyFex is helping to reduce overspending on projects and to an extent, giving some degree of accountability to the process of transferring money.",
+  "Apart from this new service that we are bringing to market, we are also active in traditional money transfer services such as direct bank transfers, cash pickup and mobile money transfer. Our aim is to be the cheapest provider of these traditional services.",
+  "Although Dr Anegekuh's initial journey was to develop a money transfer accounting solutions for organisations such as his, he also saw the need to include an international payment service that allows money senders to directly pay for services such as hospital and utility bills, school fees and accommodation in their home country while abroad.",
 ];
+
+/* --------------------------------
+   Main Component
+--------------------------------- */
 
 export function AboutUsSection() {
   const shouldReduceMotion = useReducedMotion();
 
-  const fadeUp = {
+  const reveal = {
     initial: { opacity: 0, y: shouldReduceMotion ? 0 : 24 },
     whileInView: { opacity: 1, y: 0 },
-    viewport: { once: true, amount: 0.2 },
-    transition: { duration: shouldReduceMotion ? 0 : 0.6 },
+    viewport: { once: true, amount: 0.15 },
+    transition: {
+      duration: shouldReduceMotion ? 0 : 0.65,
+      ease: [0.22, 1, 0.36, 1] as const,
+    },
   };
 
   return (
-    <section
-      id="about"
-      className="overflow-hidden bg-background py-20 sm:py-28 lg:py-32"
-    >
-      <div className="container mx-auto px-5 sm:px-8 lg:px-12">
-        {/* Introduction */}
-        <motion.div {...fadeUp} className="mx-auto max-w-4xl text-center">
-          <h2 className="text-3xl font-semibold tracking-tight text-foreground sm:text-4xl lg:text-6xl lg:leading-[1.12]">
-            Making international money transfers{" "}
-            <span className="text-primary">simpler and smarter.</span>
-          </h2>
+    <section id="about" className="overflow-x-clip bg-background section">
+      {/* =================================
+            ABOUT INTRODUCTION
+        ================================== */}
 
-          <p className="mx-auto mt-6 max-w-2xl text-base leading-8 text-muted-foreground sm:text-lg">
-            MoneyFex is transforming the way people send, manage, and spend
-            money internationally. Through innovative money transfer management
-            and payment solutions, we put you in control of where your money
-            goes and how it is used.
-          </p>
-        </motion.div>
-        {/* Solutions */}
-        <div className="mt-16 grid gap-5 sm:grid-cols-2 lg:mt-24 lg:grid-cols-4">
+      <motion.div
+        {...reveal}
+        className={cn(
+          "relative isolate overflow-hidden bg-secondary/40 px-6 py-16",
+          "mb-20",
+        )}
+      >
+        <div className="container">
+          <p className={cn(EYEBROW, "mb-5")}>About MoneyFex</p>
+
+          <h2 className={HEADING}>What is it that we do?</h2>
+
+          <div className="mt-10 space-y-7">
+            <p className={cn(BODY_LEAD, "text-foreground/85")}>
+              MoneyFex is a money transfer company that specialises in post
+              money transfer management and international payment services.
+            </p>
+
+            <p className={BODY}>
+              We are bringing innovation to money transfer service, gone are the
+              days of filling long forms and sending money abroad without having
+              control on when the money should be received by the beneficiary.
+              The control has been given back to you with our innovative
+              solutions as you can now create a digital wallet for your
+              beneficiary who lives abroad, have control on how much you credit
+              into the wallet, see how the wallet is used by the beneficiary,
+              get notifications whenever the wallet is used.
+            </p>
+
+            <p className={BODY}>
+              Also, you can pay directly for services such as school fees,
+              hospital and utility bills, accommodation and many others in your
+              home country without the need for going through another person.
+            </p>
+
+            <p className={BODY}>
+              We want to make money transfer and international payment services
+              fast, easy and cheap.
+            </p>
+
+            <p className={BODY}>
+              Our service is trusted and available in most African countries and
+              is expanding to the Asian and South American continents.
+            </p>
+          </div>
+        </div>
+      </motion.div>
+
+      <div className="container space-y-20">
+        {/* =================================
+            SERVICES
+        ================================== */}
+
+        <div className="grid gap-5 md:grid-cols-3">
           {solutions.map((item, index) => {
             const Icon = item.icon;
 
             return (
               <motion.div
                 key={item.title}
-                initial={{
-                  opacity: 0,
-                  y: shouldReduceMotion ? 0 : 30,
-                }}
+                initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 25 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
+                viewport={{ once: true, amount: 0.15 }}
                 transition={{
-                  duration: shouldReduceMotion ? 0 : 0.5,
-                  delay: shouldReduceMotion ? 0 : index * 0.1,
+                  duration: shouldReduceMotion ? 0 : 0.6,
+                  delay: shouldReduceMotion ? 0 : index * 0.12,
+                  ease: [0.22, 1, 0.36, 1],
                 }}
               >
-                <Card className="group h-full rounded-2xl border-border/70 bg-card shadow-none transition-all duration-300 hover:-translate-y-1 hover:border-primary/30">
-                  <CardContent className="p-6">
-                    <div className="mb-7 flex size-12 items-center justify-center rounded-xl bg-secondary text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
-                      <Icon className="size-6" />
+                <Card
+                  className={cn(
+                    "group h-full border-border/70 bg-card shadow-none",
+                    "transition-all duration-300",
+                    "hover:-translate-y-1 hover:border-primary/30",
+                    RADIUS.control,
+                  )}
+                >
+                  <CardContent className="p-7 sm:p-8">
+                    <div className="mb-8 flex size-14 items-center justify-center rounded-2xl bg-secondary text-primary transition-colors duration-300 group-hover:bg-primary group-hover:text-primary-foreground">
+                      <Icon className="size-7" aria-hidden="true" />
                     </div>
 
-                    <h3 className="text-lg font-semibold tracking-tight text-foreground">
+                    <h3 className="text-xl font-semibold tracking-tight text-foreground sm:text-2xl">
                       {item.title}
                     </h3>
 
-                    <p className="mt-3 text-sm leading-7 text-muted-foreground">
-                      {item.description}
-                    </p>
+                    <p className={cn(BODY, "mt-5")}>{item.description}</p>
                   </CardContent>
                 </Card>
               </motion.div>
@@ -121,200 +173,151 @@ export function AboutUsSection() {
           })}
         </div>
 
-        {/* Vision and Mission */}
+        {/* =================================
+            VISION AND MISSION
+        ================================== */}
+
         <motion.div
-          {...fadeUp}
-          className="relative mt-20 overflow-hidden rounded-3xl bg-primary px-6 py-12 text-primary-foreground sm:px-12 sm:py-16 lg:mt-28 lg:px-16"
+          {...reveal}
+          className={cn(
+            "relative isolate overflow-hidden bg-primary text-primary-foreground",
+            "px-7 py-16 sm:px-12 sm:py-20 lg:px-20 lg:py-24",
+            RADIUS.shell,
+          )}
         >
-          <div className="pointer-events-none absolute -right-20 -top-32 size-96 rounded-full border border-primary-foreground/10" />
-          <div className="pointer-events-none absolute -right-8 -top-20 size-72 rounded-full border border-primary-foreground/10" />
-
-          <div className="relative grid gap-12 lg:grid-cols-2 lg:gap-20">
+          <div className="relative grid gap-12 lg:grid-cols-[0.7fr_1.3fr] lg:items-center lg:gap-20">
             <div>
-              <div className="mb-6 flex size-12 items-center justify-center rounded-xl bg-primary-foreground/10">
-                <Target className="size-6" />
+              <div className="flex size-14 items-center justify-center rounded-2xl bg-primary-foreground/10">
+                <Target className="size-7" aria-hidden="true" />
               </div>
 
-              <p className="text-sm font-medium text-primary-foreground/70">
-                Our Vision
-              </p>
-
-              <h3 className="mt-4 text-2xl font-semibold leading-snug sm:text-3xl">
-                A world where sending money is simple, affordable, and
-                accessible to everyone.
-              </h3>
+              <h2 className="mt-7 text-3xl font-extrabold tracking-tight sm:text-4xl">
+                Vision and mission
+              </h2>
             </div>
 
             <div>
-              <div className="mb-6 flex size-12 items-center justify-center rounded-xl bg-primary-foreground/10">
-                <Lightbulb className="size-6" />
-              </div>
-
-              <p className="text-sm font-medium text-primary-foreground/70">
-                Our Mission
+              <p className="text-xl font-medium leading-9 text-primary-foreground/90 sm:text-2xl sm:leading-10 lg:text-3xl lg:leading-[1.4]">
+                To be the fastest, easiest and cheapest money transfer company
+                in the world that offers a post money transfer management and
+                payment services to its customers.
               </p>
-
-              <h3 className="mt-4 text-2xl font-semibold leading-snug sm:text-3xl">
-                To become the fastest, easiest, and most affordable money
-                transfer company, empowering customers with post-transfer
-                management and international payment services.
-              </h3>
             </div>
-          </div>
-
-          <div className="relative mt-12 border-t border-primary-foreground/20 pt-7">
-            <p className="max-w-3xl text-sm leading-7 text-primary-foreground/75 sm:text-base">
-              We believe sending money should be more than just transferring
-              funds. It should give you the freedom and confidence to manage how
-              your money makes a difference.
-            </p>
           </div>
         </motion.div>
 
-        {/* Our Story */}
-        <div className="mt-20 grid items-start gap-12 lg:mt-28 lg:grid-cols-[0.85fr_1.15fr] lg:gap-24">
-          {/* Story heading */}
-          <motion.div {...fadeUp} className="lg:sticky lg:top-28">
-            <span className="text-sm font-semibold uppercase tracking-widest text-primary">
-              The beginning of MoneyFex
-            </span>
+        {/* =================================
+            HOW IT STARTED
+        ================================== */}
 
-            <h2 className="mt-5 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl lg:text-5xl lg:leading-[1.15]">
-              A better way to send money starts with a better idea.
-            </h2>
+        <div>
+          {/* Founder Profile */}
 
-            <p className="mt-6 text-base leading-8 text-muted-foreground">
-              Every great solution starts with a problem worth solving. For
-              MoneyFex, that problem was the lack of control and accountability
-              in international money transfers.
-            </p>
+          <motion.div
+            {...reveal}
+            className={cn(
+              "relative isolate overflow-hidden border border-border/70 bg-tertiary",
+              RADIUS.shell,
+            )}
+          >
+            <div className="relative grid lg:grid-cols-2">
+              {/* Founder Image */}
 
-            <div className="mt-8 flex items-center gap-3">
-              <div className="flex size-11 items-center justify-center rounded-full bg-secondary text-primary">
-                <Globe2 className="size-5" />
-              </div>
-              <div>
-                <p className="text-sm font-semibold text-foreground">
-                  Built for a connected world
-                </p>
-                <p className="text-xs text-muted-foreground">
-                  Simplifying international payments
-                </p>
-              </div>
-            </div>
-          </motion.div>
-
-          {/* Story content */}
-          <motion.div {...fadeUp}>
-            <div className="space-y-6 text-base leading-8 text-muted-foreground">
-              <p>
-                Whilst studying in London, MoneyFex founder,
-                <strong className="font-semibold text-foreground">
-                  {" "}
-                  Dr Louis Anegekuh
-                </strong>
-                , identified an opportunity to transform money transfers and
-                international payment services. As the founder of a UK-based
-                charity working across African countries, he frequently needed
-                to send money abroad to support various projects.
-              </p>
-
-              <p>
-                However, sending money was often expensive and inconvenient.
-                More importantly, being away from the continent made it
-                difficult to monitor how transferred funds were being spent by
-                project managers.
-              </p>
-
-              <p>
-                This lack of visibility frequently resulted in overspending and
-                limited accountability. He realised that sending money should
-                not mean losing control over it.
-              </p>
-            </div>
-
-            {/* Problem cards */}
-            <div className="my-9 space-y-3">
-              {storyPoints.map((point, index) => (
+              <div className="relative min-h-115 overflow-hidden sm:min-h-145 lg:min-h-170">
                 <div
-                  key={point}
-                  className="flex gap-4 rounded-xl border border-border/70 bg-card p-4"
+                  className={cn(
+                    "absolute inset-4 overflow-hidden sm:inset-7",
+                    RADIUS.control,
+                  )}
                 >
-                  <div className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-secondary text-sm font-semibold text-primary">
-                    0{index + 1}
-                  </div>
-
-                  <p className="text-sm leading-7 text-muted-foreground">
-                    {point}
-                  </p>
+                  <Image
+                    src="/images/dr-louis-anegekuh.png"
+                    alt="Dr. Louis Anegekuh, founder of MoneyFex"
+                    fill
+                    priority
+                    sizes="(max-width: 1024px) 100vw, 50vw"
+                    className="object-cover object-top"
+                  />
                 </div>
-              ))}
-            </div>
 
-            <div className="space-y-6 text-base leading-8 text-muted-foreground">
-              <p>
-                This inspired Dr Anegekuh to embark on a journey to develop a
-                smarter money transfer solution. The idea was to create a
-                virtual accounting wallet that would allow senders to register
-                digital wallets for beneficiaries abroad, credit them remotely,
-                and control how the funds were accessed and used.
-              </p>
-
-              <p>
-                With MoneyFex, senders can set spending limits, receive
-                transaction notifications, and schedule standing order payments
-                to ensure funds are available whenever beneficiaries need them.
-              </p>
-
-              <p>
-                What started as a solution to improve financial accountability
-                for organisations evolved into something bigger: a platform that
-                empowers individuals and organisations to manage international
-                money transfers with greater confidence.
-              </p>
-
-              <p>
-                Today, MoneyFex also provides traditional money transfer
-                services, including direct bank transfers, cash pickup, and
-                mobile money. Alongside these services, customers can pay
-                directly for essential expenses such as education, healthcare,
-                utilities, and accommodation in their home countries.
-              </p>
-            </div>
-
-            {/* Closing statement */}
-            <div className="mt-10 rounded-2xl bg-secondary/60 p-6 sm:p-8">
-              <div className="flex items-center gap-3">
-                <ShieldCheck className="size-6 text-primary" />
-                <h3 className="font-semibold text-foreground">
-                  More than just a money transfer
-                </h3>
+                {/* Image bottom overlay — inset matches image container */}
+                <div className="absolute inset-x-4 bottom-4 z-10 sm:inset-x-7 sm:bottom-7">
+                  <div className="rounded-2xl border border-white/20 bg-background/95 p-5 shadow-lg backdrop-blur-xl sm:p-6">
+                    <p className="text-xl font-semibold text-tertiary-foreground sm:text-2xl">
+                      Dr Louis Anegekuh
+                    </p>
+                    <p className="mt-1 text-sm font-medium text-primary">
+                      Founder of MoneyFex
+                    </p>
+                  </div>
+                </div>
               </div>
 
-              <p className="mt-4 text-sm leading-7 text-muted-foreground">
-                We are building a future where international money transfers
-                come with transparency, flexibility, and control, making it
-                easier for people to support the ones who matter wherever they
-                are.
-              </p>
+              {/* Founder Introduction */}
+
+              <div className="flex flex-col justify-center px-7 py-12 sm:px-12 lg:px-14 lg:py-20">
+                <p className={cn(EYEBROW, "text-primary")}>The Founder</p>
+
+                <h3 className="mt-2 text-2xl font-bold leading-tight tracking-tight text-tertiary-foreground sm:text-3xl lg:text-4xl">
+                  How it started
+                </h3>
+
+                <p className={cn(BODY, "mt-8 text-tertiary-foreground/85")}>
+                  Whilst studying in London, MoneyFex founder, Dr Louis Anegekuh
+                  saw an opportunity to innovate money transfer and
+                  international payment services. As the founder of a UK based
+                  charity organisation that was doing work in some African
+                  countries, the need to send money abroad became paramount.
+                  This would often require regular money transfers online or
+                  traveling to a money transfer agent who would charge an
+                  extortionate premium for small transactions.
+                </p>
+              </div>
             </div>
           </motion.div>
+
+          {/* =================================
+              FULL FOUNDER STORY
+          ================================== */}
+
+          <div className="mx-auto mt-14 max-w-5xl space-y-8">
+            {founderStory.map((paragraph, i) => (
+              <motion.p
+                key={i}
+                {...reveal}
+                className={cn(BODY_LEAD, "text-foreground/80")}
+              >
+                {paragraph}
+              </motion.p>
+            ))}
+          </div>
         </div>
 
-        {/* Bottom CTA */}
+        {/* =================================
+            CLOSING SECTION
+        ================================== */}
+
         <motion.div
-          {...fadeUp}
-          className="mt-20 flex flex-col items-start justify-between gap-6 border-t border-border pt-10 sm:flex-row sm:items-center lg:mt-28"
+          {...reveal}
+          className={cn(
+            "relative isolate overflow-hidden bg-secondary",
+            "px-7 py-12 sm:px-12 sm:py-16",
+            RADIUS.shell,
+          )}
         >
-          <div>
-            <h3 className="text-2xl font-semibold tracking-tight text-foreground">
-              Ready to experience a better way to send money?
-            </h3>
-            <p className="mt-2 text-sm text-muted-foreground">
-              Take control of your international money transfers with MoneyFex.
-            </p>
+          <div className="relative flex flex-col justify-between gap-8 md:flex-row md:items-center">
+            <div className="max-w-2xl">
+              <h3 className="text-2xl font-semibold tracking-tight text-secondary-foreground sm:text-3xl">
+                MoneyFex
+              </h3>
+
+              <p className={cn(BODY, "mt-4 text-secondary-foreground/70")}>
+                We want to make money transfer and international payment
+                services fast, easy and cheap.
+              </p>
+            </div>
+            <Button size="lg">Send Money Now</Button>
           </div>
-          <Button>Get Started</Button>
         </motion.div>
       </div>
     </section>

@@ -1,8 +1,13 @@
 "use client";
 
 import * as React from "react";
-import { motion, useReducedMotion } from "motion/react";
-import { ArrowLeft, ArrowRight, ShieldCheck } from "lucide-react";
+import {
+  motion,
+  useReducedMotion,
+  useScroll,
+  useTransform,
+} from "motion/react";
+import { ArrowLeft, ArrowRight, Quote, Star } from "lucide-react";
 import type { CarouselApi } from "@/components/ui/carousel";
 
 import { Button } from "@/components/ui/button";
@@ -11,7 +16,14 @@ import {
   CarouselContent,
   CarouselItem,
 } from "@/components/ui/carousel";
-import { Card, CardContent } from "@/components/ui/card";
+import { cn } from "@/lib/utils";
+import {
+  BODY_LEAD,
+  EYEBROW,
+  HEADING,
+  RADIUS,
+  SURFACE_ROTATION,
+} from "@/lib/design-tokens";
 
 const testimonials = [
   {
@@ -64,33 +76,30 @@ const testimonials = [
   },
 ];
 
-const cardColors = [
-  "bg-tertiary text-tertiary-foreground",
-  "bg-secondary text-secondary-foreground",
-  "bg-card text-card-foreground",
-  "bg-primary text-primary-foreground",
-];
-
 const fadeUp = {
-  hidden: { opacity: 0, y: 24 },
+  hidden: { opacity: 0, y: 28 },
   visible: {
     opacity: 1,
     y: 0,
-    transition: {
-      duration: 0.7,
-      ease: [0.22, 1, 0.36, 1] as const,
-    },
+    transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] as const },
   },
 };
 
 export default function Testimonials() {
   const [api, setApi] = React.useState<CarouselApi>();
   const shouldReduceMotion = useReducedMotion();
+  const sectionRef = React.useRef<HTMLElement>(null);
+
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start end", "end start"],
+  });
+  const quoteY = useTransform(scrollYProgress, [0, 1], [60, -60]);
+  const quoteRotate = useTransform(scrollYProgress, [0, 1], [-6, 6]);
 
   const scroll = React.useCallback(
     (direction: "prev" | "next") => {
       if (!api) return;
-
       if (direction === "next") {
         api.scrollNext();
       } else {
@@ -101,131 +110,181 @@ export default function Testimonials() {
   );
 
   return (
-    <section className="relative overflow-x-clip rounded-t-[50px] bg-linear-to-b from-accent to-bg-background section">
-      {/* Main Container */}
+    <section
+      ref={sectionRef}
+      aria-labelledby="testimonials-heading"
+      className="relative isolate overflow-x-clip rounded-t-[40px] bg-linear-to-b from-accent to-background section"
+    >
+      <motion.div
+        aria-hidden="true"
+        style={
+          shouldReduceMotion ? undefined : { y: quoteY, rotate: quoteRotate }
+        }
+        className="pointer-events-none absolute -top-8 left-1/2 -z-10 -translate-x-1/2 select-none text-[22rem] font-black leading-none text-foreground/[0.04] sm:text-[32rem] lg:left-[8%] lg:top-0 lg:translate-x-0 lg:text-[44rem]"
+      >
+        “
+      </motion.div>
+
       <div className="container">
-        <div className="grid items-center gap-10 lg:grid-cols-[0.55fr_1fr] lg:gap-10 xl:gap-12">
-          {/* Left Content */}
+        <div className="grid items-end gap-8 lg:grid-cols-[1fr_auto] lg:gap-16">
           <motion.div
             variants={{
               hidden: {},
-              visible: {
-                transition: { staggerChildren: 0.15 },
-              },
+              visible: { transition: { staggerChildren: 0.12 } },
             }}
             initial={shouldReduceMotion ? false : "hidden"}
             whileInView="visible"
-            viewport={{ once: true, amount: 0.2 }}
-            className="relative z-10 lg:max-w-xl"
+            viewport={{ once: true, amount: 0.3 }}
+            className="max-w-2xl"
           >
-            {/* Heading */}
-            <motion.h2
+            <motion.div
               variants={fadeUp}
-              className="text-4xl font-extrabold leading-[1.08] tracking-tight text-foreground sm:text-5xl lg:text-5xl"
+              className="mb-6 flex items-center gap-3"
+            >
+              <div className="flex items-center gap-0.5 text-primary">
+                {Array.from({ length: 5 }).map((_, i) => (
+                  <Star
+                    key={i}
+                    className="size-4 fill-current"
+                    aria-hidden="true"
+                  />
+                ))}
+              </div>
+              <span className={EYEBROW}>4.9 · 12,000+ reviews</span>
+            </motion.div>
+
+            <motion.h2
+              id="testimonials-heading"
+              variants={fadeUp}
+              className={HEADING}
             >
               From our Customers
             </motion.h2>
 
-            {/* Description */}
             <motion.p
               variants={fadeUp}
-              className="mt-7 max-w-xl text-base font-medium leading-8 text-muted-foreground sm:text-lg"
+              className={cn(BODY_LEAD, "mt-7 max-w-xl")}
             >
               Customers rely on MoneyFex to move money quickly, securely, and
               with confidence across borders. With convenient ways to send and
               receive, staying connected with the people who matter has never
               been easier.
             </motion.p>
-
-            {/* Navigation */}
-            <motion.div
-              variants={fadeUp}
-              className="mt-10 flex items-center gap-4"
-            >
-              <Button
-                type="button"
-                aria-label="Previous testimonial"
-                onClick={() => scroll("prev")}
-                className="size-16 rounded-full bg-primary text-primary-foreground shadow-none transition-all hover:bg-primary/90"
-              >
-                <ArrowLeft className="size-7" />
-              </Button>
-
-              <Button
-                type="button"
-                aria-label="Next testimonial"
-                onClick={() => scroll("next")}
-                className="size-16 rounded-full bg-primary text-primary-foreground shadow-none transition-all hover:bg-primary/90"
-              >
-                <ArrowRight className="size-7" />
-              </Button>
-            </motion.div>
           </motion.div>
 
-          {/* Right Full-Bleed Carousel */}
           <motion.div
-            initial={shouldReduceMotion ? false : { opacity: 0, x: 35 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, amount: 0.15 }}
-            transition={{
-              duration: 0.8,
-              ease: [0.22, 1, 0.36, 1],
-            }}
-            className="min-w-0 lg:-mr-[calc((100vw-100%)/2)]"
+            variants={fadeUp}
+            initial={shouldReduceMotion ? false : "hidden"}
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.3 }}
+            className="hidden items-center gap-3 lg:flex"
           >
-            <Carousel
-              setApi={setApi}
-              opts={{
-                align: "start",
-                loop: true,
-                skipSnaps: false,
-                slidesToScroll: 1,
-              }}
-              className="w-full"
+            <Button
+              type="button"
+              aria-label="Previous testimonial"
+              onClick={() => scroll("prev")}
+              variant="outline"
+              className="size-14 rounded-full border-foreground/15 bg-background/40 backdrop-blur transition-all hover:bg-background"
             >
-              <CarouselContent className="ml-0 sm:-ml-5">
-                {testimonials.map((testimonial, index) => (
-                  <CarouselItem
-                    key={testimonial.id}
-                    className="basis-full pl-0 sm:basis-xl sm:pl-5 lg:basis-lg"
-                  >
-                    <Card
-                      className={`flex h-full min-h-97.5 border-0 p-1 shadow-none sm:min-h-107.5 lg:min-h-115 ${
-                        cardColors[index % cardColors.length]
-                      }`}
-                    >
-                      <CardContent className="flex w-full flex-col p-6 sm:p-8 lg:p-9">
-                        {/* Country Flag */}
-                        <div className="relative mb-8 flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-full bg-background shadow-sm sm:mb-10 sm:size-12 lg:size-14">
-                          <span
-                            className={`fi fi-${testimonial.countryCode} absolute inset-0 block h-full! w-full! rounded-none bg-cover! bg-center`}
-                            aria-label={`${testimonial.country} flag`}
-                            role="img"
-                          />
-                        </div>
-
-                        {/* Quote */}
-                        <blockquote className="text-lg leading-[1.48] font-semibold tracking-tight sm:text-[19px]">
-                          “{testimonial.quote}”
-                        </blockquote>
-
-                        {/* Customer Details */}
-                        <div className="mt-auto pt-10 sm:pt-12">
-                          <h3 className="text-base font-bold sm:text-lg">
-                            {testimonial.name}
-                          </h3>
-
-                          <p className="mt-2 text-sm font-medium opacity-70 sm:text-base">
-                            {testimonial.country}
-                          </p>
-                        </div>
-                      </CardContent>
-                    </Card>
-                  </CarouselItem>
-                ))}
-              </CarouselContent>
-            </Carousel>
+              <ArrowLeft className="size-5" />
+            </Button>
+            <Button
+              type="button"
+              aria-label="Next testimonial"
+              onClick={() => scroll("next")}
+              className="size-14 rounded-full bg-primary text-primary-foreground transition-all hover:bg-primary/90"
+            >
+              <ArrowRight className="size-5" />
+            </Button>
           </motion.div>
+        </div>
+
+        <motion.div
+          initial={shouldReduceMotion ? false : { opacity: 0, y: 40 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.1 }}
+          transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1], delay: 0.15 }}
+          className="mt-14 lg:mt-20 lg:-mr-[calc((100vw-100%)/2)]"
+        >
+          <Carousel
+            setApi={setApi}
+            opts={{
+              align: "start",
+              loop: true,
+              skipSnaps: false,
+              slidesToScroll: 1,
+              containScroll: "trimSnaps",
+            }}
+            className="w-full"
+          >
+            <CarouselContent>
+              {testimonials.map((t, index) => (
+                <CarouselItem
+                  key={t.id}
+                  className="basis-[88%] pl-5 sm:basis-105 lg:basis-110"
+                >
+                  <article
+                    className={cn(
+                      "group relative flex h-full min-h-105 flex-col overflow-hidden p-8 transition-all duration-500 sm:min-h-[460px] sm:p-10",
+                      "hover:-translate-x-1 ",
+                      RADIUS.card,
+                      SURFACE_ROTATION[index % SURFACE_ROTATION.length],
+                    )}
+                  >
+                    <Quote
+                      aria-hidden="true"
+                      className="absolute right-6 top-6 size-16 rotate-180 opacity-[0.08] transition-opacity duration-500 group-hover:opacity-[0.15]"
+                    />
+
+                    <div className="relative mb-8 flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-full bg-background shadow-sm sm:mb-10">
+                      <span
+                        className={`fi fi-${t.countryCode} absolute inset-0 block h-full! w-full! rounded-none`}
+                        aria-label={`${t.country} flag`}
+                        role="img"
+                      />
+                    </div>
+
+                    <blockquote className="mt-8 text-lg font-semibold leading-normal tracking-tight sm:text-xl">
+                      {t.quote}
+                    </blockquote>
+
+                    <footer className="mt-auto flex items-center justify-between pt-10">
+                      <div>
+                        <p className="text-base font-bold sm:text-lg">
+                          {t.name}
+                        </p>
+                        <p className="mt-1 text-sm font-medium opacity-70">
+                          {t.country}
+                        </p>
+                      </div>
+                    </footer>
+                  </article>
+                </CarouselItem>
+              ))}
+            </CarouselContent>
+          </Carousel>
+        </motion.div>
+
+        <div className="mt-10 flex items-center justify-between gap-6">
+          <div className="flex items-center gap-3 lg:hidden">
+            <Button
+              type="button"
+              aria-label="Previous testimonial"
+              onClick={() => scroll("prev")}
+              variant="outline"
+              className="size-12 rounded-full border-foreground/15"
+            >
+              <ArrowLeft className="size-5" />
+            </Button>
+            <Button
+              type="button"
+              aria-label="Next testimonial"
+              onClick={() => scroll("next")}
+              className="size-12 rounded-full bg-primary text-primary-foreground"
+            >
+              <ArrowRight className="size-5" />
+            </Button>
+          </div>
         </div>
       </div>
     </section>

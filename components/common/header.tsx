@@ -18,7 +18,7 @@ import {
 const navigation = [
   { label: "Personal", href: "#personal" },
   { label: "Business", href: "#business" },
-  { label: "Help", href: "#help" },
+  { label: "Help", href: "/help" },
 ];
 
 export default function Header() {
@@ -28,7 +28,7 @@ export default function Header() {
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 500);
+      setIsScrolled(window.scrollY > 100);
     };
 
     handleScroll();
@@ -45,12 +45,14 @@ export default function Header() {
       className={`fixed inset-x-0 top-0 z-50 border-b transition-all duration-300 ${
         isScrolled
           ? "border-border bg-white/95 backdrop-blur-xl"
-          : "border-transparent   backdrop-blur-md"
+          : "border-transparent"
+
+        // : "border-transparent   backdrop-blur-md"
       }`}
     >
       <div
         className={`container  flex items-center justify-between transition-all duration-300 ${
-          isScrolled ? "h-18" : "h-22"
+          isScrolled ? "h-18" : "h-20"
         }`}
       >
         {/* Logo */}

@@ -1,16 +1,8 @@
 "use client";
 
-import { Card, CardContent } from "@/components/ui/card";
+import { Card } from "@/components/ui/card";
 import { motion, useReducedMotion } from "motion/react";
-import {
-  Building2,
-  Smartphone,
-  Banknote,
-  Wallet,
-  Headset,
-  UsersRound,
-  Star,
-} from "lucide-react";
+import { Building2, Smartphone, Banknote, Wallet } from "lucide-react";
 
 const services = [
   {
@@ -79,18 +71,6 @@ const cardVariants = {
   },
 };
 
-function TrustIcon({ icon }: { icon: string }) {
-  if (icon === "trustpilot") {
-    return <Star size={40} strokeWidth={2} />;
-  }
-
-  if (icon === "support") {
-    return <Headset size={40} strokeWidth={2} />;
-  }
-
-  return <UsersRound size={40} strokeWidth={2} />;
-}
-
 export default function Services() {
   const shouldReduceMotion = useReducedMotion();
 
@@ -134,50 +114,6 @@ export default function Services() {
               </motion.div>
             );
           })}
-        </motion.div>
-
-        {/* Trusted Highlights */}
-        <motion.div
-          initial={shouldReduceMotion ? false : { opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-          className="mt-12 pt-12"
-        >
-          {/* Heading */}
-          <div className="mx-auto mb-12 max-w-4xl text-center sm:mb-16">
-            <h2 className="text-2xl font-bold leading-tight tracking-tight text-foreground sm:text-3xl lg:text-4xl">
-              We move billions for millions worldwide,
-              <span className="text-primary"> every year.</span>
-            </h2>
-          </div>
-
-          {/* Highlights */}
-          <div className="grid grid-cols-1 justify-items-center gap-10 sm:grid-cols-2 sm:gap-8 lg:grid-cols-3 lg:gap-8">
-            {trustHighlights.map((item, index) => (
-              <motion.div
-                key={index}
-                initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.3 }}
-                transition={{
-                  duration: 0.6,
-                  delay: shouldReduceMotion ? 0 : index * 0.12,
-                }}
-                className="group flex w-full max-w-sm flex-col items-center gap-4 text-center sm:flex-row sm:items-center sm:justify-center sm:gap-5 sm:text-left lg:gap-6"
-              >
-                {/* Icon */}
-                <div className="flex size-19 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary transition-all duration-300 sm:size-22 lg:size-25">
-                  <TrustIcon icon={item.icon} />
-                </div>
-
-                {/* Text */}
-                <h3 className="max-w-57.5 text-lg font-semibold leading-snug tracking-tight text-foreground sm:text-xl  ">
-                  {item.title}
-                </h3>
-              </motion.div>
-            ))}
-          </div>
         </motion.div>
       </div>
     </section>

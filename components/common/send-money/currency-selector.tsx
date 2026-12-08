@@ -1,17 +1,14 @@
 "use client";
 
 import * as React from "react";
-
 import { Check, ChevronDown } from "lucide-react";
 
 import { cn } from "@/lib/utils";
-
 import {
   Popover,
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
-
 import {
   Command,
   CommandEmpty,
@@ -33,6 +30,22 @@ interface CurrencySelectorProps {
   disabled?: boolean;
 }
 
+/* Shared sticky-heading override for both CommandGroups. */
+const STICKY_GROUP_HEADING = cn(
+  "overflow-visible",
+  "**:[[cmdk-group-heading]]:sticky",
+  "**:[[cmdk-group-heading]]:top-0",
+  "**:[[cmdk-group-heading]]:z-10",
+  "**:[[cmdk-group-heading]]:bg-popover",
+  "**:[[cmdk-group-heading]]:px-3",
+  "**:[[cmdk-group-heading]]:py-2",
+  "**:[[cmdk-group-heading]]:text-xs",
+  "**:[[cmdk-group-heading]]:font-semibold",
+  "**:[[cmdk-group-heading]]:uppercase",
+  "**:[[cmdk-group-heading]]:tracking-[0.18em]",
+  "**:[[cmdk-group-heading]]:text-muted-foreground",
+);
+
 export function CurrencySelector({
   value,
   onChange,
@@ -47,7 +60,6 @@ export function CurrencySelector({
 
   const filtered = currencies.filter((currency) => {
     const query = search.toLowerCase();
-
     return (
       currency.code.toLowerCase().includes(query) ||
       currency.name.toLowerCase().includes(query)
@@ -57,7 +69,6 @@ export function CurrencySelector({
   const popular = filtered.filter((currency) =>
     POPULAR_CURRENCIES.includes(currency.code),
   );
-
   const others = filtered.filter(
     (currency) => !POPULAR_CURRENCIES.includes(currency.code),
   );
@@ -74,50 +85,53 @@ export function CurrencySelector({
         <button
           type="button"
           disabled={disabled}
-          aria-label={`Select currency, currently ${selectedCurrency.code}`}
+          aria-haspopup="listbox"
+          aria-expanded={open}
+          aria-label={`Select currency, currently ${selectedCurrency.name} (${selectedCurrency.code})`}
           className={cn(
-            "inline-flex max-h-10 shrink-0 items-center gap-2",
-            "rounded-full bg-accent",
-            "font-semibold text-accent-foreground",
-            "transition-colors hover:bg-accent/80",
-            "focus-visible:outline-none focus-visible:ring-2",
-            "focus-visible:ring-primary disabled:opacity-50",
-            "p-2",
+            "inline-flex h-10 shrink-0 items-center gap-2",
+            "rounded-full bg-accent px-3",
+            "text-base font-semibold text-accent-foreground",
+            "transition-colors hover:bg-secondary",
+            "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary",
+            "disabled:cursor-not-allowed disabled:opacity-50",
           )}
         >
-          <CountryFlag countryCode={selectedCurrency.flagCode} />
-
-          <span className="text-base sm:text-base">
-            {selectedCurrency.code}
-          </span>
-
-          <ChevronDown className="size-4 text-accent-foreground " />
+          <CountryFlag
+            countryCode={selectedCurrency.flagCode}
+            aria-hidden="true"
+          />
+          <span>{selectedCurrency.code}</span>
+          <ChevronDown
+            className="size-4 text-accent-foreground"
+            aria-hidden="true"
+          />
         </button>
       </PopoverTrigger>
 
       <PopoverContent
         align="start"
         sideOffset={10}
-        className="z-50 w-[min(90vw,440px)] p-0 "
+        className="z-50 w-[min(90vw,440px)] overflow-hidden p-0"
       >
         <Command shouldFilter={false}>
-          <div className="p-3">
+          <div className="border-b border-border/60 p-3">
             <CommandInput
-              placeholder="Type a currency / country"
+              placeholder="Type a currency or country"
               value={search}
               onValueChange={setSearch}
-              className="h-full text-base  "
+              className="h-9 text-base"
             />
           </div>
 
-          <ScrollArea className="h-95">
-            <CommandList className="max-h-none overflow-visible px-2 pb-2">
+          <ScrollArea className="h-96">
+            <CommandList className="max-h-none overflow-visible p-2">
               <CommandEmpty>No currency found.</CommandEmpty>
 
               {popular.length > 0 && (
                 <CommandGroup
                   heading="Popular currencies"
-                  className="overflow-visible **:[[cmdk-group-heading]]:sticky **:[[cmdk-group-heading]]:top-0 **:[[cmdk-group-heading]]:z-10 **:[[cmdk-group-heading]]:bg-popover"
+                  className={STICKY_GROUP_HEADING}
                 >
                   {popular.map((currency) => (
                     <CurrencyItem
@@ -131,13 +145,13 @@ export function CurrencySelector({
               )}
 
               {popular.length > 0 && others.length > 0 && (
-                <CommandSeparator className="my-2" />
+                <CommandSeparator className="my-1" />
               )}
 
               {others.length > 0 && (
                 <CommandGroup
                   heading="All currencies"
-                  className="overflow-visible **:[[cmdk-group-heading]]:sticky **:[[cmdk-group-heading]]:top-0 **:[[cmdk-group-heading]]:z-10 **:[[cmdk-group-heading]]:bg-popover"
+                  className={STICKY_GROUP_HEADING}
                 >
                   {others.map((currency) => (
                     <CurrencyItem
@@ -168,23 +182,27 @@ function CurrencyItem({
 }) {
   return (
     <CommandItem
+      /* shouldFilter={false} — `value` only tracks cmdk selection state */
       value={currency.code}
       onSelect={onSelect}
+      aria-selected={selected}
       className={cn(
-        "my-1.5 flex h-12 cursor-pointer items-center gap-3",
+        "my-0.5 flex h-12 cursor-pointer items-center gap-3 rounded-lg",
         "border border-transparent px-3",
-        selected && "border-muted bg-muted",
+        "aria-selected:border-primary/30 aria-selected:bg-secondary",
       )}
     >
-      <CountryFlag countryCode={currency.flagCode} />
+      <CountryFlag countryCode={currency.flagCode} aria-hidden="true" />
 
-      <span className="font-medium text-foreground">{currency.code}</span>
+      <span className="font-semibold text-foreground">{currency.code}</span>
 
-      <span className="min-w-0 flex-1 truncate text-muted-foreground">
+      <span className="min-w-0 flex-1 truncate text-sm text-muted-foreground">
         {currency.name}
       </span>
 
-      {selected && <Check className="size-6 shrink-0 text-primary" />}
+      {selected && (
+        <Check className="size-5 shrink-0 text-primary" aria-hidden="true" />
+      )}
     </CommandItem>
   );
 }

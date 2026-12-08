@@ -124,6 +124,14 @@
   --success-foreground: oklch(94.989% 0.07128 145.664);
   --caution: oklch(75.058% 0.1535 81.145);
   --caution-foreground: oklch(91.857% 0.03895 68.504);
+
+  --hero-lime: #9be96c;
+  --hero-ink: #102b00;
+  --hero-dark-green: #102d00;
+  --hero-charcoal: #20231f;
+  --hero-purple: #2b0a30;
+  --hero-cyan: #a1e5e8;
+  --hero-peach: #ffb77d;
 }
 
 .dark {
@@ -193,6 +201,17 @@
     @apply font-heading;
   }
 }
+/* Small Container */
+.container-sm {
+  @apply mx-auto w-full px-6 lg:px-8;
+  max-width: 1120px;
+
+  @media (min-width: 1440px) {
+    max-width: 1280px;
+  }
+}
+
+/* Default Container */
 .container {
   @apply mx-auto w-full px-6 lg:px-8;
   max-width: 1280px;
@@ -202,15 +221,17 @@
   }
 }
 
-.container-sm {
-  @apply mx-auto w-full max-w-[1120px] px-6 lg:px-8;
-}
+/* Large Container */
+.container-lg {
+  @apply mx-auto w-full px-6 lg:px-8;
+  max-width: 1440px;
 
-@media (min-width: 1440px) {
-  .container-sm {
-    max-width: 1280px;
+  @media (min-width: 1440px) {
+    max-width: 1600px;
   }
 }
-.section {
-  @apply py-12 md:py-16;
+@layer components {
+  .section {
+    @apply py-20 lg:py-28;
+  }
 }

@@ -2,59 +2,20 @@
 
 import * as React from "react";
 
-import {
-  ArrowUpDown,
-  Clock3,
-  Landmark,
-  Wallet,
-  Building2,
-  Info,
-  ArrowLeftRight,
-} from "lucide-react";
+import { ArrowUpDown, Info, ArrowLeftRight } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
-
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
 
 import { CurrencyAmountInput } from "@/components/common/send-money/currency-amount-input";
 import { type Currency } from "@/components/common/send-money/currency-data";
+import {
+  ReceiveMethodSelect,
+  type ReceiveMethod,
+} from "@/components/common/send-money/receive-method-select";
 
 const EXCHANGE_RATE = 189.08;
 const TRANSFER_FEE = 2.35;
-
-const RECEIVE_METHODS = [
-  {
-    value: "bank",
-    label: "Bank Account",
-    description: "Receive directly into a bank account",
-    icon: Landmark,
-    transferTime: "1–2 business days",
-  },
-  {
-    value: "wallet",
-    label: "Mobile Wallet",
-    description: "Receive through a mobile wallet",
-    icon: Wallet,
-    transferTime: "Within minutes",
-  },
-  {
-    value: "kiibank",
-    label: "KiiBank",
-    description: "Receive instantly into KiiBank",
-    icon: Building2,
-    transferTime: "Instant",
-  },
-] as const;
-
-type ReceiveMethod = (typeof RECEIVE_METHODS)[number]["value"];
 
 interface CurrencyTransferCardProps {
   onContinue?: (details: {
@@ -88,10 +49,6 @@ export default function MoneyTransferCard({
 
   const [receiveMethod, setReceiveMethod] =
     React.useState<ReceiveMethod>("bank");
-
-  const selectedMethod = RECEIVE_METHODS.find(
-    (method) => method.value === receiveMethod,
-  )!;
 
   const receiveAmount = (Number(sendAmount || 0) * EXCHANGE_RATE).toFixed(2);
 
@@ -128,7 +85,7 @@ export default function MoneyTransferCard({
   };
 
   return (
-    <div className="w-full md:max-w-2xl lg:max-w-full mx-auto overflow-visible bg-background rounded-2xl shadow-card-lg p-4 md:p-8">
+    <div className="mx-auto w-full overflow-visible rounded-4xl bg-background p-4 shadow-card-lg md:max-w-2xl md:p-8 lg:max-w-full">
       <div className="space-y-5">
         {/* Sender Amount */}
         <CurrencyAmountInput
@@ -163,72 +120,10 @@ export default function MoneyTransferCard({
         />
 
         {/* Receive Method */}
-        <div className="space-y-3">
-          <div className="space-y-1 text-left">
-            <h3 className="text-base font-bold tracking-tight text-foreground">
-              Receive method
-            </h3>
-          </div>
-
-          <Select
-            value={receiveMethod}
-            onValueChange={(value) => setReceiveMethod(value as ReceiveMethod)}
-          >
-            <SelectTrigger className="min-h-16 w-full rounded-xl border-border bg-background px-3 text-left shadow-xs transition-all hover:border-primary/50 hover:bg-accent focus:ring-ring/20">
-              <SelectValue placeholder="Select receive method" />
-            </SelectTrigger>
-
-            <SelectContent className="rounded-xl p-1">
-              {RECEIVE_METHODS.map((method) => {
-                const Icon = method.icon;
-                const isSelected = receiveMethod === method.value;
-
-                return (
-                  <SelectItem
-                    key={method.value}
-                    value={method.value}
-                    className="
-                      cursor-pointer rounded-lg py-3 pl-3 pr-8
-                      text-foreground
-                      focus:bg-accent focus:text-foreground!
-                      data-highlighted:text-foreground!
-                      data-[state=checked]:bg-accent
-                      data-[state=checked]:text-foreground!
-                      mb-1.5
-                    "
-                  >
-                    <div className="flex items-center gap-3">
-                      <div
-                        className={`flex size-10 shrink-0 items-center justify-center rounded-xl ${
-                          isSelected
-                            ? "bg-primary text-primary-foreground"
-                            : "bg-secondary text-secondary-foreground"
-                        }`}
-                      >
-                        <Icon className="size-5" />
-                      </div>
-
-                      <div className="flex min-w-0 flex-col gap-1">
-                        <span className="text-sm font-semibold text-foreground!">
-                          {method.label}
-                        </span>
-
-                        {/* <span className="text-xs text-muted-foreground!">
-                          {method.description}
-                        </span> */}
-
-                        <span className="flex items-center gap-1 text-xs font-medium text-success!">
-                          <Clock3 className="size-4 text-success!" />
-                          {method.transferTime}
-                        </span>
-                      </div>
-                    </div>
-                  </SelectItem>
-                );
-              })}
-            </SelectContent>
-          </Select>
-        </div>
+        <ReceiveMethodSelect
+          value={receiveMethod}
+          onValueChange={setReceiveMethod}
+        />
 
         {/* Payment Summary */}
         <div className="animate-in fade-in slide-in-from-top-2 duration-300">
@@ -261,7 +156,7 @@ export default function MoneyTransferCard({
             <Separator className="my-4" />
 
             {/* Total Payable */}
-            <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-1">
+            <div className="flex flex-col items-center justify-between gap-3 pt-1 sm:flex-row">
               <div className="min-w-0 shrink-0">
                 <p className="text-base font-bold text-foreground">
                   Total to pay
@@ -272,7 +167,7 @@ export default function MoneyTransferCard({
                 </p>
               </div>
 
-              <div className="min-w-0 flex-1 text-right flex justify-end items-baseline gap-2">
+              <div className="flex min-w-0 flex-1 items-baseline justify-end gap-2 text-right">
                 <p
                   className={`font-extrabold leading-tight tracking-tight text-primary transition-all duration-200 ${getAmountFontSize(
                     formattedTotal,
@@ -291,7 +186,7 @@ export default function MoneyTransferCard({
 
         {/* Continue Button */}
         <Button
-          size={"lg"}
+          size="lg"
           className="w-full"
           disabled={
             !sendAmount ||
