@@ -141,7 +141,7 @@ export default function Testimonials() {
               variants={fadeUp}
               className="mb-6 flex items-center gap-3"
             >
-              <div className="flex items-center gap-0.5 text-primary">
+              <div className="flex items-center gap-0.5 text-yellow-500">
                 {Array.from({ length: 5 }).map((_, i) => (
                   <Star
                     key={i}
