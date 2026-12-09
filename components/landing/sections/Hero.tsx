@@ -9,7 +9,7 @@ import {
   useScroll,
   AnimatePresence,
 } from "motion/react";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react";
 import Image from "next/image";
 
 import MoneyTransferCard from "@/components/common/send-money/money-transfer-card";
@@ -214,7 +214,17 @@ export default function Hero() {
     [isDesktop, shouldReduceMotion],
   );
 
+  const goToPrevious = React.useCallback(() => {
+    goToIndex(Math.max(0, activeIndex - 1));
+  }, [activeIndex, goToIndex]);
+
+  const goToNext = React.useCallback(() => {
+    goToIndex(Math.min(services.length - 1, activeIndex + 1));
+  }, [activeIndex, goToIndex]);
+
   const activeService = services[activeIndex];
+  const isFirst = activeIndex === 0;
+  const isLast = activeIndex === services.length - 1;
 
   return (
     <>
@@ -300,12 +310,52 @@ export default function Hero() {
                 <div className="mt-10 hidden max-w-lg md:block">
                   <div className="flex items-center justify-between">
                     <span className={EYEBROW}>Services</span>
-                    <span className="font-mono text-xs tabular-nums text-muted-foreground">
-                      <span className="text-primary">
-                        {activeService.number}
-                      </span>
-                      <span className="mx-1.5 text-border">/</span>04
-                    </span>
+
+                    <div className="flex items-center gap-3">
+                      
+
+                      {/* <span className="font-mono text-xs tabular-nums text-muted-foreground">
+                        <span className="text-primary">
+                          {activeService.number}
+                        </span>
+                        <span className="mx-1.5 text-border">/</span>04
+                      </span> */}
+                      {/* Prev / Next controls */}
+                      <div className="flex items-center gap-1">
+                        <button
+                          type="button"
+                          onClick={goToPrevious}
+                          disabled={isFirst}
+                          aria-label="Previous service"
+                          className={cn(
+                            "inline-flex size-7 items-center justify-center rounded-full",
+                            "bg-primary text-primary-foreground",
+                            "transition-all duration-200",
+                            "hover:bg-primary/90",
+                            "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2",
+                            "disabled:pointer-events-none disabled:opacity-40",
+                          )}
+                        >
+                          <ChevronLeft className="size-4" />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={goToNext}
+                          disabled={isLast}
+                          aria-label="Next service"
+                          className={cn(
+                            "inline-flex size-7 items-center justify-center rounded-full",
+                            "bg-primary text-primary-foreground",
+                            "transition-all duration-200",
+                            "hover:bg-primary/90",
+                            "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2",
+                            "disabled:pointer-events-none disabled:opacity-40",
+                          )}
+                        >
+                          <ChevronRight className="size-4" />
+                        </button>
+                      </div>
+                    </div>
                   </div>
 
                   <div
@@ -383,14 +433,6 @@ export default function Hero() {
         aria-label="MoneyFex services list"
       >
         <div className="container">
-          {/* <div className="flex items-center justify-between ">
-            <span className={EYEBROW}>Services</span> 
-          </div>
-
-          <h2 className="mt-3 text-2xl font-bold tracking-tight text-foreground text-balance">
-            Ways to send money
-          </h2> */}
-
           <ul className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 md:hidden">
             {services.map((service, index) => (
               <motion.li
