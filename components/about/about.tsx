@@ -12,8 +12,7 @@ import {
   BODY_LEAD,
   EYEBROW,
   HEADING,
-  HEADING_GAP,
-  RADIUS,
+   RADIUS,
 } from "@/lib/design-tokens";
 
 const solutions = [
@@ -61,7 +60,7 @@ export function AboutUsSection() {
   };
 
   return (
-    <section id="about" className="overflow-x-clip bg-background section">
+    <section id="about" className="overflow-x-clip bg-background section py-[81px]">
       <motion.div
         {...reveal}
         className={cn(
@@ -207,9 +206,9 @@ export function AboutUsSection() {
                   />
                 </div>
 
-                <div className="absolute inset-x-4 bottom-4 z-10 sm:inset-x-7 sm:bottom-7">
+                <div className="absolute inset-x-4 bottom-4 m-5 z-10 sm:inset-x-7 sm:bottom-7">
                   <div className="rounded-2xl border border-white/20 bg-background/95 p-5 shadow-lg backdrop-blur-xl sm:p-6">
-                    <p className="text-xl font-semibold text-tertiary-foreground sm:text-2xl">
+                    <p className="text-xl font-semibold text-foreground sm:text-2xl">
                       Dr Louis Anegekuh
                     </p>
                     <p className="mt-1 text-sm font-medium text-primary">
