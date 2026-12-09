@@ -131,9 +131,6 @@ export default function ContactUsPage() {
                     </div>
                   ))}
                 </dl>
-                {/* <p className="mt-5 text-xs leading-5 text-muted-foreground">
-                  All times are in UK local time.
-                </p> */}
               </CardContent>
             </Card>
           </div>

@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import { motion, useReducedMotion } from "motion/react";
-
 import { Wallet, CreditCard, Target, ReceiptText } from "lucide-react";
 
 import { Card, CardContent } from "@/components/ui/card";
@@ -16,10 +15,6 @@ import {
   HEADING_GAP,
   RADIUS,
 } from "@/lib/design-tokens";
-
-/* --------------------------------
-   Solutions
---------------------------------- */
 
 const solutions = [
   {
@@ -42,10 +37,6 @@ const solutions = [
   },
 ];
 
-/* --------------------------------
-   Founder story (deduplicated)
---------------------------------- */
-
 const founderStory = [
   "Although, Dr Anegekuh regularly transferred money abroad for projects, his absence from the continent to manage or control how the money transferred was spent by project managers, resulted in overspending and a lack of proper accountability.",
   "He therefore embarked on a journey to try to create an improved money transfer service.",
@@ -55,10 +46,6 @@ const founderStory = [
   "Apart from this new service that we are bringing to market, we are also active in traditional money transfer services such as direct bank transfers, cash pickup and mobile money transfer. Our aim is to be the cheapest provider of these traditional services.",
   "Although Dr Anegekuh's initial journey was to develop a money transfer accounting solutions for organisations such as his, he also saw the need to include an international payment service that allows money senders to directly pay for services such as hospital and utility bills, school fees and accommodation in their home country while abroad.",
 ];
-
-/* --------------------------------
-   Main Component
---------------------------------- */
 
 export function AboutUsSection() {
   const shouldReduceMotion = useReducedMotion();
@@ -75,10 +62,6 @@ export function AboutUsSection() {
 
   return (
     <section id="about" className="overflow-x-clip bg-background section">
-      {/* =================================
-            ABOUT INTRODUCTION
-        ================================== */}
-
       <motion.div
         {...reveal}
         className={cn(
@@ -128,10 +111,6 @@ export function AboutUsSection() {
       </motion.div>
 
       <div className="container space-y-20">
-        {/* =================================
-            SERVICES
-        ================================== */}
-
         <div className="grid gap-5 md:grid-cols-3">
           {solutions.map((item, index) => {
             const Icon = item.icon;
@@ -173,10 +152,6 @@ export function AboutUsSection() {
           })}
         </div>
 
-        {/* =================================
-            VISION AND MISSION
-        ================================== */}
-
         <motion.div
           {...reveal}
           className={cn(
@@ -206,13 +181,7 @@ export function AboutUsSection() {
           </div>
         </motion.div>
 
-        {/* =================================
-            HOW IT STARTED
-        ================================== */}
-
         <div>
-          {/* Founder Profile */}
-
           <motion.div
             {...reveal}
             className={cn(
@@ -221,8 +190,6 @@ export function AboutUsSection() {
             )}
           >
             <div className="relative grid lg:grid-cols-2">
-              {/* Founder Image */}
-
               <div className="relative min-h-115 overflow-hidden sm:min-h-145 lg:min-h-170">
                 <div
                   className={cn(
@@ -240,7 +207,6 @@ export function AboutUsSection() {
                   />
                 </div>
 
-                {/* Image bottom overlay — inset matches image container */}
                 <div className="absolute inset-x-4 bottom-4 z-10 sm:inset-x-7 sm:bottom-7">
                   <div className="rounded-2xl border border-white/20 bg-background/95 p-5 shadow-lg backdrop-blur-xl sm:p-6">
                     <p className="text-xl font-semibold text-tertiary-foreground sm:text-2xl">
@@ -252,8 +218,6 @@ export function AboutUsSection() {
                   </div>
                 </div>
               </div>
-
-              {/* Founder Introduction */}
 
               <div className="flex flex-col justify-center px-7 py-12 sm:px-12 lg:px-14 lg:py-20">
                 <p className={cn(EYEBROW, "text-primary")}>The Founder</p>
@@ -276,10 +240,6 @@ export function AboutUsSection() {
             </div>
           </motion.div>
 
-          {/* =================================
-              FULL FOUNDER STORY
-          ================================== */}
-
           <div className="mx-auto mt-14 max-w-5xl space-y-8">
             {founderStory.map((paragraph, i) => (
               <motion.p
@@ -292,10 +252,6 @@ export function AboutUsSection() {
             ))}
           </div>
         </div>
-
-        {/* =================================
-            CLOSING SECTION
-        ================================== */}
 
         <motion.div
           {...reveal}

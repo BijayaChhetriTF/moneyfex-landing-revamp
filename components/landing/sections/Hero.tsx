@@ -312,8 +312,6 @@ export default function Hero() {
                     <span className={EYEBROW}>Services</span>
 
                     <div className="flex items-center gap-3">
-                      
-
                       {/* <span className="font-mono text-xs tabular-nums text-muted-foreground">
                         <span className="text-primary">
                           {activeService.number}

@@ -51,16 +51,16 @@ const footerGroups = [
       { label: "Contact Us", href: "/contact-us" },
       { label: "Help", href: "/help" },
       { label: "Login as an Agent", href: "/agent/login" },
-      { label: "Report a Fraud", href: "/report-fraud" },
+      // { label: "Report a Fraud", href: "/report-fraud" },
     ],
   },
   {
     title: "Tools",
     links: [
       { label: "Find Locations", href: "/find-locations" },
-      { label: "Track a Transfer", href: "/track-transfer" },
-      { label: "How To Send Money", href: "/how-to-send-money" },
-      { label: "Managing Your Account", href: "/managing-your-account" },
+      { label: "Track a Transfer", href: "/track" },
+      // { label: "How To Send Money", href: "/how-to-send-money" },
+      // { label: "Managing Your Account", href: "/managing-your-account" },
       { label: "Daily Rates", href: "/daily-rates" },
       { label: "MoneyFex App", href: "/moneyfex-app" },
     ],
@@ -68,10 +68,10 @@ const footerGroups = [
   {
     title: "Legal",
     links: [
-      { label: "Site Terms of Use", href: "/legal/site-terms-of-use" },
+      { label: "Site Terms of Use", href: "/legal/site-terms" },
       { label: "Privacy Policy", href: "/legal/privacy-policy" },
       { label: "Terms and Conditions", href: "/legal/terms-and-conditions" },
-      { label: "AML Policy", href: "/legal/aml-policy" },
+      { label: "AML Policy", href: "/legal/aml" },
       { label: "Cookie Policy", href: "/legal/cookie-policy" },
     ],
   },

@@ -4,6 +4,7 @@ import {
   CreditCard,
   LockKeyhole,
   Send,
+  UserCog,
   UserRoundPlus,
   Wallet,
   type LucideIcon,
@@ -11,6 +12,7 @@ import {
 
 import faqData from "@/components/faq/faq-data.json";
 import FAQAnswer from "@/components/faq/faq-answer";
+import ScrollToActiveTopic from "@/components/faq/scroll-to-active-topic";
 import {
   Accordion,
   AccordionContent,
@@ -29,6 +31,7 @@ export const metadata: Metadata = {
 const categoryIcons: Record<string, LucideIcon> = {
   General: CircleHelp,
   "My Account": UserRoundPlus,
+  "Managing Your Account": UserCog,
   "Sending Money Online": Send,
   "Cancellations and Refunds": CircleHelp,
   "Receiving money": Wallet,
@@ -56,15 +59,6 @@ const faqGroups = faqData.groups.map((group) => {
   };
 });
 
-// Derive the :has() active-topic selectors from the data, so adding a
-// category needs no extra CSS.
-const activeTopicStyles = faqGroups
-  .flatMap((group) => [
-    `[&:has(#${group.id}:target)_aside_nav_a[href='#${group.id}']]:bg-secondary`,
-    `[&:has(#${group.id}:target)_aside_nav_a[href='#${group.id}']]:text-tertiary`,
-  ])
-  .join(" ");
-
 export default function FAQPage() {
   return (
     <section
@@ -73,12 +67,11 @@ export default function FAQPage() {
         "pb-20 pt-32 md:pb-28 md:pt-40",
       )}
     >
+      <ScrollToActiveTopic />
+
       <div className="container">
         <div className="mx-auto mb-12 max-w-3xl text-center md:mb-16">
-          <p className={cn(EYEBROW, "mb-5")}>MoneyFex help centre</p>
-
           <h1 className={HEADING}>Help</h1>
-
           <p className={cn(BODY_LEAD, "mx-auto mt-5 max-w-2xl")}>
             Find answers to common questions about MoneyFex.
           </p>
@@ -86,9 +79,8 @@ export default function FAQPage() {
 
         <div
           className={cn(
-            "mx-auto grid max-w-6xl items-start gap-8",
+            "mx-auto grid items-start gap-8",
             "lg:grid-cols-[260px_minmax(0,1fr)] lg:gap-10",
-            activeTopicStyles,
           )}
         >
           <aside className="lg:sticky lg:top-24">
@@ -107,6 +99,7 @@ export default function FAQPage() {
                         "flex min-h-11 items-center gap-3 rounded-xl px-3 py-2",
                         "text-sm font-semibold text-muted-foreground",
                         "transition-colors hover:bg-secondary/70 hover:text-tertiary",
+                        "target:bg-secondary target:text-tertiary",
                         "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary",
                       )}
                     >
@@ -130,40 +123,61 @@ export default function FAQPage() {
                 aria-labelledby={`${group.id}-title`}
                 className="scroll-mt-24"
               >
-                <Card
-                  className={cn("border-border/70 shadow-none", RADIUS.control)}
+                <div
+                  className={cn(
+                    "relative overflow-hidden",
+                    "bg-linear-to-b from-accent via-accent/40 to-background",
+                    "px-5 py-8 sm:px-8 sm:py-10",
+                    RADIUS.shell,
+                  )}
                 >
-                  <CardContent className="p-5 sm:p-7">
-                    <div className="mb-4 flex items-center gap-3">
-                      <span className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-secondary text-tertiary">
-                        <group.icon className="size-5" aria-hidden="true" />
-                      </span>
-                      <h2
-                        id={`${group.id}-title`}
-                        className="text-xl font-bold text-tertiary sm:text-2xl"
-                      >
-                        {group.title}
-                      </h2>
-                    </div>
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-border to-transparent"
+                  />
 
-                    <Accordion type="single" collapsible className="w-full">
-                      {group.questions.map((faq, index) => (
-                        <AccordionItem
-                          key={faq.question}
-                          value={`${group.id}-${index}`}
-                          className="px-1"
-                        >
-                          <AccordionTrigger className="py-5 text-left text-base">
-                            {faq.question}
-                          </AccordionTrigger>
-                          <AccordionContent>
-                            <FAQAnswer answer={faq.answer} />
-                          </AccordionContent>
-                        </AccordionItem>
-                      ))}
-                    </Accordion>
-                  </CardContent>
-                </Card>
+                  <div className="mb-6 flex items-center gap-3">
+                    <span className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-secondary text-tertiary">
+                      <group.icon className="size-5" aria-hidden="true" />
+                    </span>
+                    <h2
+                      id={`${group.id}-title`}
+                      className="text-xl font-bold text-tertiary sm:text-2xl"
+                    >
+                      {group.title}
+                    </h2>
+                  </div>
+
+                  <Accordion
+                    type="single"
+                    collapsible
+                    className={cn(
+                      "w-full overflow-hidden border border-border bg-card",
+                      RADIUS.control,
+                    )}
+                  >
+                    {group.questions.map((faq, index) => (
+                      <AccordionItem
+                        key={faq.question}
+                        value={`${group.id}-${index}`}
+                        className="px-5 transition-colors sm:px-8"
+                      >
+                        <AccordionTrigger>
+                          <span className="flex items-start gap-4">
+                            <span className="mt-0.5 text-xs font-semibold tabular-nums text-muted-foreground/60 sm:text-sm">
+                              {String(index + 1).padStart(2, "0")}
+                            </span>
+                            <span>{faq.question}</span>
+                          </span>
+                        </AccordionTrigger>
+
+                        <AccordionContent className="pb-5 pl-8">
+                          <FAQAnswer answer={faq.answer} />
+                        </AccordionContent>
+                      </AccordionItem>
+                    ))}
+                  </Accordion>
+                </div>
               </section>
             ))}
           </div>

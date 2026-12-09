@@ -8,67 +8,44 @@ import {
 } from "@/components/ui/accordion";
 import { motion, useReducedMotion } from "framer-motion";
 
+import faqData from "@/components/faq/faq-data.json";
 import { cn } from "@/lib/utils";
-import {
-  BODY_LEAD,
-  EYEBROW,
-  HEADING,
-  HEADING_GAP,
-  RADIUS,
-} from "@/lib/design-tokens";
+import { BODY_LEAD, HEADING, HEADING_GAP, RADIUS } from "@/lib/design-tokens";
 
-const faqs = [
-  {
-    question: "How do I send money with MoneyFex?",
-    answer:
-      "Create an account, choose your recipient's country, enter the amount you want to send, and select your preferred delivery method. Follow the instructions to complete your transfer.",
-  },
-  {
-    question: "Which countries can I send money to?",
-    answer:
-      "MoneyFex supports international transfers to multiple destinations. Available countries and currencies depend on your sending location and the services currently offered.",
-  },
-  {
-    question: "What payment methods can I use?",
-    answer:
-      "Available payment methods depend on your country and account. You can view the supported options during the transfer process before confirming your payment.",
-  },
-  {
-    question: "How can the recipient receive the money?",
-    answer:
-      "Depending on the destination, you may be able to send money directly to a bank account, mobile wallet, or through other available payout services.",
-  },
-  {
-    question: "How long does an international transfer take?",
-    answer:
-      "Transfer times vary depending on the destination, receiving institution, payout method, and any additional checks required. You can check the estimated delivery information before confirming your transfer.",
-  },
-  {
-    question: "How can I track my money transfer?",
-    answer:
-      "You can use the transfer tracking facility to check the progress of your transaction. Keep your transfer reference details handy when checking its status.",
-  },
-  {
-    question: "Is it safe to send money through MoneyFex?",
-    answer:
-      "MoneyFex provides international money transfer services with security as an important part of its operations. Always protect your login details and never share your security codes.",
-  },
-  {
-    question: "What should I do if my transfer is delayed?",
-    answer:
-      "If your transfer is taking longer than expected, contact the MoneyFex support team with your transaction reference so they can help you understand its status.",
-  },
-  {
-    question: "Can I cancel a money transfer?",
-    answer:
-      "Cancellation depends on the transfer's current status and applicable terms. Contact MoneyFex support as soon as possible if you need assistance with a cancellation request.",
-  },
-  {
-    question: "How can I contact MoneyFex support?",
-    answer:
-      "Visit the MoneyFex website and use the Contact Us section to find the available support channels and get assistance with your questions.",
-  },
+/**
+ * Landing page subset, resolved against faq-data.json so copy lives in one place.
+ * Each entry is [groupTitle, question].
+ */
+const LANDING_FAQS: Array<[group: string, question: string]> = [
+  ["Sending Money Online", "How do I send money with MoneyFex?"],
+  ["General", "Which countries can I send money to?"],
+  ["Sending Money Online", "What payment methods can I use?"],
+  ["Receiving money", "How will I know money has been sent to me?"],
+  ["General", "How long does a transfer take?"],
+  ["General", "What is a MoneyFex Control Number (MFCN)?"],
+  [
+    "Security and Privacy with MoneyFex",
+    "How does MoneyFex keep my money safe?",
+  ],
+  ["Cancellations and Refunds", "Can I cancel a transfer?"],
+  [
+    "Cancellations and Refunds",
+    "What if the beneficiary has not received the money?",
+  ],
+  ["General", "What does MoneyFex charge?"],
 ];
+
+type ResolvedFaq = { question: string; answer: string };
+
+function resolveLandingFaqs(): ResolvedFaq[] {
+  return LANDING_FAQS.flatMap(([groupTitle, question]) => {
+    const group = faqData.groups.find((g) => g.title === groupTitle);
+    const match = group?.questions.find((q) => q.question === question);
+    return match ? [match] : [];
+  });
+}
+
+const faqs = resolveLandingFaqs();
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
