@@ -191,7 +191,7 @@ export default function HowItWorksSection() {
     <section
       id="how-it-works"
       aria-labelledby="how-it-works-heading"
-      className="relative overflow-x-clip bg-background section"
+      className="relative overflow-x-clip bg-background section-sm pt-0"
     >
       <div className="container-sm">
         <div className={cn("text-center", HEADING_GAP)}>

@@ -53,7 +53,7 @@ export default function FAQSection() {
   const shouldReduceMotion = useReducedMotion();
 
   return (
-    <section id="faq" className="relative overflow-x-clip section">
+    <section id="faq" className="relative overflow-x-clip">
       <div className="container mx-auto">
         <div
           className={cn(
