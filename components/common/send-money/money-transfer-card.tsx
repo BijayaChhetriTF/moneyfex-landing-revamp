@@ -9,6 +9,7 @@ import { Separator } from "@/components/ui/separator";
 
 import { CurrencyAmountInput } from "@/components/common/send-money/currency-amount-input";
 import { type Currency } from "@/components/common/send-money/currency-data";
+import { useExchangeRate } from "@/components/common/send-money/use-exchange-rate";
 import {
   ReceiveMethodSelect,
   type ReceiveMethod,
@@ -18,6 +19,9 @@ const EXCHANGE_RATE = 189.08;
 const TRANSFER_FEE = 2.35;
 
 interface CurrencyTransferCardProps {
+  defaultSendCurrency?: string;
+  defaultReceiveCurrency?: string;
+  liveExchangeRates?: boolean;
   onContinue?: (details: {
     sendCurrency: string;
     receiveCurrency: string;
@@ -41,16 +45,30 @@ const getAmountFontSize = (amount: string) => {
 };
 
 export default function MoneyTransferCard({
+  defaultSendCurrency = "GBP",
+  defaultReceiveCurrency = "NPR",
+  liveExchangeRates = false,
   onContinue,
 }: CurrencyTransferCardProps) {
-  const [sendCurrency, setSendCurrency] = React.useState("GBP");
-  const [receiveCurrency, setReceiveCurrency] = React.useState("NPR");
+  const [sendCurrency, setSendCurrency] = React.useState(defaultSendCurrency);
+  const [receiveCurrency, setReceiveCurrency] = React.useState(
+    defaultReceiveCurrency,
+  );
   const [sendAmount, setSendAmount] = React.useState("100.00");
 
   const [receiveMethod, setReceiveMethod] =
     React.useState<ReceiveMethod>("bank");
 
-  const receiveAmount = (Number(sendAmount || 0) * EXCHANGE_RATE).toFixed(2);
+  const {
+    rate: liveRate,
+    isLoading: isRateLoading,
+    error: rateError,
+    updatedAt: rateUpdatedAt,
+  } = useExchangeRate(sendCurrency, receiveCurrency, liveExchangeRates);
+  const exchangeRate = liveExchangeRates ? liveRate : EXCHANGE_RATE;
+  const receiveAmount = exchangeRate
+    ? (Number(sendAmount || 0) * exchangeRate).toFixed(2)
+    : "";
 
   const totalToPay = (Number(sendAmount || 0) + TRANSFER_FEE).toFixed(2);
 
@@ -136,10 +154,37 @@ export default function MoneyTransferCard({
               </div>
 
               <span className="text-right text-sm font-semibold text-foreground">
-                1 {sendCurrency} = {EXCHANGE_RATE.toLocaleString("en-US")}{" "}
-                {receiveCurrency}
+                {isRateLoading
+                  ? "Loading rate..."
+                  : exchangeRate
+                    ? `1 ${sendCurrency} = ${exchangeRate.toLocaleString(
+                        "en-US",
+                        { maximumFractionDigits: 6 },
+                      )} ${receiveCurrency}`
+                    : "Rate unavailable"}
               </span>
             </div>
+
+            {liveExchangeRates && rateUpdatedAt && (
+              <p className="pb-2 text-right text-xs text-muted-foreground">
+                Rate updated{" "}
+                {new Date(rateUpdatedAt).toLocaleString("en-GB", {
+                  dateStyle: "medium",
+                  timeStyle: "short",
+                  timeZone: "UTC",
+                })}{" "}
+                UTC
+              </p>
+            )}
+
+            {rateError && (
+              <p
+                role="alert"
+                className="pb-2 text-right text-xs text-destructive"
+              >
+                {rateError}
+              </p>
+            )}
 
             {/* Transfer Fee */}
             <div className="flex items-center justify-between gap-3 py-2">
@@ -191,7 +236,9 @@ export default function MoneyTransferCard({
           disabled={
             !sendAmount ||
             !Number.isFinite(Number(sendAmount)) ||
-            Number(sendAmount) <= 0
+            Number(sendAmount) <= 0 ||
+            isRateLoading ||
+            !exchangeRate
           }
           onClick={handleContinue}
         >

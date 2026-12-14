@@ -7,13 +7,7 @@ import { Wallet, CreditCard, Target, ReceiptText } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import {
-  BODY,
-  BODY_LEAD,
-  EYEBROW,
-  HEADING,
-   RADIUS,
-} from "@/lib/design-tokens";
+import { BODY, BODY_LEAD, EYEBROW, HEADING, RADIUS } from "@/lib/design-tokens";
 
 const solutions = [
   {
@@ -60,7 +54,10 @@ export function AboutUsSection() {
   };
 
   return (
-    <section id="about" className="overflow-x-clip bg-background section py-[81px]">
+    <section
+      id="about"
+      className="overflow-x-clip bg-background section py-[81px]"
+    >
       <motion.div
         {...reveal}
         className={cn(

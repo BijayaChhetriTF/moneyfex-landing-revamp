@@ -18,6 +18,7 @@ interface CurrencyAmountInputProps {
   onCurrencyChange: (currency: Currency) => void;
   disabled?: boolean;
   readOnly?: boolean;
+  hideLabel?: boolean;
   className?: string;
 }
 
@@ -26,11 +27,11 @@ export function getAmountFontSize(value: string): number {
 
   const digits = integerPart.replace(/^0+(?=\d)/, "").length;
 
-  if (digits <= 3) return 50;
-  if (digits === 4) return 44;
-  if (digits === 5) return 36;
+  if (digits <= 3) return 30;
+  if (digits === 4) return 30;
+  if (digits === 5) return 30;
   if (digits === 6) return 30;
-  if (digits === 7) return 24;
+  if (digits === 7) return 30;
 
   return 20;
 }
@@ -55,6 +56,7 @@ export function CurrencyAmountInput({
   onCurrencyChange,
   disabled = false,
   readOnly = false,
+  hideLabel = false,
   className,
 }: CurrencyAmountInputProps) {
   const inputRef = React.useRef<HTMLInputElement>(null);
@@ -106,20 +108,16 @@ export function CurrencyAmountInput({
 
   return (
     <div className={cn("w-full space-y-2", className)}>
-      <label
-        className="block font-medium text-foreground/80"
-        htmlFor="amount-input"
-      >
-        {label}
-      </label>
+      {!hideLabel && (
+        <label
+          className="block font-medium text-foreground/80"
+          htmlFor="amount-input"
+        >
+          {label}
+        </label>
+      )}
 
       <div className="flex min-w-0 items-center justify-between gap-2 sm:gap-4">
-        <CurrencySelector
-          value={currency}
-          onChange={onCurrencyChange}
-          disabled={disabled}
-        />
-
         <div className="flex min-w-0 flex-1 items-center justify-end overflow-hidden">
           <Input
             ref={inputRef}
@@ -135,7 +133,7 @@ export function CurrencyAmountInput({
             aria-label={`${label} amount`}
             className={cn(
               "h-auto min-w-0 w-full rounded-none border-0 bg-transparent p-0",
-              "text-right font-extrabold tracking-[-0.055em]",
+              "text-left font-extrabold tracking-[-0.055em]",
               "text-foreground shadow-none",
               "placeholder:text-foreground/30",
               "focus-visible:ring-0 focus-visible:ring-offset-0",
@@ -149,6 +147,11 @@ export function CurrencyAmountInput({
             }}
           />
         </div>
+        <CurrencySelector
+          value={currency}
+          onChange={onCurrencyChange}
+          disabled={disabled}
+        />
       </div>
     </div>
   );

@@ -24,9 +24,7 @@ export default function ScrollToActiveTopic() {
       if (!target) return;
 
       const top =
-        target.getBoundingClientRect().top +
-        window.scrollY -
-        getHeaderOffset();
+        target.getBoundingClientRect().top + window.scrollY - getHeaderOffset();
 
       window.scrollTo({
         top,

@@ -113,7 +113,7 @@ export default function Testimonials() {
     <section
       ref={sectionRef}
       aria-labelledby="testimonials-heading"
-      className="relative isolate overflow-x-clip rounded-t-[40px] bg-linear-to-b from-accent to-background section"
+      className="relative isolate overflow-x-clip rounded-t-[50px] bg-linear-to-b from-accent to-background section"
     >
       <motion.div
         aria-hidden="true"

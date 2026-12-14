@@ -1,14 +1,9 @@
-
 "use client";
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
-import {
-  AnimatePresence,
-  motion,
-  useReducedMotion,
-} from "motion/react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 
 const features = [
   {
@@ -58,7 +53,7 @@ const features = [
   },
 ];
 
-export default function StickyImageDashboard() {
+export default function ServiceScroll() {
   const [activeIndex, setActiveIndex] = useState(0);
 
   const sectionRefs = useRef<(HTMLDivElement | null)[]>([]);
@@ -76,7 +71,7 @@ export default function StickyImageDashboard() {
         block: "center",
       });
     },
-    [prefersReducedMotion]
+    [prefersReducedMotion],
   );
 
   // Scroll-based active feature detection.
@@ -89,9 +84,7 @@ export default function StickyImageDashboard() {
 
     const observer = new IntersectionObserver(
       (entries) => {
-        const visibleEntries = entries.filter(
-          (entry) => entry.isIntersecting
-        );
+        const visibleEntries = entries.filter((entry) => entry.isIntersecting);
 
         if (!visibleEntries.length) return;
 
@@ -101,21 +94,19 @@ export default function StickyImageDashboard() {
           const closestDistance = Math.abs(
             closest.boundingClientRect.top +
               closest.boundingClientRect.height / 2 -
-              viewportCenter
+              viewportCenter,
           );
 
           const currentDistance = Math.abs(
             current.boundingClientRect.top +
               current.boundingClientRect.height / 2 -
-              viewportCenter
+              viewportCenter,
           );
 
           return currentDistance < closestDistance ? current : closest;
         });
 
-        const index = Number(
-          closestEntry.target.getAttribute("data-index")
-        );
+        const index = Number(closestEntry.target.getAttribute("data-index"));
 
         if (Number.isInteger(index) && index >= 0 && index < features.length) {
           setActiveIndex(index);
@@ -125,7 +116,7 @@ export default function StickyImageDashboard() {
         root: null,
         rootMargin: "-40% 0px -40% 0px",
         threshold: 0,
-      }
+      },
     );
 
     sectionRefs.current.forEach((element) => {
@@ -140,13 +131,11 @@ export default function StickyImageDashboard() {
     : { duration: 0.45, ease: "easeInOut" as const };
 
   return (
-    <section className="relative overflow-clip bg-tertiary/5 text-foreground  section">
+    <section className="relative bg-background text-foreground  section-sm">
       <div className="container">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-2 lg:gap-20">
-
           {/* LEFT: FEATURE CONTENT */}
           <div className="relative w-full">
-
             {/* Mobile Navigation */}
             <div className="-mx-4 mb-8 overflow-x-auto px-4 pb-3 scrollbar-hide lg:hidden">
               <div className="flex w-max gap-2">
@@ -185,9 +174,7 @@ export default function StickyImageDashboard() {
                     }}
                     data-index={index}
                     className={`relative flex min-h-60 flex-col justify-center py-14 pl-10 transition-opacity duration-500 ${
-                      isActive
-                        ? "opacity-100"
-                        : "opacity-40 hover:opacity-70"
+                      isActive ? "opacity-100" : "opacity-40 hover:opacity-70"
                     }`}
                   >
                     {/* Active Indicator */}
@@ -208,11 +195,9 @@ export default function StickyImageDashboard() {
                       aria-pressed={isActive}
                       className="w-fit text-left outline-none focus-visible:rounded-sm focus-visible:ring-2 focus-visible:ring-ring"
                     >
-                      <h3  
+                      <h3
                         className={`text-2xl font-semibold tracking-tight leading-[1.05] transition-colors duration-300 md:text-4xl ${
-                          isActive
-                            ? "text-foreground"
-                            : "text-muted-foreground"
+                          isActive ? "text-foreground" : "text-muted-foreground"
                         }`}
                       >
                         {feature.title}
@@ -250,19 +235,11 @@ export default function StickyImageDashboard() {
             <AnimatePresence mode="wait" initial={false}>
               <motion.div
                 key={activeFeature.id}
-                initial={
-                  prefersReducedMotion
-                    ? false
-                    : { opacity: 0, y: 12 }
-                }
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={
-                  prefersReducedMotion
-                    ? undefined
-                    : { opacity: 0, y: -8 }
-                }
+                exit={prefersReducedMotion ? undefined : { opacity: 0, y: -8 }}
                 transition={imageTransition}
-                className="mb-8 lg:hidden"
+                className="lg:hidden"
               >
                 <h3 className="mb-3 text-2xl font-semibold tracking-tight text-foreground">
                   {activeFeature.title}
@@ -285,16 +262,13 @@ export default function StickyImageDashboard() {
 
           {/* RIGHT: STICKY IMAGE */}
           <div className="relative w-full lg:sticky lg:top-24 lg:h-fit lg:self-start">
-
             {/* Desktop Image */}
             <div className="relative hidden h-[min(65vh,640px)] min-h-105 w-full overflow-hidden rounded-2xl bg-muted lg:block">
               <AnimatePresence mode="wait" initial={false}>
                 <motion.div
                   key={activeFeature.id}
                   initial={
-                    prefersReducedMotion
-                      ? false
-                      : { opacity: 0, scale: 1.025 }
+                    prefersReducedMotion ? false : { opacity: 0, scale: 1.025 }
                   }
                   animate={{ opacity: 1, scale: 1 }}
                   exit={
@@ -321,68 +295,34 @@ export default function StickyImageDashboard() {
             </div>
 
             {/* Mobile Image */}
-            <div className="rounded-3xl bg-muted p-4 sm:p-6 lg:hidden">
-              <div className="mx-auto w-full max-w-105 overflow-hidden rounded-2xl border border-border bg-card shadow-lg">
-
-                {/* Card Header */}
-                <div className="flex items-center gap-3 border-b border-border p-4">
-                  <div className="flex h-9 w-9 items-center justify-center rounded-full bg-primary text-primary-foreground">
-                    <span className="text-xs font-bold">M</span>
-                  </div>
-
-                  <div>
-                    <p className="text-xs font-semibold text-card-foreground">
-                      MoneyFex
-                    </p>
-                    <p className="text-[10px] text-muted-foreground">
-                      Your money, moving forward.
-                    </p>
-                  </div>
-                </div>
-
-                {/* Image */}
-                <div className="relative aspect-4/3 overflow-hidden bg-muted my-4">
-                  <AnimatePresence mode="wait" initial={false}>
-                    <motion.div
-                      key={activeFeature.id}
-                      initial={
-                        prefersReducedMotion
-                          ? false
-                          : { opacity: 0, scale: 1.025 }
-                      }
-                      animate={{ opacity: 1, scale: 1 }}
-                      exit={
-                        prefersReducedMotion
-                          ? undefined
-                          : { opacity: 0 }
-                      }
-                      transition={imageTransition}
-                      className="absolute inset-0"
-                    >
-                      <Image
-                        src={activeFeature.image}
-                        alt={activeFeature.title}
-                        fill
-                        sizes="420px"
-                        className="object-cover"
-                      />
-                    </motion.div>
-                  </AnimatePresence>
-                </div>
-
-                {/* Card Footer */}
-                <div className="p-4">
-                  <p className="text-sm font-semibold text-card-foreground">
-                    {activeFeature.title}
-                  </p>
-                  <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
-                    {activeFeature.description}
-                  </p>
-                </div>
+            <div className="  lg:hidden">
+              {/* Image */}
+              <div className="relative aspect-4/3 overflow-hidden rounded-2xl bg-muted">
+                <AnimatePresence mode="wait" initial={false}>
+                  <motion.div
+                    key={activeFeature.id}
+                    initial={
+                      prefersReducedMotion
+                        ? false
+                        : { opacity: 0, scale: 1.025 }
+                    }
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={prefersReducedMotion ? undefined : { opacity: 0 }}
+                    transition={imageTransition}
+                    className="absolute inset-0"
+                  >
+                    <Image
+                      src={activeFeature.image}
+                      alt={activeFeature.title}
+                      fill
+                      sizes="420px"
+                      className="object-cover"
+                    />
+                  </motion.div>
+                </AnimatePresence>
               </div>
             </div>
           </div>
-
         </div>
       </div>
     </section>

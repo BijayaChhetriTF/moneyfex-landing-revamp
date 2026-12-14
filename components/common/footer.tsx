@@ -59,9 +59,10 @@ const footerGroups = [
     links: [
       { label: "Find Locations", href: "/find-locations" },
       { label: "Track a Transfer", href: "/track" },
+      { label: "Daily Rates", href: "/currency-converter" },
       // { label: "How To Send Money", href: "/how-to-send-money" },
       // { label: "Managing Your Account", href: "/managing-your-account" },
-      { label: "Daily Rates", href: "/daily-rates" },
+      // { label: "Daily Rates", href: "/daily-rates" },
       { label: "MoneyFex App", href: "/moneyfex-app" },
     ],
   },

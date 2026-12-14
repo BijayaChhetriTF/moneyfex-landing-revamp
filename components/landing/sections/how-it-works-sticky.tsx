@@ -139,7 +139,7 @@ function StepCard({ step, index, total }: StepCardProps) {
               <div className="max-w-xl">
                 <h3
                   id={`step-title-${step.id}`}
-                  className="text-4xl font-bold leading-[1.05] tracking-tight"
+                  className="text-2xl md:text-4xl font-bold leading-[1.05] tracking-tight"
                 >
                   {step.title}
                 </h3>

@@ -15,7 +15,7 @@ export default function TrackTransferPage() {
     <section className="bg-linear-to-b from-secondary/40 via-background to-background pb-20 pt-32 md:pb-28 md:pt-40">
       <div className="container">
         <div className="mx-auto mb-10 max-w-3xl text-center md:mb-14">
-           <h1 className={HEADING}>Look up a Transfer</h1>
+          <h1 className={HEADING}>Look up a Transfer</h1>
           <p className={cn(BODY_LEAD, "mx-auto mt-5 max-w-2xl")}>
             Find the status of your transfer by entering the MoneyFex Control
             Number (MFCN) and your surname.

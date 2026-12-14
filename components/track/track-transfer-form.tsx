@@ -117,7 +117,7 @@ export default function TrackTransferForm() {
               autoComplete="off"
               spellCheck={false}
               required
-              className="min-h-11 rounded-xl px-4 font-mono uppercase placeholder:normal-case"
+              className="h-12 rounded-xl border-border bg-background px-4 shadow-none focus-visible:border-primary focus-visible:ring-primary/20"
             />
           </div>
 
@@ -136,7 +136,7 @@ export default function TrackTransferForm() {
               placeholder="Surname on the transfer"
               autoComplete="family-name"
               required
-              className="min-h-11 rounded-xl px-4"
+              className="h-12 rounded-xl border-border bg-background px-4 shadow-none focus-visible:border-primary focus-visible:ring-primary/20"
             />
           </div>
 

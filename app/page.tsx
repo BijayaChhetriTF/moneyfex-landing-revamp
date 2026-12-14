@@ -3,7 +3,7 @@ import Testimonials from "@/components/landing/sections/testimonials";
 import Hero from "@/components/landing/sections/Hero";
 import HowItWorksSection from "@/components/landing/sections/how-it-works-sticky";
 import Trusted from "@/components/landing/sections/Trusted";
-// import MoneyFexServicesSection from "@/components/landing/sections/MoneyFexServicesSection";
+// import ServiceScroll from "@/components/landing/sections/ServiceScroll";
 
 export default function Page() {
   return (
@@ -11,8 +11,8 @@ export default function Page() {
       <Hero />
       <Trusted />
       <Testimonials />
-      {/* <MoneyFexServicesSection/> */}
       <HowItWorksSection />
+      {/* <ServiceScroll/> */}
 
       <FAQ />
     </main>

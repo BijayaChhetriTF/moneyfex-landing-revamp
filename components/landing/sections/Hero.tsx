@@ -145,7 +145,7 @@ function ServiceCard({
 
             <div className="flex flex-col">
               <div className="flex items-start justify-between gap-3">
-                <h3 className="text-base font-bold text-secondary-foreground">
+                <h3 className="text-xl font-bold text-secondary-foreground">
                   {service.title}
                 </h3>
               </div>
