@@ -1,4 +1,4 @@
-import CurrencyConverterForm from "@/components/common/currency-converter/currency-converter-form";
+import CurrencyConverterForm from "@/components/common/currency-converter/form";
 import { BODY, BODY_LEAD, EYEBROW, HEADING, RADIUS } from "@/lib/design-tokens";
 import { cn } from "cn";
 

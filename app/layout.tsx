@@ -5,6 +5,7 @@ import { cn } from "@/lib/utils";
 import "./globals.css";
 import Footer from "@/components/common/footer";
 import Header from "@/components/common/header";
+import { Metadata } from "next";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -21,6 +22,11 @@ const fontMono = Geist_Mono({
   variable: "--font-mono",
 });
 
+export const metadata: Metadata = {
+  title: "MoneyFex Fast Money Transfer",
+  description:
+    "MoneyFex is a money transfer company that specialises in post money transfer management and international payment services.",
+};
 export default function RootLayout({
   children,
 }: Readonly<{

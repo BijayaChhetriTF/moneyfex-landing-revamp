@@ -1,9 +1,11 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ArrowLeft, ArrowRight, Star } from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 
+import { BODY_LEAD } from "@/lib/design-tokens";
+import { cn } from "@/lib/utils";
 import { Button } from "./ui/button";
 
 const testimonials = [
@@ -132,7 +134,7 @@ export default function TestimonialsSectionBold() {
         >
           From our customers
         </h1>
-        <p className="mt-6 text-muted-foreground text-base lg:text-lg">
+        <p className={cn(BODY_LEAD, "mt-6")}>
           Hear how MoneyFex helps people send money, support loved ones, and
           stay connected across borders.
         </p>

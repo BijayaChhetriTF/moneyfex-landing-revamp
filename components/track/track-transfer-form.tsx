@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { BODY, RADIUS } from "@/lib/design-tokens";
+import { BODY, CARD_TITLE, RADIUS } from "@/lib/design-tokens";
 import { cn } from "@/lib/utils";
 
 type TransferStatus = {
@@ -179,7 +179,7 @@ export default function TrackTransferForm() {
             className="mt-8 rounded-2xl border border-border bg-secondary/40 p-6"
           >
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <h2 className="text-lg font-bold text-tertiary">
+              <h2 className={cn(CARD_TITLE, "text-tertiary")}>
                 Transfer status
               </h2>
               <span

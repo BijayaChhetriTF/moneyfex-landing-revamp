@@ -3,7 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { useEffect, useState } from "react";
-import { ArrowUpRight, Menu, ChevronRight } from "lucide-react";
+import { Menu, ChevronRight } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -131,7 +131,7 @@ export default function Header() {
             asChild
             className="group border-tertiary bg-transparent text-tertiary transition-all duration-200 hover:border-tertiary hover:bg-tertiary hover:text-tertiary-foreground"
           >
-            <Link href="#download">
+            <Link href="/download">
               Download App
               <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
             </Link>
@@ -142,12 +142,12 @@ export default function Header() {
         <Sheet open={isMenuOpen} onOpenChange={setIsMenuOpen}>
           <SheetTrigger asChild>
             <Button
-              variant="outline"
-              size="icon-lg"
+              variant="ghost"
+              size="icon-sm"
               aria-label="Open navigation menu"
-              className="rounded-xl border-border bg-background  text-tertiary transition-colors hover:border-tertiary hover:bg-secondary lg:hidden"
+              className="rounded-full border-0 bg-transparent p-0 text-tertiary transition-colors hover:border-tertiary hover:bg-secondary lg:hidden"
             >
-              <Menu className="size-5" />
+              <Menu className="size-6 text-tertiary" />
             </Button>
           </SheetTrigger>
 

@@ -10,7 +10,7 @@ import { CurrencySelector } from "./currency-selector";
 
 import type { Currency } from "./currency-data";
 
-interface CurrencyAmountInputProps {
+export interface CurrencyAmountInputProps {
   label: string;
   amount: string;
   currency: string;
@@ -20,22 +20,21 @@ interface CurrencyAmountInputProps {
   readOnly?: boolean;
   hideLabel?: boolean;
   className?: string;
+  fontSizeClass?: string;
 }
 
-export function getAmountFontSize(value: string): number {
+export function getAmountFontSize(value: string): string {
   const integerPart = value.split(".")[0] || "";
 
   const digits = integerPart.replace(/^0+(?=\d)/, "").length;
 
-  if (digits <= 3) return 30;
-  if (digits === 4) return 30;
-  if (digits === 5) return 30;
-  if (digits === 6) return 30;
-  if (digits === 7) return 30;
+  if (digits <= 3) return "text-4xl sm:text-5xl";
+  if (digits <= 5) return "text-3xl sm:text-4xl";
+  if (digits <= 7) return "text-2xl sm:text-3xl";
 
-  return 20;
+  return "text-xl sm:text-2xl";
 }
-
+ 
 export function formatAmount(value: string): string {
   if (!value) return "";
 
@@ -58,11 +57,10 @@ export function CurrencyAmountInput({
   readOnly = false,
   hideLabel = false,
   className,
+  fontSizeClass,
 }: CurrencyAmountInputProps) {
   const inputRef = React.useRef<HTMLInputElement>(null);
   const cursorRef = React.useRef<number | null>(null);
-
-  const fontSize = getAmountFontSize(amount);
 
   React.useLayoutEffect(() => {
     if (cursorRef.current === null || !inputRef.current) return;
@@ -138,9 +136,9 @@ export function CurrencyAmountInput({
               "placeholder:text-foreground/30",
               "focus-visible:ring-0 focus-visible:ring-offset-0",
               "disabled:opacity-100",
+              fontSizeClass ?? getAmountFontSize(amount),
             )}
             style={{
-              fontSize: `clamp(20px, ${fontSize}px, ${fontSize}px)`,
               lineHeight: 1.15,
               fontVariantNumeric: "tabular-nums",
               transition: "font-size 220ms ease-in-out",

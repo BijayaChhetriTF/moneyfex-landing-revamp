@@ -1,4 +1,4 @@
-export { CurrencyAmountInput } from "./currency-amount-input";
+export { CurrencyAmountInput } from "./amount-input";
 
 export { CURRENCIES, POPULAR_CURRENCIES } from "./currency-data";
 

@@ -239,3 +239,9 @@
     @apply py-16;
   }
 }
+
+@media (min-width: 1024px) {
+  .testimonials-carousel [data-slot="carousel-content"] {
+    overflow: visible;
+  }
+}

@@ -2,20 +2,28 @@
 
 import * as React from "react";
 import Link from "next/link";
-import {
-  motion,
-  useMotionValueEvent,
-  useReducedMotion,
-  useScroll,
-  AnimatePresence,
-} from "motion/react";
-import { ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react";
 import Image from "next/image";
+import { motion, useReducedMotion } from "motion/react";
+import Autoplay from "embla-carousel-autoplay";
+import { ArrowUpRight } from "lucide-react";
 
 import MoneyTransferCard from "@/components/common/send-money/money-transfer-card";
 import { Card } from "@/components/ui/card";
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselPrevious,
+  CarouselNext,
+  type CarouselApi,
+} from "@/components/ui/carousel";
+
 import { cn } from "@/lib/utils";
-import { BODY_LEAD, EYEBROW, HEROTITLE, RADIUS } from "@/lib/design-tokens";
+import { BODY_LEAD, HEROTITLE, RADIUS } from "@/lib/design-tokens";
+
+/* -------------------------------------------------------------------------- */
+/* SERVICES                                                                   */
+/* -------------------------------------------------------------------------- */
 
 const services = [
   {
@@ -23,7 +31,7 @@ const services = [
     title: "Bank Account Deposit",
     description:
       "Send money directly to your recipient's bank account. A simple, secure way to support the people who matter.",
-    background: "/images/hero/1.jpg",
+    background: "/images/hero/1.png",
   },
   {
     number: "02",
@@ -48,28 +56,36 @@ const services = [
   },
 ];
 
-/** md+ gets the sticky scroll experience; below md gets a static layout. */
+/* -------------------------------------------------------------------------- */
+/* DESKTOP DETECTION                                                          */
+/* -------------------------------------------------------------------------- */
+
 function useIsDesktop() {
   const [isDesktop, setIsDesktop] = React.useState(false);
+
   React.useEffect(() => {
-    const mq = window.matchMedia("(min-width: 768px)"); // md
-    const update = () => setIsDesktop(mq.matches);
+    const mediaQuery = window.matchMedia("(min-width: 768px)");
+
+    const update = () => setIsDesktop(mediaQuery.matches);
+
     update();
-    mq.addEventListener("change", update);
-    return () => mq.removeEventListener("change", update);
+    mediaQuery.addEventListener("change", update);
+
+    return () => mediaQuery.removeEventListener("change", update);
   }, []);
+
   return isDesktop;
 }
 
 /* -------------------------------------------------------------------------- */
-/*  Shared service card (used by carousel on md+ and static list on mobile)    */
+/* SERVICE CARD                                                               */
 /* -------------------------------------------------------------------------- */
+
 function ServiceCard({
   service,
   layout = "row",
 }: {
   service: (typeof services)[number];
-  /** "row" = horizontal (md+ carousel); "stacked" = mobile static card */
   layout?: "row" | "stacked";
 }) {
   return (
@@ -90,7 +106,8 @@ function ServiceCard({
           <div className="flex items-stretch gap-4 px-4 sm:gap-5 sm:px-5">
             <div
               className={cn(
-                "relative aspect-square w-24 shrink-0 overflow-hidden sm:w-32",
+                "relative aspect-square w-24 shrink-0 overflow-hidden",
+                "sm:w-32",
                 RADIUS.control,
               )}
             >
@@ -108,6 +125,7 @@ function ServiceCard({
                 <h3 className="text-base font-bold text-secondary-foreground sm:truncate sm:text-xl">
                   {service.title}
                 </h3>
+
                 <p className="mt-2 line-clamp-2 text-sm leading-6 text-secondary-foreground/70 sm:text-base">
                   {service.description}
                 </p>
@@ -144,14 +162,14 @@ function ServiceCard({
             </div>
 
             <div className="flex flex-col">
-              <div className="flex items-start justify-between gap-3">
-                <h3 className="text-xl font-bold text-secondary-foreground">
-                  {service.title}
-                </h3>
-              </div>
+              <h3 className="text-xl font-bold text-secondary-foreground">
+                {service.title}
+              </h3>
+
               <p className="mt-1.5 text-sm leading-6 text-secondary-foreground/70">
                 {service.description}
               </p>
+
               <span
                 aria-hidden="true"
                 className={cn(
@@ -171,88 +189,82 @@ function ServiceCard({
   );
 }
 
+/* -------------------------------------------------------------------------- */
+/* HERO                                                                        */
+/* -------------------------------------------------------------------------- */
+
 export default function Hero() {
-  const sectionRef = React.useRef<HTMLElement>(null);
+  const [api, setApi] = React.useState<CarouselApi>();
   const [activeIndex, setActiveIndex] = React.useState(0);
+
   const shouldReduceMotion = useReducedMotion();
   const isDesktop = useIsDesktop();
 
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ["start start", "end end"],
-  });
+  /* ---------------------------------------------------------------------- */
+  /* AUTOPLAY                                                               */
+  /* ---------------------------------------------------------------------- */
 
-  // Scroll-driven active index only on md+.
-  useMotionValueEvent(scrollYProgress, "change", (latest) => {
-    if (!isDesktop) return;
-    const raw = Math.floor(latest * services.length);
-    const index = Math.max(0, Math.min(services.length - 1, raw));
-    setActiveIndex((prev) => (prev === index ? prev : index));
-  });
-
-  /**
-   * md+: scroll the page so the given index becomes active.
-   * mobile: no-op (there's no carousel to advance).
-   */
-  const goToIndex = React.useCallback(
-    (index: number) => {
-      if (!isDesktop) return;
-      const el = sectionRef.current;
-      if (!el) return;
-
-      const rect = el.getBoundingClientRect();
-      const sectionTop = rect.top + window.scrollY;
-      const scrollableDistance = el.offsetHeight - window.innerHeight;
-      const targetProgress = (index + 0.5) / services.length;
-      const targetY = sectionTop + scrollableDistance * targetProgress;
-
-      window.scrollTo({
-        top: targetY,
-        behavior: shouldReduceMotion ? "auto" : "smooth",
-      });
-    },
-    [isDesktop, shouldReduceMotion],
+  const autoplayPlugin = React.useMemo(
+    () =>
+      Autoplay({
+        delay: 9000,
+        stopOnInteraction: false,
+        stopOnMouseEnter: true,
+      }),
+    [],
   );
 
-  const goToPrevious = React.useCallback(() => {
-    goToIndex(Math.max(0, activeIndex - 1));
-  }, [activeIndex, goToIndex]);
+  /* ---------------------------------------------------------------------- */
+  /* SYNC CAROUSEL WITH ACTIVE SERVICE                                     */
+  /* ---------------------------------------------------------------------- */
 
-  const goToNext = React.useCallback(() => {
-    goToIndex(Math.min(services.length - 1, activeIndex + 1));
-  }, [activeIndex, goToIndex]);
+  React.useEffect(() => {
+    if (!api) return;
 
-  const activeService = services[activeIndex];
-  const isFirst = activeIndex === 0;
-  const isLast = activeIndex === services.length - 1;
+    const updateActiveIndex = () => {
+      setActiveIndex(api.selectedScrollSnap());
+    };
+
+    updateActiveIndex();
+
+    api.on("select", updateActiveIndex);
+    api.on("reInit", updateActiveIndex);
+
+    return () => {
+      api.off("select", updateActiveIndex);
+      api.off("reInit", updateActiveIndex);
+    };
+  }, [api]);
+
+  /* ---------------------------------------------------------------------- */
+  /* CAROUSEL NAVIGATION                                                    */
+  /* ---------------------------------------------------------------------- */
+
+  const goToIndex = React.useCallback(
+    (index: number) => {
+      api?.scrollTo(index);
+    },
+    [api],
+  );
 
   return (
     <>
-      {/* =================================================================== */}
-      {/* HERO                                                                */}
-      {/* =================================================================== */}
-      <section
-        ref={sectionRef}
-        className="relative isolate md:h-[400svh]"
-        aria-label="MoneyFex services"
-      >
-        <div
-          className={cn(
-            "relative overflow-hidden bg-background",
-            // Mobile: natural height, comfortable padding
-            "pb-12 pt-18",
-            // md+: sticky full-viewport scroll stage
-            "md:sticky md:top-0 md:h-svh md:min-h-0 md:pb-0",
-          )}
-        >
-          {/* ── FULL-BLEED image layer ── */}
+      {/* ================================================================== */}
+      {/* FULL-SCREEN HERO                                                   */}
+      {/* ================================================================== */}
+
+      <section className="relative isolate" aria-label="MoneyFex services">
+        <div className="relative flex flex-col overflow-hidden bg-background">
+          {/* ============================================================ */}
+          {/* FULL-BLEED BACKGROUND                                        */}
+          {/* ============================================================ */}
+
           <div className="absolute inset-0">
             {services.map((service, index) => (
               <motion.div
                 key={service.number}
                 initial={false}
                 animate={{
-                  // On mobile the section is static — keep a single ambient image.
                   opacity: isDesktop
                     ? activeIndex === index
                       ? 1
@@ -267,31 +279,42 @@ export default function Hero() {
                   ease: [0.22, 1, 0.36, 1],
                 }}
                 className="absolute inset-0 h-full w-full bg-cover bg-center bg-no-repeat"
-                style={{ backgroundImage: `url("${service.background}")` }}
+                style={{
+                  backgroundImage: `url("${service.background}")`,
+                }}
                 aria-hidden="true"
               />
             ))}
 
-            {/* Softer on mobile, tuned for legibility; md+ matches original */}
+            {/* BACKGROUND OVERLAYS */}
+
             <div className="absolute inset-0 bg-linear-to-r from-background via-background/85 to-background/40 md:via-background md:to-background/5" />
+
             <div className="absolute inset-0 bg-linear-to-t from-background/80 via-transparent to-background/10 md:from-background/70 md:to-background/5" />
           </div>
 
-          {/* ── CONTAINER ── */}
+          {/* ============================================================ */}
+          {/* CENTERED CONTAINER                                           */}
+          {/* ============================================================ */}
+
           <div
             className={cn(
-              "container relative z-50",
-              "py-10",
-              "md:flex md:h-full md:min-h-0 md:items-center md:py-20",
+              "container relative z-50 flex flex-1 items-center",
+              "pb-16 pt-32",
             )}
           >
-            <div className="grid w-full items-center gap-10 md:grid-cols-2 md:gap-12 md:gap-14">
-              {/* LEFT — text (+ carousel on md+) */}
+            <div className="grid w-full items-center gap-10 lg:grid-cols-2 md:gap-12 lg:gap-14">
+              {/* ====================================================== */}
+              {/* LEFT — HERO CONTENT                                    */}
+              {/* ====================================================== */}
+
               <div className="flex flex-col">
                 <motion.h1
                   initial={{ opacity: 0, y: 24 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.7 }}
+                  transition={{
+                    duration: shouldReduceMotion ? 0 : 0.7,
+                  }}
                   className={cn(HEROTITLE, "text-balance")}
                 >
                   Fast money <span className="text-primary">Transfer.</span>
@@ -300,112 +323,73 @@ export default function Hero() {
                 <motion.p
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.6, delay: 0.15 }}
+                  transition={{
+                    duration: shouldReduceMotion ? 0 : 0.6,
+                    delay: 0.15,
+                  }}
                   className={cn(BODY_LEAD, "mt-4 md:mt-6")}
                 >
                   Send money instantly and securely — anytime, anywhere.
                 </motion.p>
 
-                {/* Carousel + progress bars: md+ ONLY */}
-                <div className="mt-10 hidden max-w-lg md:block">
-                  <div className="flex items-center justify-between">
-                    <span className={EYEBROW}>Services</span>
+                {/* ================================================== */}
+                {/* DESKTOP SERVICE CAROUSEL                            */}
+                {/* ================================================== */}
 
-                    <div className="flex items-center gap-3">
-                      {/* <span className="font-mono text-xs tabular-nums text-muted-foreground">
-                        <span className="text-primary">
-                          {activeService.number}
-                        </span>
-                        <span className="mx-1.5 text-border">/</span>04
-                      </span> */}
-                      {/* Prev / Next controls */}
-                      <div className="flex items-center gap-1">
-                        <button
-                          type="button"
-                          onClick={goToPrevious}
-                          disabled={isFirst}
-                          aria-label="Previous service"
-                          className={cn(
-                            "inline-flex size-7 items-center justify-center rounded-full",
-                            "bg-primary text-primary-foreground",
-                            "transition-all duration-200",
-                            "hover:bg-primary/90",
-                            "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2",
-                            "disabled:pointer-events-none disabled:opacity-40",
-                          )}
-                        >
-                          <ChevronLeft className="size-4" />
-                        </button>
-                        <button
-                          type="button"
-                          onClick={goToNext}
-                          disabled={isLast}
-                          aria-label="Next service"
-                          className={cn(
-                            "inline-flex size-7 items-center justify-center rounded-full",
-                            "bg-primary text-primary-foreground",
-                            "transition-all duration-200",
-                            "hover:bg-primary/90",
-                            "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2",
-                            "disabled:pointer-events-none disabled:opacity-40",
-                          )}
-                        >
-                          <ChevronRight className="size-4" />
-                        </button>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div
-                    className="mt-4 grid grid-cols-4 gap-2"
-                    role="tablist"
-                    aria-label="Select a service"
+                <div className="mt-6 hidden max-w-lg lg:block">
+                  <Carousel
+                    setApi={setApi}
+                    plugins={shouldReduceMotion ? [] : [autoplayPlugin]}
+                    opts={{
+                      align: "start",
+                      loop: false,
+                      watchDrag: false,
+                    }}
+                    className="w-full"
                   >
-                    {services.map((service, index) => (
-                      <button
-                        key={service.number}
-                        type="button"
-                        role="tab"
-                        aria-selected={activeIndex === index}
-                        aria-label={`Go to ${service.title}`}
-                        onClick={() => goToIndex(index)}
-                        className="group flex h-6 cursor-pointer items-center focus-visible:outline-none"
-                      >
-                        <span className="h-0.5 w-full overflow-hidden rounded-full bg-border/60 transition-colors group-hover:bg-border">
-                          <motion.span
-                            className="block h-full rounded-full bg-primary"
-                            initial={false}
-                            animate={{
-                              width: activeIndex >= index ? "100%" : "0%",
-                            }}
-                            transition={{
-                              duration: shouldReduceMotion ? 0 : 0.5,
-                              ease: "easeOut",
-                            }}
-                          />
-                        </span>
-                      </button>
-                    ))}
-                  </div>
+                    <CarouselContent className="ml-0">
+                      {services.map((service) => (
+                        <CarouselItem
+                          key={service.number}
+                          className="basis-full pl-0"
+                        >
+                          <ServiceCard service={service} layout="row" />
+                        </CarouselItem>
+                      ))}
+                    </CarouselContent>
 
-                  <AnimatePresence mode="wait">
-                    <motion.div
-                      key={activeService.number}
-                      initial={
-                        shouldReduceMotion ? false : { opacity: 0, y: 10 }
-                      }
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -6 }}
-                      transition={{ duration: 0.3 }}
-                      className="mt-10"
-                    >
-                      <ServiceCard service={activeService} layout="row" />
-                    </motion.div>
-                  </AnimatePresence>
+                    {/* SHADCN NAVIGATION BUTTONS */}
+                    <div className="mt-6 flex items-center justify-end gap-2">
+                      <CarouselPrevious
+                        className={cn(
+                          "static size-12 translate-y-0",
+                          "rounded-full border border-primary",
+                          "bg-primary text-primary-foreground",
+                          "transition-colors duration-200",
+                          "hover:bg-primary/90 hover:text-primary-foreground",
+                          "disabled:pointer-events-none disabled:opacity-40",
+                        )}
+                      />
+
+                      <CarouselNext
+                        className={cn(
+                          "static size-12 translate-y-0",
+                          "rounded-full border border-primary",
+                          "bg-primary text-primary-foreground",
+                          "transition-colors duration-200",
+                          "hover:bg-primary/90 hover:text-primary-foreground",
+                          "disabled:pointer-events-none disabled:opacity-40",
+                        )}
+                      />
+                    </div>
+                  </Carousel>
                 </div>
               </div>
 
-              {/* RIGHT — estimate card */}
+              {/* ====================================================== */}
+              {/* RIGHT — MONEY TRANSFER CARD                            */}
+              {/* ====================================================== */}
+
               <motion.div
                 initial={{ opacity: 0, y: 28 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -414,7 +398,7 @@ export default function Hero() {
                   delay: 0.2,
                   ease: [0.22, 1, 0.36, 1],
                 }}
-                className="relative mx-auto w-full md:max-w-120 md:mx-0 md:ml-auto"
+                className="relative mx-auto w-full  md:max-w-full"
               >
                 <MoneyTransferCard />
               </motion.div>
@@ -423,15 +407,16 @@ export default function Hero() {
         </div>
       </section>
 
-      {/* =================================================================== */}
-      {/* MOBILE-ONLY SERVICES SECTION                                        */}
-      {/* =================================================================== */}
+      {/* ================================================================== */}
+      {/* MOBILE-ONLY SERVICES SECTION                                       */}
+      {/* ================================================================== */}
+
       <section
-        className="bg-background pt-8 -mt-24 pb-0 md:hidden"
+        className="bg-background pt-8 pb-0 md:hidden"
         aria-label="MoneyFex services list"
       >
         <div className="container">
-          <ul className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 md:hidden">
+          <ul className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5">
             {services.map((service, index) => (
               <motion.li
                 key={service.number}
@@ -439,7 +424,7 @@ export default function Hero() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{
-                  duration: 0.4,
+                  duration: shouldReduceMotion ? 0 : 0.4,
                   delay: shouldReduceMotion ? 0 : index * 0.05,
                 }}
               >

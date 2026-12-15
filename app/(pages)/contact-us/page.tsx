@@ -10,6 +10,8 @@ import {
 
 import ContactForm from "@/components/contact/contact-form";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { BODY_LEAD, CARD_TITLE, HEADING } from "@/lib/design-tokens";
+import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "Contact Us | MoneyFex",
@@ -32,10 +34,8 @@ export default function ContactUsPage() {
     <section className="bg-linear-to-b from-secondary/40 via-background to-background pb-20 pt-32 md:pb-28 md:pt-40">
       <div className="container">
         <div className="mx-auto mb-12 max-w-3xl text-center md:mb-16">
-          <h1 className="text-4xl font-bold tracking-tight text-tertiary sm:text-5xl md:text-6xl">
-            Let’s talk
-          </h1>
-          <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-muted-foreground sm:text-lg">
+          <h1 className={cn(HEADING, "text-tertiary")}>Let’s talk</h1>
+          <p className={cn(BODY_LEAD, "mx-auto mt-5 max-w-2xl")}>
             If you would like further information about any of our services,
             please use one of the following means and we will respond to you as
             quickly as possible.
@@ -49,7 +49,9 @@ export default function ContactUsPage() {
                 <div className="mb-3 flex size-12 items-center justify-center rounded-2xl bg-white/10">
                   <Building2 className="size-6" aria-hidden="true" />
                 </div>
-                <CardTitle className="text-xl font-bold text-tertiary-foreground">
+                <CardTitle
+                  className={cn(CARD_TITLE, "text-tertiary-foreground")}
+                >
                   Our office address
                 </CardTitle>
               </CardHeader>
@@ -105,7 +107,7 @@ export default function ContactUsPage() {
                 <div className="mb-3 flex size-12 items-center justify-center rounded-2xl bg-secondary text-tertiary">
                   <Clock3 className="size-6" aria-hidden="true" />
                 </div>
-                <CardTitle className="text-xl font-bold text-tertiary">
+                <CardTitle className={cn(CARD_TITLE, "text-tertiary")}>
                   Our office hours
                 </CardTitle>
               </CardHeader>
@@ -137,7 +139,7 @@ export default function ContactUsPage() {
 
           <Card className="border-border/70 shadow-none">
             <CardHeader className="border-b border-border/70 pb-6">
-              <CardTitle className="text-2xl font-bold text-tertiary sm:text-3xl">
+              <CardTitle className={cn(CARD_TITLE, "text-tertiary")}>
                 Send us a message
               </CardTitle>
               <p className="text-sm leading-6 text-muted-foreground">

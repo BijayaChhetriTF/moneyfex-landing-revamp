@@ -56,7 +56,7 @@ export function AboutUsSection() {
   return (
     <section
       id="about"
-      className="overflow-x-clip bg-background section py-[81px]"
+      className="overflow-x-clip bg-background section py-20.25"
     >
       <motion.div
         {...reveal}

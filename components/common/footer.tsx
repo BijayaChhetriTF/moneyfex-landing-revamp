@@ -14,6 +14,7 @@ import {
 } from "@/components/social-icons";
 import { cn } from "@/lib/utils";
 import { EYEBROW } from "@/lib/design-tokens";
+import { APP_STORE_URL, GOOGLE_PLAY_URL } from "@/lib/app-links";
 
 const socialLinks = [
   {
@@ -50,20 +51,16 @@ const footerGroups = [
       { label: "About Us", href: "/about-us" },
       { label: "Contact Us", href: "/contact-us" },
       { label: "Help", href: "/help" },
-      { label: "Login as an Agent", href: "/agent/login" },
-      // { label: "Report a Fraud", href: "/report-fraud" },
+      { label: "Login as an Agent", href: "/#" },
     ],
   },
   {
     title: "Tools",
     links: [
-      { label: "Find Locations", href: "/find-locations" },
+      // { label: "Find Locations", href: "/find-locations" },
       { label: "Track a Transfer", href: "/track" },
       { label: "Daily Rates", href: "/currency-converter" },
-      // { label: "How To Send Money", href: "/how-to-send-money" },
-      // { label: "Managing Your Account", href: "/managing-your-account" },
-      // { label: "Daily Rates", href: "/daily-rates" },
-      { label: "MoneyFex App", href: "/moneyfex-app" },
+      { label: "MoneyFex App", href: "/download" },
     ],
   },
   {
@@ -79,8 +76,16 @@ const footerGroups = [
 ];
 
 const APP_BADGES = [
-  { src: "/images/appstore.svg", alt: "Download on the App Store", href: "#" },
-  { src: "/images/playstore.svg", alt: "Get it on Google Play", href: "#" },
+  {
+    src: "/images/appstore.svg",
+    alt: "Download on the App Store",
+    href: APP_STORE_URL,
+  },
+  {
+    src: "/images/playstore.svg",
+    alt: "Get it on Google Play",
+    href: GOOGLE_PLAY_URL,
+  },
 ];
 
 function FooterLink({
@@ -162,6 +167,8 @@ export default function Footer() {
                 <Link
                   key={badge.alt}
                   href={badge.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   aria-label={badge.alt}
                   className="transition-opacity hover:opacity-80"
                 >

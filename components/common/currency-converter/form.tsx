@@ -4,7 +4,7 @@ import * as React from "react";
 import Link from "next/link";
 import { ArrowUpDown, ArrowLeftRight } from "lucide-react";
 
-import { CurrencyAmountInput } from "@/components/common/send-money/currency-amount-input";
+import { CurrencyConverterAmountInput } from "./amount-input";
 import type { Currency } from "@/components/common/send-money/currency-data";
 import { useExchangeRate } from "@/components/common/send-money/use-exchange-rate";
 import { Button } from "@/components/ui/button";
@@ -75,7 +75,7 @@ export default function CurrencyConverterForm() {
       <div className="space-y-2">
         <p className="font-semibold text-foreground">Amount</p>
         <div className="rounded-full border-2 border-border px-4 py-4 transition-colors focus-within:border-primary sm:px-5 sm:py-3">
-          <CurrencyAmountInput
+          <CurrencyConverterAmountInput
             label="Amount"
             hideLabel
             amount={sendAmount}
@@ -103,7 +103,7 @@ export default function CurrencyConverterForm() {
       <div className="space-y-2">
         <p className="font-semibold text-foreground">Converted to</p>
         <div className="rounded-full border border-border px-4 py-4 transition-colors focus-within:border-primary sm:px-5 sm:py-3">
-          <CurrencyAmountInput
+          <CurrencyConverterAmountInput
             label="Converted to"
             hideLabel
             amount={receiveAmount}

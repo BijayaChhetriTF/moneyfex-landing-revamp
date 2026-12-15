@@ -15,6 +15,7 @@ import {
   HEADING,
   HEADING_GAP,
   RADIUS,
+  SUBHEADING,
   SURFACE_ROTATION,
 } from "@/lib/design-tokens";
 
@@ -113,13 +114,13 @@ function StepCard({ step, index, total }: StepCardProps) {
           className={cn(
             "relative overflow-hidden will-change-transform",
             RADIUS.card,
-            "min-h-[640px] lg:h-[460px] lg:min-h-0",
+            "min-h-160 lg:h-115 lg:min-h-0",
             SURFACE_ROTATION[index % SURFACE_ROTATION.length],
           )}
         >
           <div
             className={cn(
-              "grid min-h-[640px] grid-cols-1",
+              "grid min-h-160 grid-cols-1",
               "grid-rows-[auto_320px]",
               "lg:h-full lg:min-h-0",
               "lg:grid-cols-2 lg:grid-rows-[minmax(0,1fr)]",
@@ -139,11 +140,13 @@ function StepCard({ step, index, total }: StepCardProps) {
               <div className="max-w-xl">
                 <h3
                   id={`step-title-${step.id}`}
-                  className="text-2xl md:text-4xl font-bold leading-[1.05] tracking-tight"
+                  className={cn(SUBHEADING, "text-tight")}
                 >
                   {step.title}
                 </h3>
                 <p className="mt-5 text-base leading-relaxed opacity-80 sm:text-lg">
+                  {/* <p    className={cn(BODY, "mt-5 opacity-80")} > */}
+
                   {step.description}
                 </p>
               </div>
@@ -153,15 +156,16 @@ function StepCard({ step, index, total }: StepCardProps) {
               className={cn(
                 "relative flex min-h-0 min-w-0",
                 "items-start justify-center overflow-hidden",
-                "h-[320px] px-8 pt-4",
+                "h-80 px-8 pt-4",
                 "lg:h-full lg:px-10 lg:pt-10",
               )}
             >
-              <div className="relative h-full w-full max-w-[440px] overflow-hidden">
+              <div className="relative h-full w-full max-w-110 overflow-hidden">
                 <Image
                   src={step.image}
                   alt={step.imageAlt}
                   fill
+                  priority
                   sizes="(max-width: 1023px) 100vw, 440px"
                   className="object-cover object-top"
                 />

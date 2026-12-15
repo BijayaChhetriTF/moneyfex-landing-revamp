@@ -7,7 +7,7 @@ import { ArrowUpDown, Info, ArrowLeftRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 
-import { CurrencyAmountInput } from "@/components/common/send-money/currency-amount-input";
+import { CurrencyAmountInput } from "@/components/common/send-money/amount-input";
 import { type Currency } from "@/components/common/send-money/currency-data";
 import { useExchangeRate } from "@/components/common/send-money/use-exchange-rate";
 import {
@@ -33,16 +33,16 @@ interface CurrencyTransferCardProps {
   }) => void;
 }
 
-const getAmountFontSize = (amount: string) => {
-  const length = amount.length;
+// const getAmountFontSize = (amount: string) => {
+//   const length = amount.length;
 
-  if (length <= 7) return "text-3xl sm:text-4xl";
-  if (length <= 10) return "text-2xl sm:text-3xl";
-  if (length <= 13) return "text-xl sm:text-2xl";
-  if (length <= 16) return "text-lg sm:text-xl";
+//   if (length <= 7) return "text-3xl sm:text-4xl";
+//   if (length <= 10) return "text-2xl sm:text-3xl";
+//   if (length <= 13) return "text-xl sm:text-2xl";
+//   if (length <= 16) return "text-lg sm:text-xl";
 
-  return "text-base sm:text-lg";
-};
+//   return "text-base sm:text-lg";
+// };
 
 export default function MoneyTransferCard({
   defaultSendCurrency = "GBP",
@@ -103,7 +103,7 @@ export default function MoneyTransferCard({
   };
 
   return (
-    <div className="mx-auto w-full overflow-visible rounded-4xl bg-background p-4 shadow-card-lg md:max-w-2xl md:p-8 lg:max-w-full">
+    <div className="mx-auto w-full overflow-visible rounded-4xl bg-background p-4 shadow-card-lg  md:p-8 lg:max-w-full">
       <div className="space-y-5">
         {/* Sender Amount */}
         <CurrencyAmountInput
@@ -213,10 +213,13 @@ export default function MoneyTransferCard({
               </div>
 
               <div className="flex min-w-0 flex-1 items-baseline justify-end gap-2 text-right">
-                <p
+                {/* <p
                   className={`font-extrabold leading-tight tracking-tight text-primary transition-all duration-200 ${getAmountFontSize(
                     formattedTotal,
                   )}`}
+                > */}
+                <p
+                  className={`font-extrabold leading-tight tracking-tight text-primary transition-all duration-200  )}`}
                 >
                   {formattedTotal}
                 </p>
