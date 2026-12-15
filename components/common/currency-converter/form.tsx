@@ -74,14 +74,14 @@ export default function CurrencyConverterForm() {
 
       <div className="space-y-2">
         <p className="font-semibold text-foreground">Amount</p>
-        <div className="rounded-full border-2 border-border px-4 py-4 transition-colors focus-within:border-primary sm:px-5 sm:py-3">
+        <div className="rounded-xl border-2 border-border px-2 py-2 transition-colors focus-within:border-primary sm:px-3 sm:py-3">
           <CurrencyConverterAmountInput
             label="Amount"
             hideLabel
             amount={sendAmount}
             currency={sendCurrency}
             onAmountChange={setSendAmount}
-            onCurrencyChange={handleSendCurrency}
+            onCurrencyChange={handleSendCurrency} 
           />
         </div>
       </div>
@@ -102,7 +102,7 @@ export default function CurrencyConverterForm() {
 
       <div className="space-y-2">
         <p className="font-semibold text-foreground">Converted to</p>
-        <div className="rounded-full border border-border px-4 py-4 transition-colors focus-within:border-primary sm:px-5 sm:py-3">
+        <div className="rounded-xl border-2 border-border px-2 py-2 transition-colors focus-within:border-primary sm:px-3 sm:py-3">
           <CurrencyConverterAmountInput
             label="Converted to"
             hideLabel

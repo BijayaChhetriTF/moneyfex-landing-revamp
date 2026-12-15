@@ -28,11 +28,11 @@ export function getAmountFontSize(value: string): string {
 
   const digits = integerPart.replace(/^0+(?=\d)/, "").length;
 
-  if (digits <= 3) return "text-4xl sm:text-5xl";
-  if (digits <= 5) return "text-3xl sm:text-4xl";
-  if (digits <= 7) return "text-2xl sm:text-3xl";
+  if (digits <= 3) return "text-4xl sm:text-5xl md:text-5xl!";
+  if (digits <= 5) return "text-3xl sm:text-5xl md:text-5xl!";
+  if (digits <= 7) return "text-2xl sm:text-3xl md:text-3xl!";
 
-  return "text-xl sm:text-2xl";
+  return "text-xl sm:text-2xl md:text-2xl!";
 }
  
 export function formatAmount(value: string): string {

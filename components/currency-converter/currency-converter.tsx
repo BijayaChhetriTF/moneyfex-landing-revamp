@@ -1,5 +1,5 @@
 import CurrencyConverterForm from "@/components/common/currency-converter/form";
-import { BODY, BODY_LEAD, EYEBROW, HEADING, RADIUS } from "@/lib/design-tokens";
+import { BODY, BODY_LEAD, HEADING, RADIUS } from "@/lib/design-tokens";
 import { cn } from "cn";
 
 export default function CurrencyConverter() {

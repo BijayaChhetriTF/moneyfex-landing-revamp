@@ -89,8 +89,8 @@ function ServiceCard({
   layout?: "row" | "stacked";
 }) {
   return (
-    <Link
-      href={`/services/${service.number}`}
+    <div
+      
       className="group block focus-visible:outline-none"
     >
       <Card
@@ -103,7 +103,7 @@ function ServiceCard({
         )}
       >
         {layout === "row" ? (
-          <div className="flex items-stretch gap-4 px-4 sm:gap-5 sm:px-5">
+          <div className="flex items-center gap-4 px-4 sm:gap-5 sm:px-5">
             <div
               className={cn(
                 "relative aspect-square w-24 shrink-0 overflow-hidden",
@@ -131,7 +131,7 @@ function ServiceCard({
                 </p>
               </div>
 
-              <span
+              {/* <span
                 aria-hidden="true"
                 className={cn(
                   "mt-3 inline-flex size-9 items-center justify-center self-start",
@@ -141,7 +141,7 @@ function ServiceCard({
                 )}
               >
                 <ArrowUpRight className="size-4" />
-              </span>
+              </span> */}
             </div>
           </div>
         ) : (
@@ -185,7 +185,7 @@ function ServiceCard({
           </div>
         )}
       </Card>
-    </Link>
+    </div>
   );
 }
 
@@ -240,12 +240,6 @@ export default function Hero() {
   /* CAROUSEL NAVIGATION                                                    */
   /* ---------------------------------------------------------------------- */
 
-  const goToIndex = React.useCallback(
-    (index: number) => {
-      api?.scrollTo(index);
-    },
-    [api],
-  );
 
   return (
     <>

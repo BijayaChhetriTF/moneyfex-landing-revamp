@@ -3,7 +3,6 @@
 import {
   CurrencyAmountInput,
   type CurrencyAmountInputProps,
-  getAmountFontSize,
 } from "@/components/common/send-money/amount-input";
 
 type CurrencyConverterAmountInputProps = Omit<
@@ -17,7 +16,7 @@ export function CurrencyConverterAmountInput(
   return (
     <CurrencyAmountInput
       {...props}
-      fontSizeClass={getAmountFontSize(props.amount)}
+      fontSizeClass="text-xl md:text-2xl!"
     />
   );
 }

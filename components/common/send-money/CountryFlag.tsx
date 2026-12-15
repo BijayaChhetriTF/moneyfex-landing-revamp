@@ -11,7 +11,7 @@ export function CountryFlag({ countryCode, className }: CountryFlagProps) {
       role="img"
       aria-label={`${countryCode.toUpperCase()} flag`}
       className={cn(
-        "relative inline-flex h-6 w-6 shrink-0",
+        "relative inline-flex h-5 w-5 md:h-6 md:w-6 shrink-0",
         "overflow-hidden rounded-full",
         "border border-black/10",
         className,

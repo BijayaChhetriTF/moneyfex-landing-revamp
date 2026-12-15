@@ -110,7 +110,7 @@ export function CurrencySelector({
       </PopoverTrigger>
 
       <PopoverContent
-        align="start"
+        align="end"
         sideOffset={10}
         className="z-50 w-[min(90vw,440px)] overflow-hidden p-0"
       >
