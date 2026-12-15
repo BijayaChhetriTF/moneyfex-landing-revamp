@@ -31,7 +31,7 @@ const services = [
     title: "Bank Account Deposit",
     description:
       "Send money directly to your recipient's bank account. A simple, secure way to support the people who matter.",
-    background: "/images/hero/1.png",
+    background: "/images/hero/1.jpg",
   },
   {
     number: "02",
