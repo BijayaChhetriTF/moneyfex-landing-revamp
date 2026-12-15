@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 
 import HelpSearch from "@/components/faq/help-search";
 import { Card, CardContent } from "@/components/ui/card";
@@ -10,7 +9,7 @@ import {
   BODY_LEAD,
   BODYSM,
   CARD_TITLE,
-   HEADING,
+  HEADING,
   RADIUS,
 } from "@/lib/design-tokens";
 import { cn } from "@/lib/utils";

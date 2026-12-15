@@ -34,7 +34,7 @@ export function getAmountFontSize(value: string): string {
 
   return "text-xl sm:text-2xl md:text-2xl!";
 }
- 
+
 export function formatAmount(value: string): string {
   if (!value) return "";
 

@@ -81,7 +81,7 @@ export default function CurrencyConverterForm() {
             amount={sendAmount}
             currency={sendCurrency}
             onAmountChange={setSendAmount}
-            onCurrencyChange={handleSendCurrency} 
+            onCurrencyChange={handleSendCurrency}
           />
         </div>
       </div>

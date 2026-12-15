@@ -14,9 +14,6 @@ export function CurrencyConverterAmountInput(
   props: CurrencyConverterAmountInputProps,
 ) {
   return (
-    <CurrencyAmountInput
-      {...props}
-      fontSizeClass="text-xl md:text-2xl!"
-    />
+    <CurrencyAmountInput {...props} fontSizeClass="text-xl md:text-2xl!" />
   );
 }

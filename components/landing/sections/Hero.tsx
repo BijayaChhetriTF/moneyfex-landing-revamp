@@ -89,10 +89,7 @@ function ServiceCard({
   layout?: "row" | "stacked";
 }) {
   return (
-    <div
-      
-      className="group block focus-visible:outline-none"
-    >
+    <div className="group block focus-visible:outline-none">
       <Card
         className={cn(
           "group relative border-0 bg-secondary shadow-xs",
@@ -239,7 +236,6 @@ export default function Hero() {
   /* ---------------------------------------------------------------------- */
   /* CAROUSEL NAVIGATION                                                    */
   /* ---------------------------------------------------------------------- */
-
 
   return (
     <>

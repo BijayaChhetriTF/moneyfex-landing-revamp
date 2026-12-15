@@ -34,17 +34,24 @@ export default function HelpSearch({ entries }: { entries: SearchEntry[] }) {
       className="relative mx-auto w-full max-w-2xl"
       onSubmit={(event) => {
         event.preventDefault();
-        if (activeSuggestion) router.push(activeSuggestion.href);
+
+        if (activeSuggestion) {
+          router.push(activeSuggestion.href);
+          setQuery("");
+          setActiveIndex(-1);
+        }
       }}
     >
       <label className="sr-only" htmlFor="help-search">
         Search help articles
       </label>
+
       <div className="relative">
         <Search
           aria-hidden="true"
-          className="pointer-events-none absolute top-1/2 left-5 size-5 -translate-y-1/2 text-muted-foreground"
+          className="pointer-events-none absolute left-5 top-1/2 size-5 -translate-y-1/2 text-muted-foreground"
         />
+
         <Input
           id="help-search"
           type="search"
@@ -53,7 +60,9 @@ export default function HelpSearch({ entries }: { entries: SearchEntry[] }) {
           aria-expanded={Boolean(normalizedQuery)}
           aria-controls="help-search-suggestions"
           aria-activedescendant={
-            activeSuggestion ? `help-suggestion-${activeIndex}` : undefined
+            activeIndex >= 0 && suggestions[activeIndex]
+              ? `help-suggestion-${activeIndex}`
+              : undefined
           }
           autoComplete="off"
           placeholder="Search for a question"
@@ -63,22 +72,35 @@ export default function HelpSearch({ entries }: { entries: SearchEntry[] }) {
             setActiveIndex(-1);
           }}
           onKeyDown={(event) => {
-            if (event.key === "ArrowDown" && suggestions.length > 0) {
+            if (suggestions.length === 0) return;
+
+            if (event.key === "ArrowDown") {
               event.preventDefault();
               setActiveIndex((index) =>
                 index < suggestions.length - 1 ? index + 1 : 0,
               );
-            } else if (event.key === "ArrowUp" && suggestions.length > 0) {
+            }
+
+            if (event.key === "ArrowUp") {
               event.preventDefault();
               setActiveIndex((index) =>
                 index > 0 ? index - 1 : suggestions.length - 1,
               );
-            } else if (event.key === "Escape") {
+            }
+
+            if (event.key === "Enter" && activeSuggestion) {
+              event.preventDefault();
+              router.push(activeSuggestion.href);
+              setQuery("");
+              setActiveIndex(-1);
+            }
+
+            if (event.key === "Escape") {
               setQuery("");
               setActiveIndex(-1);
             }
           }}
-          className="h-14"
+          className="h-14 pl-12"
         />
       </div>
 
@@ -97,7 +119,10 @@ export default function HelpSearch({ entries }: { entries: SearchEntry[] }) {
                 role="option"
                 aria-selected={activeIndex === index}
                 href={suggestion.href}
-                onClick={() => setQuery("")}
+                onClick={() => {
+                  setQuery("");
+                  setActiveIndex(-1);
+                }}
                 className={cn(
                   "flex items-center justify-between gap-4 rounded-xl px-4 py-3",
                   "text-left transition-colors hover:bg-secondary/60",
@@ -108,10 +133,12 @@ export default function HelpSearch({ entries }: { entries: SearchEntry[] }) {
                   <span className="block font-semibold text-foreground">
                     {suggestion.question}
                   </span>
+
                   <span className="mt-1 block text-sm text-muted-foreground">
                     {suggestion.topicTitle}
                   </span>
                 </span>
+
                 <ArrowRight
                   aria-hidden="true"
                   className="size-4 shrink-0 text-muted-foreground"
