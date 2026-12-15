@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import { ArrowUpRight, Menu, ChevronRight } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
+import { LOGIN_URL, SIGNUP_URL } from "@/lib/external-links";
 import {
   Sheet,
   SheetContent,
@@ -112,7 +113,7 @@ export default function Header() {
             asChild
             className="text-tertiary hover:bg-secondary hover:text-tertiary"
           >
-            <Link href="/login">Login</Link>
+            <a href={LOGIN_URL}>Login</a>
           </Button>
 
           {/* Sign Up */}
@@ -121,7 +122,7 @@ export default function Header() {
             asChild
             className="bg-tertiary text-tertiary-foreground shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-tertiary/90 "
           >
-            <Link href="/signup">Sign Up</Link>
+            <a href={SIGNUP_URL}>Sign Up</a>
           </Button>
 
           {/* Download App */}
@@ -212,7 +213,7 @@ export default function Header() {
                     asChild
                     className="h-12 w-full rounded-full border-border text-base font-semibold text-tertiary hover:bg-secondary hover:text-tertiary"
                   >
-                    <Link href="/login">Login</Link>
+                    <a href={LOGIN_URL}>Login</a>
                   </Button>
                 </SheetClose>
 
@@ -222,7 +223,7 @@ export default function Header() {
                     asChild
                     className="h-12 w-full rounded-full bg-tertiary text-base font-semibold text-tertiary-foreground hover:bg-tertiary/90"
                   >
-                    <Link href="/signup">Sign Up</Link>
+                    <a href={SIGNUP_URL}>Sign Up</a>
                   </Button>
                 </SheetClose>
 

@@ -6,6 +6,7 @@ import { Wallet, CreditCard, Target, ReceiptText } from "lucide-react";
 
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import { LOGIN_URL } from "@/lib/external-links";
 import { cn } from "@/lib/utils";
 import { BODY, BODY_LEAD, EYEBROW, HEADING, RADIUS } from "@/lib/design-tokens";
 
@@ -268,7 +269,9 @@ export function AboutUsSection() {
                 services fast, easy and cheap.
               </p>
             </div>
-            <Button size="lg">Send Money Now</Button>
+            <Button size="lg" asChild>
+              <a href={LOGIN_URL}>Send Money Now</a>
+            </Button>
           </div>
         </motion.div>
       </div>

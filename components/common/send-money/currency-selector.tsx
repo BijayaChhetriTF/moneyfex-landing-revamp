@@ -20,13 +20,14 @@ import {
 } from "@/components/ui/command";
 import { ScrollArea } from "@/components/ui/scroll-area";
 
-import { CURRENCIES, POPULAR_CURRENCIES, type Currency } from "./currency-data";
+import { POPULAR_CURRENCIES, type Currency } from "./currency-data";
 import { CountryFlag } from "./CountryFlag";
 
 interface CurrencySelectorProps {
-  value: string;
+  /** Selected currency id. */
+  value: string | undefined;
   onChange: (currency: Currency) => void;
-  currencies?: Currency[];
+  currencies: Currency[];
   disabled?: boolean;
 }
 
@@ -49,20 +50,20 @@ const STICKY_GROUP_HEADING = cn(
 export function CurrencySelector({
   value,
   onChange,
-  currencies = CURRENCIES,
+  currencies,
   disabled = false,
 }: CurrencySelectorProps) {
   const [open, setOpen] = React.useState(false);
   const [search, setSearch] = React.useState("");
 
-  const selectedCurrency =
-    currencies.find((item) => item.code === value) ?? currencies[0];
+  const selectedCurrency = currencies.find((item) => item.id === value);
 
   const filtered = currencies.filter((currency) => {
     const query = search.toLowerCase();
     return (
       currency.code.toLowerCase().includes(query) ||
-      currency.name.toLowerCase().includes(query)
+      currency.name.toLowerCase().includes(query) ||
+      currency.countryName.toLowerCase().includes(query)
     );
   });
 
@@ -84,10 +85,14 @@ export function CurrencySelector({
       <PopoverTrigger asChild>
         <button
           type="button"
-          disabled={disabled}
+          disabled={disabled || !selectedCurrency}
           aria-haspopup="listbox"
           aria-expanded={open}
-          aria-label={`Select currency, currently ${selectedCurrency.name} (${selectedCurrency.code})`}
+          aria-label={
+            selectedCurrency
+              ? `Select currency, currently ${selectedCurrency.code} (${selectedCurrency.countryName})`
+              : "Select currency"
+          }
           className={cn(
             "inline-flex h-10 shrink-0 items-center gap-2",
             "rounded-full bg-accent px-3",
@@ -97,11 +102,17 @@ export function CurrencySelector({
             "disabled:cursor-not-allowed disabled:opacity-50",
           )}
         >
-          <CountryFlag
-            countryCode={selectedCurrency.flagCode}
-            aria-hidden="true"
-          />
-          <span>{selectedCurrency.code}</span>
+          {selectedCurrency ? (
+            <>
+              <CountryFlag
+                countryCode={selectedCurrency.countryCode}
+                aria-hidden="true"
+              />
+              <span>{selectedCurrency.code}</span>
+            </>
+          ) : (
+            <span className="h-6 w-14 animate-pulse rounded-full bg-secondary" />
+          )}
           <ChevronDown
             className="size-4 text-accent-foreground"
             aria-hidden="true"
@@ -135,9 +146,9 @@ export function CurrencySelector({
                 >
                   {popular.map((currency) => (
                     <CurrencyItem
-                      key={currency.code}
+                      key={currency.id}
                       currency={currency}
-                      selected={value === currency.code}
+                      selected={value === currency.id}
                       onSelect={() => selectCurrency(currency)}
                     />
                   ))}
@@ -155,9 +166,9 @@ export function CurrencySelector({
                 >
                   {others.map((currency) => (
                     <CurrencyItem
-                      key={currency.code}
+                      key={currency.id}
                       currency={currency}
-                      selected={value === currency.code}
+                      selected={value === currency.id}
                       onSelect={() => selectCurrency(currency)}
                     />
                   ))}
@@ -183,7 +194,7 @@ function CurrencyItem({
   return (
     <CommandItem
       /* shouldFilter={false} — `value` only tracks cmdk selection state */
-      value={currency.code}
+      value={currency.id}
       onSelect={onSelect}
       aria-selected={selected}
       className={cn(
@@ -192,12 +203,12 @@ function CurrencyItem({
         "aria-selected:border-primary/30 aria-selected:bg-secondary",
       )}
     >
-      <CountryFlag countryCode={currency.flagCode} aria-hidden="true" />
+      <CountryFlag countryCode={currency.countryCode} aria-hidden="true" />
 
       <span className="font-semibold text-foreground">{currency.code}</span>
 
       <span className="min-w-0 flex-1 truncate text-sm text-muted-foreground">
-        {currency.name}
+        {currency.countryName} · {currency.name}
       </span>
 
       {selected && (
