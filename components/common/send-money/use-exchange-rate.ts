@@ -1,88 +1,32 @@
 "use client";
 
-import * as React from "react";
+import type { ExchangeRateAndFee } from "@/lib/moneyfex/types";
 
-interface ExchangeRateResponse {
-  result?: string;
-  time_last_update_utc?: string;
-  rates?: Record<string, number>;
-}
+import { toCurrencyPair, type Currency } from "./currency-data";
+import { useMoneyfexPost } from "./use-moneyfex-request";
 
-interface ExchangeRateState {
-  pair: string;
-  rate: number | null;
-  updatedAt: string | null;
-  error: string | null;
-}
-
-export function useExchangeRate(
-  sendCurrency: string,
-  receiveCurrency: string,
-  enabled = true,
+/**
+ * Fetches the rate and fee tiers for a currency pair and service type.
+ * Amount changes never refetch — callers compute quotes locally from the tiers.
+ */
+export function useExchangeRateAndFee(
+  sendCurrency: Currency | undefined,
+  receiveCurrency: Currency | undefined,
+  serviceType: number,
 ) {
-  const pair = `${sendCurrency}/${receiveCurrency}`;
-  const [rateState, setRateState] = React.useState<ExchangeRateState>({
-    pair: "",
-    rate: null,
-    updatedAt: null,
-    error: null,
-  });
+  const body =
+    sendCurrency && receiveCurrency
+      ? JSON.stringify({
+          ...toCurrencyPair(sendCurrency, receiveCurrency),
+          serviceType,
+        })
+      : null;
 
-  React.useEffect(() => {
-    if (!enabled || sendCurrency === receiveCurrency) return;
+  const { data, error, isLoading } = useMoneyfexPost<ExchangeRateAndFee>(
+    "StaffTransfer/Web/ExchangeRateAndFee",
+    body,
+    "Exchange rate unavailable. Please try again later.",
+  );
 
-    const controller = new AbortController();
-
-    fetch(`https://open.er-api.com/v6/latest/${sendCurrency}`, {
-      signal: controller.signal,
-    })
-      .then(async (response) => {
-        if (!response.ok) {
-          throw new Error("Unable to load exchange rates.");
-        }
-
-        return (await response.json()) as ExchangeRateResponse;
-      })
-      .then((data) => {
-        const rate = data.rates?.[receiveCurrency];
-
-        if (data.result !== "success" || !rate || !Number.isFinite(rate)) {
-          throw new Error("Exchange rate unavailable for this currency pair.");
-        }
-
-        setRateState({
-          pair,
-          rate,
-          updatedAt: data.time_last_update_utc ?? null,
-          error: null,
-        });
-      })
-      .catch((error: unknown) => {
-        if (error instanceof DOMException && error.name === "AbortError") {
-          return;
-        }
-
-        setRateState({
-          pair,
-          rate: null,
-          updatedAt: null,
-          error: "Exchange rate unavailable. Please try again later.",
-        });
-      });
-
-    return () => controller.abort();
-  }, [enabled, pair, receiveCurrency, sendCurrency]);
-
-  const currentRateState = rateState.pair === pair ? rateState : null;
-
-  return {
-    rate:
-      enabled && sendCurrency === receiveCurrency
-        ? 1
-        : (currentRateState?.rate ?? null),
-    isLoading:
-      enabled && sendCurrency !== receiveCurrency && currentRateState === null,
-    error: currentRateState?.error ?? null,
-    updatedAt: currentRateState?.updatedAt ?? null,
-  };
+  return { rateConfig: data, error, isLoading };
 }

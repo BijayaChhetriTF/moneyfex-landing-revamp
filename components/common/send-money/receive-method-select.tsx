@@ -9,6 +9,7 @@ import {
   Building2,
   Check,
   ChevronDown,
+  type LucideIcon,
 } from "lucide-react";
 
 import {
@@ -18,40 +19,35 @@ import {
 } from "@/components/ui/popover";
 
 import { cn } from "@/lib/utils";
+import { SERVICE_TYPE, type TransferServiceMethod } from "@/lib/moneyfex/types";
 
 // ─── Data ────────────────────────────────────────────────────────────
 
-export const RECEIVE_METHODS = [
-  {
-    value: "bank",
-    label: "Bank Account",
-    description: "Receive directly into a bank account",
+const METHOD_DETAILS: Record<
+  number,
+  { icon: LucideIcon; transferTime: string }
+> = {
+  [SERVICE_TYPE.BANK_ACCOUNT]: {
     icon: Landmark,
     transferTime: "1–2 business days",
   },
-  {
-    value: "wallet",
-    label: "Mobile Wallet",
-    description: "Receive through a mobile wallet",
+  [SERVICE_TYPE.MOBILE_WALLET]: {
     icon: Wallet,
     transferTime: "Within minutes",
   },
-  {
-    value: "kiibank",
-    label: "KiiBank",
-    description: "Receive instantly into KiiBank",
-    icon: Building2,
-    transferTime: "Instant",
-  },
-] as const;
+  [SERVICE_TYPE.KII_BANK]: { icon: Building2, transferTime: "Instant" },
+};
 
-export type ReceiveMethod = (typeof RECEIVE_METHODS)[number]["value"];
+const getMethodDetails = (id: number) =>
+  METHOD_DETAILS[id] ?? { icon: Landmark, transferTime: "" };
 
 // ─── Types ───────────────────────────────────────────────────────────
 
 interface ReceiveMethodSelectProps {
-  value: ReceiveMethod;
-  onValueChange: (value: ReceiveMethod) => void;
+  methods: TransferServiceMethod[];
+  value: number | undefined;
+  onValueChange: (value: number) => void;
+  isLoading?: boolean;
   label?: string;
   placeholder?: string;
   className?: string;
@@ -61,21 +57,24 @@ interface ReceiveMethodSelectProps {
 // ─── Component ───────────────────────────────────────────────────────
 
 export function ReceiveMethodSelect({
+  methods,
   value,
   onValueChange,
+  isLoading = false,
   label = "Receive method",
-  placeholder = "Select receive method",
+  placeholder = "Receive methods unavailable",
   className,
   disabled,
 }: ReceiveMethodSelectProps) {
   const [open, setOpen] = React.useState(false);
 
-  const selectedMethod =
-    RECEIVE_METHODS.find((m) => m.value === value) ?? RECEIVE_METHODS[0];
+  const selectedMethod = methods.find((m) => m.id === value);
+  const selectedDetails = selectedMethod
+    ? getMethodDetails(selectedMethod.id)
+    : null;
+  const SelectedIcon = selectedDetails?.icon ?? Landmark;
 
-  const SelectedIcon = selectedMethod.icon;
-
-  const handleSelect = (next: ReceiveMethod) => {
+  const handleSelect = (next: number) => {
     onValueChange(next);
     setOpen(false);
   };
@@ -89,7 +88,7 @@ export function ReceiveMethodSelect({
       )}
 
       <Popover open={open} onOpenChange={setOpen}>
-        <PopoverTrigger asChild disabled={disabled}>
+        <PopoverTrigger asChild disabled={disabled || !selectedMethod}>
           <button
             type="button"
             className={cn(
@@ -105,12 +104,15 @@ export function ReceiveMethodSelect({
 
             <span className="flex min-w-0 flex-1 items-center gap-2 justify-between">
               <span className="truncate text-sm font-semibold text-foreground">
-                {selectedMethod.label}
+                {selectedMethod?.name ??
+                  (isLoading ? "Loading receive methods..." : placeholder)}
               </span>
-              <span className="hidden shrink-0 items-center gap-1 text-xs font-medium text-success sm:flex">
-                <Clock3 className="size-3.5" />
-                {selectedMethod.transferTime}
-              </span>
+              {selectedDetails?.transferTime && (
+                <span className="hidden shrink-0 items-center gap-1 text-xs font-medium text-success sm:flex">
+                  <Clock3 className="size-3.5" />
+                  {selectedDetails.transferTime}
+                </span>
+              )}
             </span>
 
             <ChevronDown className="size-4 shrink-0 text-muted-foreground transition-transform duration-200 group-data-[state=open]:rotate-180" />
@@ -127,17 +129,17 @@ export function ReceiveMethodSelect({
             aria-label="Receive methods"
             className="flex flex-col"
           >
-            {RECEIVE_METHODS.map((method) => {
-              const Icon = method.icon;
-              const isSelected = value === method.value;
+            {methods.map((method) => {
+              const { icon: Icon, transferTime } = getMethodDetails(method.id);
+              const isSelected = value === method.id;
 
               return (
                 <button
-                  key={method.value}
+                  key={method.id}
                   type="button"
                   role="option"
                   aria-selected={isSelected}
-                  onClick={() => handleSelect(method.value)}
+                  onClick={() => handleSelect(method.id)}
                   className={cn(
                     "flex items-center gap-3 rounded-lg px-2 py-2.5 text-left transition-colors",
                     "hover:bg-accent focus-visible:bg-accent focus-visible:outline-none",
@@ -157,12 +159,14 @@ export function ReceiveMethodSelect({
 
                   <span className="flex min-w-0 flex-1 flex-col">
                     <span className="truncate text-sm font-semibold text-foreground mb-0.5">
-                      {method.label}
+                      {method.name}
                     </span>
-                    <span className="flex items-center gap-1 text-xs font-normal text-success">
-                      <Clock3 className="size-3 text-" />
-                      {method.transferTime}
-                    </span>
+                    {transferTime && (
+                      <span className="flex items-center gap-1 text-xs font-normal text-success">
+                        <Clock3 className="size-3" />
+                        {transferTime}
+                      </span>
+                    )}
                   </span>
 
                   {isSelected && (

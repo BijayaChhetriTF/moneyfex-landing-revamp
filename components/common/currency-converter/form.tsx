@@ -1,38 +1,54 @@
 "use client";
 
 import * as React from "react";
-import Link from "next/link";
 import { ArrowUpDown, ArrowLeftRight } from "lucide-react";
 
 import { CurrencyConverterAmountInput } from "./amount-input";
-import type { Currency } from "@/components/common/send-money/currency-data";
-import { useExchangeRate } from "@/components/common/send-money/use-exchange-rate";
+import { useCurrencyPair } from "@/components/common/send-money/use-currency-pair";
+import { useExchangeRateAndFee } from "@/components/common/send-money/use-exchange-rate";
 import { Button } from "@/components/ui/button";
+import { LOGIN_URL } from "@/lib/external-links";
+import { calculateTransferQuote } from "@/lib/moneyfex/calculate";
+import { SERVICE_TYPE } from "@/lib/moneyfex/types";
 import { Separator } from "../../ui/separator";
 
-export default function CurrencyConverterForm() {
-  const [sendCurrency, setSendCurrency] = React.useState("GBP");
-  const [receiveCurrency, setReceiveCurrency] = React.useState("EUR");
-  const [sendAmount, setSendAmount] = React.useState("100");
+const SERVICE_TYPE_FOR_RATES = SERVICE_TYPE.BANK_ACCOUNT;
 
-  const { rate, isLoading, error, updatedAt } = useExchangeRate(
+export default function CurrencyConverterForm() {
+  const {
+    currencies,
+    error: currenciesError,
     sendCurrency,
     receiveCurrency,
+    setSendCurrency,
+    setReceiveCurrency,
+    swap,
+  } = useCurrencyPair("GBP", "EUR");
+  const [sendAmount, setSendAmount] = React.useState("100");
+
+  const {
+    rateConfig,
+    isLoading,
+    error: rateError,
+  } = useExchangeRateAndFee(
+    sendCurrency,
+    receiveCurrency,
+    SERVICE_TYPE_FOR_RATES,
   );
-  const receiveAmount = rate ? (Number(sendAmount || 0) * rate).toFixed(2) : "";
 
-  const handleSendCurrency = (currency: Currency) => {
-    setSendCurrency(currency.code);
-  };
+  const quote = rateConfig
+    ? calculateTransferQuote(
+        rateConfig,
+        Number(sendAmount || 0),
+        SERVICE_TYPE_FOR_RATES,
+      )
+    : null;
+  const rate = quote?.rate ?? null;
+  const receiveAmount = quote ? quote.receiveAmount.toFixed(2) : "";
+  const error = currenciesError ?? rateError;
 
-  const handleReceiveCurrency = (currency: Currency) => {
-    setReceiveCurrency(currency.code);
-  };
-
-  const handleSwap = () => {
-    setSendCurrency(receiveCurrency);
-    setReceiveCurrency(sendCurrency);
-  };
+  const sendCode = sendCurrency?.code ?? "";
+  const receiveCode = receiveCurrency?.code ?? "";
 
   return (
     <div className="mx-auto w-full overflow-visible rounded-4xl bg-background p-4 shadow-card-lg md:max-w-2xl md:p-8 lg:max-w-full space-y-8">
@@ -43,22 +59,11 @@ export default function CurrencyConverterForm() {
             {isLoading
               ? "Loading exchange rate..."
               : rate
-                ? `1 ${sendCurrency} = ${rate.toLocaleString("en-GB", {
-                    maximumFractionDigits: 4,
-                  })} ${receiveCurrency}`
+                ? `1 ${sendCode} = ${rate.toLocaleString("en-GB", {
+                    maximumFractionDigits: 6,
+                  })} ${receiveCode}`
                 : "Exchange rate unavailable"}
           </p>
-          {updatedAt && (
-            <p className="mt-1 text-sm font-semibold text-secondary-foreground/70">
-              Updated{" "}
-              {new Date(updatedAt).toLocaleString("en-GB", {
-                dateStyle: "medium",
-                timeStyle: "short",
-                timeZone: "UTC",
-              })}{" "}
-              UTC
-            </p>
-          )}
         </div>
         {error && (
           <div className="bg-destructive rounded-xl p-4">
@@ -79,9 +84,10 @@ export default function CurrencyConverterForm() {
             label="Amount"
             hideLabel
             amount={sendAmount}
-            currency={sendCurrency}
+            currency={sendCurrency?.id}
+            currencies={currencies}
             onAmountChange={setSendAmount}
-            onCurrencyChange={handleSendCurrency}
+            onCurrencyChange={setSendCurrency}
           />
         </div>
       </div>
@@ -92,7 +98,7 @@ export default function CurrencyConverterForm() {
 
         <button
           type="button"
-          onClick={handleSwap}
+          onClick={swap}
           aria-label="Swap currencies"
           className="absolute left-1/2 flex size-10 -translate-x-1/2 items-center justify-center rounded-full border border-border bg-background text-primary transition-all hover:rotate-180 hover:border-primary hover:bg-secondary"
         >
@@ -107,8 +113,9 @@ export default function CurrencyConverterForm() {
             label="Converted to"
             hideLabel
             amount={receiveAmount}
-            currency={receiveCurrency}
-            onCurrencyChange={handleReceiveCurrency}
+            currency={receiveCurrency?.id}
+            currencies={currencies}
+            onCurrencyChange={setReceiveCurrency}
             readOnly
           />
         </div>
@@ -120,13 +127,13 @@ export default function CurrencyConverterForm() {
           aria-hidden="true"
         />
         <p className="leading-relaxed">
-          Sending {sendCurrency} to {receiveCurrency}? Check your estimated
+          Sending {sendCode} to {receiveCode}? Check your estimated
           converted amount before starting a transfer.
         </p>
       </div>
 
       <Button asChild size="lg" className="w-full">
-        <Link href="/#">Send money</Link>
+        <a href={LOGIN_URL}>Send money</a>
       </Button>
     </div>
   );
