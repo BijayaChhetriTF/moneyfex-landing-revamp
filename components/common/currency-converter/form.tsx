@@ -17,7 +17,6 @@ const SERVICE_TYPE_FOR_RATES = SERVICE_TYPE.BANK_ACCOUNT;
 export default function CurrencyConverterForm() {
   const {
     currencies,
-    error: currenciesError,
     sendCurrency,
     receiveCurrency,
     setSendCurrency,
@@ -26,11 +25,7 @@ export default function CurrencyConverterForm() {
   } = useCurrencyPair("GBP", "EUR");
   const [sendAmount, setSendAmount] = React.useState("100");
 
-  const {
-    rateConfig,
-    isLoading,
-    error: rateError,
-  } = useExchangeRateAndFee(
+  const { rateConfig, isLoading } = useExchangeRateAndFee(
     sendCurrency,
     receiveCurrency,
     SERVICE_TYPE_FOR_RATES,
@@ -43,9 +38,8 @@ export default function CurrencyConverterForm() {
         SERVICE_TYPE_FOR_RATES,
       )
     : null;
-  const rate = quote?.rate ?? null;
-  const receiveAmount = quote ? quote.receiveAmount.toFixed(2) : "";
-  const error = currenciesError ?? rateError;
+  const rate = quote?.rate ?? 0;
+  const receiveAmount = (quote?.receiveAmount ?? 0).toFixed(2);
 
   const sendCode = sendCurrency?.code ?? "";
   const receiveCode = receiveCurrency?.code ?? "";
@@ -58,23 +52,11 @@ export default function CurrencyConverterForm() {
           <p className="text-lg font-bold text-secondary-foreground sm:text-xl">
             {isLoading
               ? "Loading exchange rate..."
-              : rate
-                ? `1 ${sendCode} = ${rate.toLocaleString("en-GB", {
-                    maximumFractionDigits: 6,
-                  })} ${receiveCode}`
-                : "Exchange rate unavailable"}
+              : `1 ${sendCode} = ${rate.toLocaleString("en-GB", {
+                  maximumFractionDigits: 6,
+                })} ${receiveCode}`}
           </p>
         </div>
-        {error && (
-          <div className="bg-destructive rounded-xl p-4">
-            <p
-              role="alert"
-              className="mt-2 text-sm text-destructive-foreground"
-            >
-              {error}
-            </p>
-          </div>
-        )}
       </div>
 
       <div className="space-y-2">

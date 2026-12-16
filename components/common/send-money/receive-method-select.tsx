@@ -62,7 +62,7 @@ export function ReceiveMethodSelect({
   onValueChange,
   isLoading = false,
   label = "Receive method",
-  placeholder = "Receive methods unavailable",
+  placeholder = "Select receive method",
   className,
   disabled,
 }: ReceiveMethodSelectProps) {

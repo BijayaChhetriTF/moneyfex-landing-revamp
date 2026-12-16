@@ -38,7 +38,6 @@ export default function MoneyTransferCard({
 }: CurrencyTransferCardProps) {
   const {
     currencies,
-    error: currenciesError,
     sendCurrency,
     receiveCurrency,
     setSendCurrency,
@@ -50,11 +49,10 @@ export default function MoneyTransferCard({
     null,
   );
 
-  const {
-    methods,
-    isLoading: isMethodsLoading,
-    error: methodsError,
-  } = useTransferServiceMethods(sendCurrency, receiveCurrency);
+  const { methods, isLoading: isMethodsLoading } = useTransferServiceMethods(
+    sendCurrency,
+    receiveCurrency,
+  );
 
   const receiveMethod =
     methods.find((m) => m.id === selectedMethodId) ??
@@ -62,18 +60,18 @@ export default function MoneyTransferCard({
     methods[0];
   const serviceType = receiveMethod?.id ?? SERVICE_TYPE.BANK_ACCOUNT;
 
-  const {
-    rateConfig,
-    isLoading: isRateLoading,
-    error: rateError,
-  } = useExchangeRateAndFee(sendCurrency, receiveCurrency, serviceType);
+  const { rateConfig, isLoading: isRateLoading } = useExchangeRateAndFee(
+    sendCurrency,
+    receiveCurrency,
+    serviceType,
+  );
 
   const quote = rateConfig
     ? calculateTransferQuote(rateConfig, Number(sendAmount || 0), serviceType)
     : null;
-  const exchangeRate = quote?.rate ?? null;
+  const exchangeRate = quote?.rate ?? 0;
   const fee = quote?.fee ?? 0;
-  const receiveAmount = quote ? quote.receiveAmount.toFixed(2) : "";
+  const receiveAmount = (quote?.receiveAmount ?? 0).toFixed(2);
 
   const sendCode = sendCurrency?.code ?? "";
   const receiveCode = receiveCurrency?.code ?? "";
@@ -82,9 +80,6 @@ export default function MoneyTransferCard({
     minimumFractionDigits: 2,
     maximumFractionDigits: 2,
   });
-
-  const errorMessage = currenciesError ?? rateError ?? methodsError;
-
   return (
     <div className="mx-auto w-full overflow-visible rounded-4xl bg-background p-4 shadow-card-lg  md:p-8 lg:max-w-full">
       <div className="space-y-5">
@@ -143,22 +138,11 @@ export default function MoneyTransferCard({
               <span className="text-right text-sm font-semibold text-foreground">
                 {isRateLoading
                   ? "Loading rate..."
-                  : exchangeRate
-                    ? `1 ${sendCode} = ${exchangeRate.toLocaleString("en-US", {
-                        maximumFractionDigits: 6,
-                      })} ${receiveCode}`
-                    : "Rate unavailable"}
+                  : `1 ${sendCode} = ${exchangeRate.toLocaleString("en-US", {
+                      maximumFractionDigits: 6,
+                    })} ${receiveCode}`}
               </span>
             </div>
-
-            {errorMessage && (
-              <p
-                role="alert"
-                className="pb-2 text-right text-xs text-destructive"
-              >
-                {errorMessage}
-              </p>
-            )}
 
             {/* Transfer Fee */}
             <div className="flex items-center justify-between gap-3 py-2">
