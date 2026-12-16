@@ -6,31 +6,19 @@ import { ArrowUpDown, Info, ArrowLeftRight } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
+import { LOGIN_URL } from "@/lib/external-links";
 
+import { calculateTransferQuote } from "@/lib/moneyfex/calculate";
+import { SERVICE_TYPE } from "@/lib/moneyfex/types";
 import { CurrencyAmountInput } from "@/components/common/send-money/amount-input";
-import { type Currency } from "@/components/common/send-money/currency-data";
-import { useExchangeRate } from "@/components/common/send-money/use-exchange-rate";
-import {
-  ReceiveMethodSelect,
-  type ReceiveMethod,
-} from "@/components/common/send-money/receive-method-select";
-
-const EXCHANGE_RATE = 189.08;
-const TRANSFER_FEE = 2.35;
+import { useCurrencyPair } from "@/components/common/send-money/use-currency-pair";
+import { useExchangeRateAndFee } from "@/components/common/send-money/use-exchange-rate";
+import { useTransferServiceMethods } from "@/components/common/send-money/use-transfer-service-methods";
+import { ReceiveMethodSelect } from "@/components/common/send-money/receive-method-select";
 
 interface CurrencyTransferCardProps {
   defaultSendCurrency?: string;
   defaultReceiveCurrency?: string;
-  liveExchangeRates?: boolean;
-  onContinue?: (details: {
-    sendCurrency: string;
-    receiveCurrency: string;
-    sendAmount: string;
-    receiveAmount: string;
-    receiveMethod: ReceiveMethod;
-    fee: number;
-    totalToPay: string;
-  }) => void;
 }
 
 // const getAmountFontSize = (amount: string) => {
@@ -46,62 +34,52 @@ interface CurrencyTransferCardProps {
 
 export default function MoneyTransferCard({
   defaultSendCurrency = "GBP",
-  defaultReceiveCurrency = "NPR",
-  liveExchangeRates = false,
-  onContinue,
+  defaultReceiveCurrency = "NGN",
 }: CurrencyTransferCardProps) {
-  const [sendCurrency, setSendCurrency] = React.useState(defaultSendCurrency);
-  const [receiveCurrency, setReceiveCurrency] = React.useState(
-    defaultReceiveCurrency,
-  );
-  const [sendAmount, setSendAmount] = React.useState("100.00");
-
-  const [receiveMethod, setReceiveMethod] =
-    React.useState<ReceiveMethod>("bank");
-
   const {
-    rate: liveRate,
-    isLoading: isRateLoading,
-    error: rateError,
-    updatedAt: rateUpdatedAt,
-  } = useExchangeRate(sendCurrency, receiveCurrency, liveExchangeRates);
-  const exchangeRate = liveExchangeRates ? liveRate : EXCHANGE_RATE;
-  const receiveAmount = exchangeRate
-    ? (Number(sendAmount || 0) * exchangeRate).toFixed(2)
-    : "";
+    currencies,
+    sendCurrency,
+    receiveCurrency,
+    setSendCurrency,
+    setReceiveCurrency,
+    swap,
+  } = useCurrencyPair(defaultSendCurrency, defaultReceiveCurrency);
+  const [sendAmount, setSendAmount] = React.useState("100.00");
+  const [selectedMethodId, setSelectedMethodId] = React.useState<number | null>(
+    null,
+  );
 
-  const totalToPay = (Number(sendAmount || 0) + TRANSFER_FEE).toFixed(2);
+  const { methods, isLoading: isMethodsLoading } = useTransferServiceMethods(
+    sendCurrency,
+    receiveCurrency,
+  );
 
-  const formattedTotal = Number(totalToPay).toLocaleString("en-US", {
+  const receiveMethod =
+    methods.find((m) => m.id === selectedMethodId) ??
+    methods.find((m) => m.id === SERVICE_TYPE.BANK_ACCOUNT) ??
+    methods[0];
+  const serviceType = receiveMethod?.id ?? SERVICE_TYPE.BANK_ACCOUNT;
+
+  const { rateConfig, isLoading: isRateLoading } = useExchangeRateAndFee(
+    sendCurrency,
+    receiveCurrency,
+    serviceType,
+  );
+
+  const quote = rateConfig
+    ? calculateTransferQuote(rateConfig, Number(sendAmount || 0), serviceType)
+    : null;
+  const exchangeRate = quote?.rate ?? 0;
+  const fee = quote?.fee ?? 0;
+  const receiveAmount = (quote?.receiveAmount ?? 0).toFixed(2);
+
+  const sendCode = sendCurrency?.code ?? "";
+  const receiveCode = receiveCurrency?.code ?? "";
+
+  const formattedTotal = (quote?.totalToPay ?? 0).toLocaleString("en-US", {
     minimumFractionDigits: 2,
     maximumFractionDigits: 2,
   });
-
-  const handleSendCurrency = (currency: Currency) => {
-    setSendCurrency(currency.code);
-  };
-
-  const handleReceiveCurrency = (currency: Currency) => {
-    setReceiveCurrency(currency.code);
-  };
-
-  const handleSwap = () => {
-    setSendCurrency(receiveCurrency);
-    setReceiveCurrency(sendCurrency);
-  };
-
-  const handleContinue = () => {
-    onContinue?.({
-      sendCurrency,
-      receiveCurrency,
-      sendAmount,
-      receiveAmount,
-      receiveMethod,
-      fee: TRANSFER_FEE,
-      totalToPay,
-    });
-  };
-
   return (
     <div className="mx-auto w-full overflow-visible rounded-4xl bg-background p-4 shadow-card-lg  md:p-8 lg:max-w-full">
       <div className="space-y-5">
@@ -109,9 +87,10 @@ export default function MoneyTransferCard({
         <CurrencyAmountInput
           label="You send exactly"
           amount={sendAmount}
-          currency={sendCurrency}
+          currency={sendCurrency?.id}
+          currencies={currencies}
           onAmountChange={setSendAmount}
-          onCurrencyChange={handleSendCurrency}
+          onCurrencyChange={setSendCurrency}
         />
 
         {/* Swap Currencies */}
@@ -120,7 +99,7 @@ export default function MoneyTransferCard({
 
           <button
             type="button"
-            onClick={handleSwap}
+            onClick={swap}
             aria-label="Swap currencies"
             className="absolute left-1/2 flex size-10 -translate-x-1/2 items-center justify-center rounded-full border border-border bg-background text-primary transition-all hover:rotate-180 hover:border-primary hover:bg-secondary"
           >
@@ -132,15 +111,18 @@ export default function MoneyTransferCard({
         <CurrencyAmountInput
           label="Recipient gets"
           amount={receiveAmount}
-          currency={receiveCurrency}
-          onCurrencyChange={handleReceiveCurrency}
+          currency={receiveCurrency?.id}
+          currencies={currencies}
+          onCurrencyChange={setReceiveCurrency}
           readOnly
         />
 
         {/* Receive Method */}
         <ReceiveMethodSelect
-          value={receiveMethod}
-          onValueChange={setReceiveMethod}
+          methods={methods}
+          value={receiveMethod?.id}
+          onValueChange={setSelectedMethodId}
+          isLoading={isMethodsLoading}
         />
 
         {/* Payment Summary */}
@@ -156,35 +138,11 @@ export default function MoneyTransferCard({
               <span className="text-right text-sm font-semibold text-foreground">
                 {isRateLoading
                   ? "Loading rate..."
-                  : exchangeRate
-                    ? `1 ${sendCurrency} = ${exchangeRate.toLocaleString(
-                        "en-US",
-                        { maximumFractionDigits: 6 },
-                      )} ${receiveCurrency}`
-                    : "Rate unavailable"}
+                  : `1 ${sendCode} = ${exchangeRate.toLocaleString("en-US", {
+                      maximumFractionDigits: 6,
+                    })} ${receiveCode}`}
               </span>
             </div>
-
-            {liveExchangeRates && rateUpdatedAt && (
-              <p className="pb-2 text-right text-xs text-muted-foreground">
-                Rate updated{" "}
-                {new Date(rateUpdatedAt).toLocaleString("en-GB", {
-                  dateStyle: "medium",
-                  timeStyle: "short",
-                  timeZone: "UTC",
-                })}{" "}
-                UTC
-              </p>
-            )}
-
-            {rateError && (
-              <p
-                role="alert"
-                className="pb-2 text-right text-xs text-destructive"
-              >
-                {rateError}
-              </p>
-            )}
 
             {/* Transfer Fee */}
             <div className="flex items-center justify-between gap-3 py-2">
@@ -194,7 +152,7 @@ export default function MoneyTransferCard({
               </div>
 
               <span className="text-sm font-semibold text-foreground">
-                {TRANSFER_FEE.toFixed(2)} {sendCurrency}
+                {fee.toFixed(2)} {sendCode}
               </span>
             </div>
 
@@ -225,7 +183,7 @@ export default function MoneyTransferCard({
                 </p>
 
                 <p className="text-base font-semibold text-foreground">
-                  {sendCurrency}
+                  {sendCode}
                 </p>
               </div>
             </div>
@@ -233,19 +191,8 @@ export default function MoneyTransferCard({
         </div>
 
         {/* Continue Button */}
-        <Button
-          size="lg"
-          className="w-full"
-          disabled={
-            !sendAmount ||
-            !Number.isFinite(Number(sendAmount)) ||
-            Number(sendAmount) <= 0 ||
-            isRateLoading ||
-            !exchangeRate
-          }
-          onClick={handleContinue}
-        >
-          Send Money
+        <Button asChild size="lg" className="w-full">
+          <a href={LOGIN_URL}>Send Money</a>
         </Button>
       </div>
     </div>

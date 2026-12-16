@@ -13,7 +13,9 @@ import type { Currency } from "./currency-data";
 export interface CurrencyAmountInputProps {
   label: string;
   amount: string;
-  currency: string;
+  /** Selected currency id. */
+  currency: string | undefined;
+  currencies: Currency[];
   onAmountChange?: (value: string) => void;
   onCurrencyChange: (currency: Currency) => void;
   disabled?: boolean;
@@ -51,6 +53,7 @@ export function CurrencyAmountInput({
   label,
   amount,
   currency,
+  currencies,
   onAmountChange,
   onCurrencyChange,
   disabled = false,
@@ -147,6 +150,7 @@ export function CurrencyAmountInput({
         </div>
         <CurrencySelector
           value={currency}
+          currencies={currencies}
           onChange={onCurrencyChange}
           disabled={disabled}
         />
